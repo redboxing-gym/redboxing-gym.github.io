@@ -7,12 +7,14 @@ from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
 from build import BASE, NS, ROOT, home_article_groups, load_articles, require
+from rss_feed import validate_feed
 
 
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.canonicals, self.meta = [], set(), [], {}
+        self.feed_links = []
         self.h1 = 0
         self.title = ''
         self.in_title = False
@@ -33,6 +35,8 @@ class Page(HTMLParser):
             self.meta[a.get('name', a.get('property'))] = a.get('content')
         if tag == 'link' and a.get('rel') == 'canonical':
             self.canonicals.append(a.get('href'))
+        if tag == 'link' and a.get('rel') == 'alternate' and a.get('type') == 'application/rss+xml':
+            self.feed_links.append(a.get('href'))
         for key in ['href', 'src', 'data-modal-target', 'data-bs-target']:
             if key in a:
                 self.refs.append(a[key])
@@ -54,6 +58,7 @@ class Page(HTMLParser):
 
 
 def validate(root, out, manifest, articles):
+    validate_feed(out, articles, BASE)
     # Static deployment has no reason to contain source or build tooling.
     for path in out.rglob('*'):
         relative = path.relative_to(out)
@@ -66,6 +71,9 @@ def validate(root, out, manifest, articles):
         require((out / path).is_file() and hashlib.sha256((out / path).read_bytes()).hexdigest() == digest,
                 f'Protected output changed: {path}')
     pages = {p.relative_to(out).as_posix(): Page(p.read_text(encoding='utf-8')) for p in out.rglob('*.html')}
+    for path in ['index.html', 'articles/index.html',
+                 *[a['url'].lstrip('/') for a in articles if not a['draft']]]:
+        require(pages[path].feed_links == [BASE + '/rss.xml'], f'{path}: RSS discovery missing or duplicated')
     canonicals = set()
     # Validate draft body resources without writing or adding draft pages to public output.
     checks = list(pages.items()) + [(a['url'].lstrip('/'), Page(a['body'])) for a in articles if a['draft']]
