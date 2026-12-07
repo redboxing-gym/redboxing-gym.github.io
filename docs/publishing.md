@@ -39,6 +39,16 @@ Windows에서 기존 보호 HTML이 CRLF로 체크아웃되어 있으면 Git 변
 
 원고·템플릿·스크립트·내부 문서는 배포 아티팩트에 복사하지 않습니다. 기존 정적 자산 디렉터리는 그대로 복사합니다. `dist/`는 커밋하지 않습니다.
 
+## RSS 피드
+
+빌드는 `dist/rss.xml`을 RSS 2.0으로 생성합니다. 공개 Markdown 중 `published` 최신순 20개를 포함하며 같은 날짜는 slug 내림차순입니다. 초안과 기존 HTML 5개는 제외합니다. 도입문·대표 이미지와 본문 전체를 제공하고 상대 링크·이미지를 절대 URL로 변환합니다. YouTube iframe은 RSS 리더 호환성을 위해 공식 영상 링크로 변환합니다.
+
+`pubDate`는 `published`, `guid`는 canonical을 사용합니다. 원고에는 시각이 없으므로 한국시간 자정(`+0900`)으로 변환합니다. 이는 실제 게시 시각이 아닙니다. 수정 시 발행일과 GUID는 유지합니다. `lastBuildDate`는 피드에 포함된 글의 최신 `updated`이며 빌드 시각을 사용하지 않습니다. 수정된 옛 글을 최신 20개에 다시 올리지는 않으며 전체 공개 URL과 수정일은 기존 사이트맵이 제공합니다.
+
+빌드·검증은 피드 내용과 10MB 미만 크기를 검사합니다. 같은 원고로 생성한 피드는 바이트가 동일합니다. 홈페이지·목록·Markdown 아티클은 RSS 자동 발견 선언을 제공하고 홈페이지·목록에는 구독 링크가 있습니다. 보호 HTML은 유지합니다.
+
+PR 검토 아티팩트에서 본문 전체·한글·이미지·영상 링크와 초안 제외를 확인합니다. 병합·배포 후 `https://redboxing-gym.github.io/rss.xml`의 HTTP 응답과 Content-Type을 확인한 뒤 네이버 서치어드바이저의 **요청 → RSS 제출**, Google Search Console의 **Sitemaps**에 같은 주소를 제출합니다. 기존 사이트맵은 유지하며 계정 제출은 별도 작업입니다. 네이버에는 소유 확인한 동일 도메인의 피드만 제출합니다. 공개 글이 없는 경우 유효한 빈 피드를 생성하지만 네이버에 제출하지 않습니다.
+
 ## PR 워크플로
 
 `.github/workflows/content-check.yml`은 main 또는 `feature/markdown-content-system` 대상 `pull_request`와 수동 검증만 실행합니다. 후자는 전환 당시의 호환 대상이며 신규 콘텐츠 PR의 대상은 main입니다. 파일 필터가 없으므로 필수 검증이 파일 필터 때문에 Pending에 머물지 않습니다. `contents: read` 권한만 사용하며 배포·커밋·승인·병합·댓글 작성 권한을 요청하지 않습니다. `pull_request_target`도 사용하지 않습니다.

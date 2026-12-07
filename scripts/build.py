@@ -13,9 +13,11 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 if __package__:
+    from .rss_feed import render_feed
     from .categories import CATEGORIES
     from .recommendations import recommend_related
 else:
+    from rss_feed import render_feed
     from categories import CATEGORIES
     from recommendations import recommend_related
 
@@ -207,6 +209,7 @@ def build(root=ROOT):
     (out / 'index.html').write_text(home, encoding='utf-8')
     (out / 'articles/index.html').write_text(env.get_template('article-list.html').render(
         articles=catalog, categories=CATEGORIES), encoding='utf-8')
+    (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
         existing = {node.find(f'{{{NS}}}loc').text for node in tree.getroot()}
