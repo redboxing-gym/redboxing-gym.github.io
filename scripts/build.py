@@ -50,6 +50,12 @@ def home_article_groups(catalog):
     return groups
 
 
+def article_list_lastmod(catalog):
+    """Date-based proxy for catalog changes; never use the build clock."""
+    return max((a[key] for a in catalog if not a.get('draft', False)
+                for key in ('published', 'updated') if key in a), default=None)
+
+
 class UniqueLoader(yaml.SafeLoader):
     pass
 
@@ -109,6 +115,10 @@ def load_articles(root):
         require(len(dates) == 1, f"Legacy publication date missing or ambiguous: {article['url']}")
         date.fromisoformat(dates[0])
         article['published'] = dates[0]
+        modified = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', original)
+        require(len(modified) == 1, f"Legacy modification date missing or ambiguous: {article['url']}")
+        date.fromisoformat(modified[0])
+        article['updated'] = modified[0]
     used = {a['url'] for a in legacy} | {'/articles/index.html'}
     articles = []
     for path in sorted((root / 'content/articles').glob('*.md')):
@@ -215,6 +225,9 @@ def build(root=ROOT):
         existing = {node.find(f'{{{NS}}}loc').text for node in tree.getroot()}
         entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
         ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + '/articles/index.html'
+        listing_date = article_list_lastmod(catalog)
+        if listing_date:
+            ET.SubElement(entry, f'{{{NS}}}lastmod').text = listing_date
         for a in public:
             require(a['canonical'] not in existing, f'Duplicate sitemap URL: {a["canonical"]}')
             entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
