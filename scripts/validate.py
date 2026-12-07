@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
-from build import BASE, NS, ROOT, home_article_groups, load_articles, require
+from build import BASE, NS, ROOT, article_list_lastmod, home_article_groups, load_articles, require
 from rss_feed import validate_feed
 
 
@@ -134,6 +134,9 @@ def validate(root, out, manifest, articles):
         entries = ET.parse(out / name).getroot().findall(f'{{{NS}}}url')
         urls = [n.find(f'{{{NS}}}loc').text for n in entries]
         require(len(urls) == len(set(urls)) and set(urls) == expected, f'{name}: sitemap URL mismatch')
+        listing = next(n for n in entries if n.findtext(f'{{{NS}}}loc') == BASE + '/articles/index.html')
+        require(listing.findtext(f'{{{NS}}}lastmod') == article_list_lastmod(manifest['articles'] + articles),
+                f'{name}: article listing lastmod mismatch')
     print(f'PASS: SEO, structured data, protected bytes, resources, anchors and sitemaps ({len(pages)} HTML files)')
 
 
