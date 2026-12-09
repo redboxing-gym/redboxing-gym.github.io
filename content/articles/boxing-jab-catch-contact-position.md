@@ -4,7 +4,7 @@ description: "잽을 뒷손으로 받았는데 내 글러브가 얼굴에 닿나
 slug: "boxing-jab-catch-contact-position"
 category: "boxing-technique"
 published: "2026-11-10"
-updated: "2026-11-10"
+updated: "2026-12-09"
 keywords: ["복싱 잽 캐치", "잽 막는 법", "뒷손 블록", "복싱 방어 연습"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-jab-catch-contact-position.html"
 kicker: "복싱 기술과 교정"

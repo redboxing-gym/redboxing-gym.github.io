@@ -4,7 +4,7 @@ title: "복싱 스텝 밟는 법: 앞뒤·좌우 이동과 발이 꼬이지 않�
 description: "복싱 스텝 밟는 법을 초보자 눈높이에서 설명합니다. 기본 스탠스부터 앞뒤·좌우 이동, 발이 꼬이지 않는 방법과 펀치 연결까지 알아보세요."
 slug: "boxing-footwork-feet-crossing"
 published: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-09"
 keywords: ["복싱 스텝", "복싱 풋워크", "초보 복싱", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-footwork-feet-crossing.html"
 kicker: "초보 복싱 스텝"

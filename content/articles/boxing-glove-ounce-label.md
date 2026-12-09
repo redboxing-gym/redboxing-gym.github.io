@@ -4,7 +4,7 @@ title: "복싱 글러브 온스별 차이와 선택법: 10·12·14·16oz 비교"
 description: "복싱 글러브 온스는 손 크기일까요? 10·12·14·16oz의 무게 차이와 백글러브·스파링 글러브의 용도, 초보자가 구매 전에 확인할 사항을 정리했습니다."
 slug: "boxing-glove-ounce-label"
 published: "2026-10-20"
-updated: "2026-10-27"
+updated: "2026-12-09"
 keywords: ["복싱 글러브 온스", "복싱 글러브 사이즈", "백글러브", "스파링 글러브", "초보 복싱"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-glove-ounce-label.html"
 kicker: "복싱 장비 가이드"
