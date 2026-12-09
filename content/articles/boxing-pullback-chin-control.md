@@ -4,7 +4,7 @@ description: "풀백을 할 때 고개만 젖히고 있나요? 뒷다리로 체�
 slug: "boxing-pullback-chin-control"
 category: "boxing-technique"
 published: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-09"
 keywords: ["복싱 풀백", "복싱 뒤로 피하기", "풀백 턱 들림"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-pullback-chin-control.html"
 kicker: "복싱 기술과 교정"
@@ -41,7 +41,7 @@ draft: false
 
 ## 혼자서는 턱의 방향과 복귀부터 확인하세요
 
-이 연습은 실제 공격을 피하는 시험이 아니라 자세를 점검하기 위한 제안입니다. 주변 공간을 비우고 상대나 표적 없이 천천히 해 보세요.
+먼저 주변 공간을 확보하고 상대 없이 천천히 움직이며 풀백 자세를 점검하세요.
 
 먼저 기본 가드에서 정면의 눈높이에 시선 기준을 정합니다. 앞무릎의 굽힘을 조금 줄이면서 뒷무릎을 굽혀 체중을 받아 보세요. 머리는 상체와 함께 조금 뒤로 이동하고 양손은 얼굴 가까이에 남습니다. 억지로 크게 기울이지 않아도 됩니다.
 
