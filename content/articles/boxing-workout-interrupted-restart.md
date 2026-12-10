@@ -4,7 +4,7 @@ description: "전화나 일정 때문에 복싱 연습이 끊겼을 때 처음�
 slug: "boxing-workout-interrupted-restart"
 category: "workout-programs"
 published: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-10"
 keywords: ["운동 중단 후 재개", "복싱 연습 계획", "운동 시간 조절"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-workout-interrupted-restart.html"
 kicker: "운동 실전 연구소"
@@ -19,7 +19,7 @@ draft: false
 
 혼자 복싱 연습을 하다가 급한 연락을 받고 자리를 비웠다고 가정해 보겠습니다. 돌아와 보니 계획했던 라운드를 모두 하기에는 시간이 모자랍니다. 끝낸 운동까지 지우고 처음부터 다시 하거나, 휴식을 줄여 남은 양을 밀어 넣어야 할까요?
 
-**끝낸 분량은 남겨 두고, 다시 움직일 준비와 남은 시간을 확인한 뒤 오늘의 계획을 줄여 보세요.** 아래는 기본 동작을 배운 성인이 비접촉 개인 연습을 재구성하는 제안입니다. 실제 참가자에게 적용해 성과를 측정한 프로그램은 아닙니다. 수업 중이라면 코치에게 다시 시작할 과제를 확인하세요.
+**끝낸 분량은 남겨 두고, 다시 움직일 준비와 남은 시간을 확인한 뒤 오늘의 계획을 줄여 보세요.** 아래는 기본 동작을 배운 성인이 비접촉 개인 연습을 재구성하는 제안입니다. 수업 중이라면 코치에게 다시 시작할 과제를 확인하세요.
 
 ![끝낸 분량 표시, 느린 움직임 확인, 과제 하나 선택, 시간이 없으면 마무리하는 네 컷 요약](/assets/img/boxing-workout-interrupted-restart-comic.webp)
 
