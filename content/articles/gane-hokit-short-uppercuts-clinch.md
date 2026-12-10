@@ -4,7 +4,7 @@ description: "시릴 가네가 UFC 334에서 조시 호킷을 48-47 전원일치
 slug: "gane-hokit-short-uppercuts-clinch"
 category: "match-analysis"
 published: "2026-11-16"
-updated: "2026-11-16"
+updated: "2026-12-10"
 keywords: ["가네 호킷 결과", "UFC 334", "근접전 어퍼컷"]
 canonical: "https://redboxing-gym.github.io/articles/gane-hokit-short-uppercuts-clinch.html"
 kicker: "격투 스포츠 경기 돌아보기"
@@ -21,7 +21,7 @@ RMC Sport Combat이 공개한 이번 경기 하이라이트입니다. 가까이 
 
 [[youtube:W4uPeB4TMLU]]
 
-## 호킷이 가까이 붙었는데도 왜 타격 공방이 계속됐을까요?
+## 호킷의 접근과 가네의 응수
 
 이번 승부는 가네가 멀리서만 때리며 마무리한 경기가 아니었습니다. 호킷은 전진하면서 테이크다운, 즉 상대를 넘어뜨리는 공격을 시도했고, 가네는 이를 막거나 일어난 뒤 다시 타격했습니다. 두 선수가 서로 붙잡고 자세를 다투는 **클린치**도 중요한 전장이었습니다.
 
