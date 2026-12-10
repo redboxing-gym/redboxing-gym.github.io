@@ -4,7 +4,7 @@ description: "조니 워커가 왈도 코르테스아코스타를 3라운드 TKO
 slug: "walker-cortes-acosta-backfist-hook"
 category: "match-analysis"
 published: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-10"
 keywords: ["워커 코르테스아코스타 결과", "UFC 베이거스 124", "오른손 훅 연결"]
 canonical: "https://redboxing-gym.github.io/articles/walker-cortes-acosta-backfist-hook.html"
 kicker: "격투 스포츠 경기 분석"
@@ -29,7 +29,7 @@ UFC 공식 보도는 초반 워커의 다리 공격에도 코르테스아코스�
 
 UFC 보도 역시 궤적을 바꾸어 머리 쪽으로 올라가는 이른바 물음표 킥이 반격의 기회를 만들었다고 전합니다. 다만 킥을 맞기 직전 상대가 어느 손을 얼마나 내렸는지까지 이 기록만으로 단정할 수는 없습니다.
 
-## 백피스트와 오른손 훅은 왜 나누어 보아야 할까요?
+## 백피스트와 오른손 훅의 공격 경로
 
 리얼 컴뱃 미디어는 **백피스트 이후 오른손 훅으로 다운을 만들고, 후속 펀치가 이어졌다**고 기록합니다. 앞선 공격에 흔들린 상황과 실제 다운을 만든 공격을 구분하는 것이 이번 마무리를 이해하는 출발점입니다.
 
