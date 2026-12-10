@@ -4,7 +4,7 @@ description: "스트리트 파이터 6의 체력 게이지와 프로복싱의 �
 slug: "street-fighter-6-health-bar-boxing-scoring"
 category: "combat-culture"
 published: "2026-11-11"
-updated: "2026-11-11"
+updated: "2026-12-10"
 keywords: ["스트리트 파이터 6 체력 게이지", "복싱 판정", "복싱 10점제"]
 canonical: "https://redboxing-gym.github.io/articles/street-fighter-6-health-bar-boxing-scoring.html"
 kicker: "게임으로 여는 복싱 관전"
@@ -35,7 +35,7 @@ PlayVS의 스트리트 파이터 6 대회 규정은 KO가 나오기 전에 라�
 
 프로복싱에서 사용하는 **10점 우선제**는 보통 라운드의 승자에게 10점, 패자에게 9점 이하를 주는 방식입니다. 일반적인 우세는 10대9로 기록합니다. 다운이나 매우 큰 우세가 있으면 10대8 등이 나올 수 있으며, 반칙 감점도 점수에 영향을 줍니다. [ABC 채점 지침](https://www.abcboxing.com/abc-regulatory-guidelines/)
 
-따라서 10대9는 펀치를 열 번과 아홉 번 맞혔다는 뜻이 아닙니다. 10점을 받은 선수의 체력이 가득 남았다는 뜻도 아닙니다. **그 라운드의 우열을 점수로 표현한 것**입니다.
+10대9는 해당 라운드에서 한 선수가 우세했다는 채점 결과입니다.
 
 계산만 보기 위한 가상의 4라운드 예를 들어 보겠습니다. 한 채점자가 빨간 코너 선수에게 세 라운드를 각각 10대9로 주고, 나머지 한 라운드는 파란 코너에게 10대8로 줬다고 가정합니다. 별도 감점이 없다면 합계는 빨간 코너 38점, 파란 코너 37점입니다.
 
