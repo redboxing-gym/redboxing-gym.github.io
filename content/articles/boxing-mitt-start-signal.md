@@ -1,14 +1,14 @@
 ---
 category: "boxing-technique"
-title: "복싱 미트가 올라오면 바로 쳐야 할까? 초보자를 위한 타이밍과 거리 연습"
+title: "복싱 미트 치는 법: 거리와 타이밍 맞추기"
 description: "처음 복싱 미트를 칠 때는 신호만 기다리는 것이 아니라 표적을 보고 거리와 타이밍을 맞추는 연습이 중요합니다. 잽부터 원투까지 단계별 미트 훈련을 소개합니다."
 slug: "boxing-mitt-start-signal"
 published: "2026-10-29"
-updated: "2026-10-29"
+updated: "2026-12-09"
 keywords: ["복싱 미트 연습", "미트 트레이닝", "복싱 원투"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-mitt-start-signal.html"
 kicker: "생활체육 복싱 입문"
-lead: "코치가 미트를 보여주는 순간은 단순한 출발 신호가 아닙니다. 표적을 읽고, 거리를 맞추고, 펀치를 낸 뒤 자세를 되찾는 연습의 시작입니다."
+lead: "코치가 미트를 들어 올리면 표적의 위치와 거리를 파악하고 펀치를 뻗으세요. 타격 후에는 다음 동작을 준비할 수 있도록 자세를 회복합니다."
 hero_image: "/assets/img/boxing-mitt-start-signal-hero.webp"
 hero_alt: "글러브를 낀 초보자가 펀치를 멈춘 채 미트를 든 코치와 시작 신호를 확인하는 모습"
 tags: ["초보자", "미트 훈련", "거리 조절"]
