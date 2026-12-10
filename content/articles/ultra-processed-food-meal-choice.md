@@ -1,14 +1,14 @@
 ---
-title: "가공식품, 다이어트할 때 정말 피해야 할까요?"
+title: "초가공식품을 먹었더니 하루 500kcal를 더 먹었다?"
 description: "가공식품은 다이어트의 적일까요? 가공 정도가 높은 식단에서 하루 약 500kcal를 더 먹은 실험을 살펴보고, 일상에서 부담 없이 식사를 바꾸는 방법을 알아봅니다."
 slug: "ultra-processed-food-meal-choice"
 category: "weight-management"
 published: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-10"
 keywords: ["가공식품", "초가공식품", "다이어트"]
 canonical: "https://redboxing-gym.github.io/articles/ultra-processed-food-meal-choice.html"
 kicker: "다이어트·체중 관리"
-lead: "가공식품을 무조건 끊어야 할까요? 중요한 건 음식의 이름보다 내가 얼마나 쉽게 많이 먹게 되는지 살펴보는 거예요."
+lead: "초가공식품 위주의 식단에서는 실제로 먹는 양도 늘어날까요? 두 가지 식단을 비교한 실험 결과를 살펴봐요."
 hero_image: "/assets/img/ultra-processed-food-meal-choice-hero.webp"
 hero_alt: "포장된 식품과 밥·채소·달걀을 살펴보며 한 끼를 구성하는 사람"
 tags: ["가공식품", "초가공식품", "식사량"]
@@ -19,7 +19,7 @@ draft: false
 
 과자 한 봉지만 먹으려다 어느새 바닥을 본 적 있나요? 바쁜 날에는 간편식으로 끼니를 해결하고, 저녁에는 달콤한 간식을 찾게 되기도 하죠.
 
-다이어트를 시작하면 이런 가공식품부터 전부 끊어야 할 것 같지만, **무조건 금지하기보다 왜 자꾸 많이 먹게 되는지** 살펴보는 게 더 현실적인 출발점이에요.
+평소 자주 먹는 가공식품 중 어떤 음식의 섭취량을 조절하기 어려운지 확인해 보세요.
 
 실제로 사람들이 가공 정도가 높은 식단을 먹었을 때 평소보다 더 많은 열량을 섭취한 흥미로운 실험이 있어요.
 
