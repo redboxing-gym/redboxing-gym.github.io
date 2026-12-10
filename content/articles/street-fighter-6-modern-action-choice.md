@@ -4,7 +4,7 @@ description: "스트리트 파이터 6의 간편한 필살기와 어시스트 �
 slug: "street-fighter-6-modern-action-choice"
 category: "combat-culture"
 published: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-10"
 keywords: ["스트리트 파이터 6 모던 조작", "모던 필살기", "격투게임 판단"]
 canonical: "https://redboxing-gym.github.io/articles/street-fighter-6-modern-action-choice.html"
 kicker: "격투게임을 읽는 관점"
@@ -19,7 +19,7 @@ draft: false
 
 격투게임에서는 원하는 기술이 나오지 않아 아쉬울 때도 있지만, 기술이 정확히 나왔는데 상대가 이미 피한 상황도 생각해 볼 수 있습니다. 두 실패는 고칠 부분이 다릅니다. 앞의 경우에는 입력을, 뒤의 경우에는 그 기술을 선택한 상황을 돌아봐야 합니다.
 
-스트리트 파이터 6의 모던 조작은 이 차이를 살펴보기 좋은 소재입니다. 복잡한 손 조작의 부담을 줄인 뒤에도 플레이어에게 어떤 질문이 남을까요? 핵심은 **‘낼 수 있는 기술’과 ‘지금 쓸 만한 기술’ 사이의 간격**입니다.
+스트리트 파이터 6의 모던 조작은 이 차이를 살펴보기 좋은 소재입니다. 복잡한 손 조작의 부담을 줄인 뒤에도 플레이어에게 어떤 질문이 남을까요? 기술 입력에 성공해도 상대와의 거리와 타이밍에 따라 결과가 달라집니다.
 
 ![입력은 간단해져도 상대를 보고 기술을 고르는 판단은 남는다는 내용을 위에서 아래로 읽는 네 컷 만화](/assets/img/street-fighter-6-modern-action-choice-comic.webp)
 
