@@ -4,11 +4,11 @@ description: "시푸의 구조 시스템은 상대가 버티는 능력을 어떻
 slug: "sifu-structure-breaking-balance"
 category: "combat-culture"
 published: "2026-11-16"
-updated: "2026-11-16"
+updated: "2026-12-10"
 keywords: ["시푸 구조 게이지", "시푸 전투 시스템", "유도 기울이기"]
 canonical: "https://redboxing-gym.github.io/articles/sifu-structure-breaking-balance.html"
 kicker: "게임으로 읽는 격투기"
-lead: "상대를 얼마나 때렸는지와 상대가 얼마나 안정적으로 버티는지는 다른 질문입니다. 시푸의 구조 시스템에서 출발해, 넘어뜨리기 전에 만들어지는 기회를 살펴봅니다."
+lead: "시푸의 구조 게이지는 상대의 방어를 무너뜨릴 기회를 보여 줍니다. 실제 유도의 균형 무너뜨리기와 비교해 봅니다."
 hero_image: "/assets/img/sifu-structure-breaking-balance-hero.webp"
 hero_alt: "시푸를 연상시키는 무술가가 상대의 팔을 흘리며 상대가 버티는 자세를 흐트러뜨리는 장면"
 tags: ["시푸", "게임 전투", "균형", "유도"]
