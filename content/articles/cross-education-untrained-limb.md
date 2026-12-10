@@ -4,7 +4,7 @@ description: "한쪽 팔다리의 훈련이 반대쪽 근력에도 영향을 주
 slug: "cross-education-untrained-limb"
 category: "exercise-science"
 published: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-10"
 keywords: ["교차교육", "한쪽 팔 운동", "근력 전이", "신경 적응"]
 canonical: "https://redboxing-gym.github.io/articles/cross-education-untrained-limb.html"
 kicker: "몸의 좌우를 잇는 운동과학"
@@ -17,7 +17,7 @@ draft: false
 
 오른팔만 저항 운동을 했다면 왼팔의 힘은 그대로일까요? 연구에서는 직접 훈련하지 않은 반대쪽 팔다리에서도 힘이 증가하는 현상이 관찰됩니다. 이를 **교차교육**이라고 합니다. 여기서 교육은 한쪽에서 얻은 수행 능력이 다른 쪽으로 전이된다는 뜻입니다.
 
-다만 ‘한쪽만 운동해도 양쪽 운동이 끝난다’는 의미는 아닙니다. **반대쪽에서 무엇을 측정했는지**가 핵심입니다.
+반대쪽 근육에서 어떤 수행 능력이 달라졌는지 살펴보겠습니다.
 
 ![한쪽 훈련이 반대쪽 힘으로 전이될 수 있지만 근육 성장과는 다르며 양쪽 동작은 직접 익혀야 한다는 네 컷 요약](/assets/img/cross-education-untrained-limb-comic.webp)
 
