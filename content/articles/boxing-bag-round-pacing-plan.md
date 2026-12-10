@@ -4,11 +4,11 @@ description: "샌드백을 시작하자마자 몰아쳐서 후반에 손을 놓�
 slug: "boxing-bag-round-pacing-plan"
 category: "workout-programs"
 published: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-10"
 keywords: ["샌드백 라운드", "복싱 페이스 조절", "샌드백 연습 계획"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-bag-round-pacing-plan.html"
 kicker: "운동 실전 연구소"
-lead: "첫 구간에 많이 치는 대신, 마지막 구간에도 계획한 타격을 할 수 있는지 살펴보세요. 오늘의 목표는 최대 횟수가 아니라 배분입니다."
+lead: "첫 구간에 많이 치는 대신, 마지막 구간에도 계획한 타격을 할 수 있는지 살펴보세요. 라운드 전체에 타격 횟수를 고르게 배분해 보세요."
 hero_image: "/assets/img/boxing-bag-round-pacing-plan-hero.webp"
 hero_alt: "샌드백 옆에서 타이머와 세 구간 연습 계획을 살펴보는 운동인"
 tags: ["샌드백", "훈련 계획", "페이스 조절"]
