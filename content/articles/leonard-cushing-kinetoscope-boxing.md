@@ -4,7 +4,7 @@ description: "레너드–커싱 복싱 필름은 라운드별로 판매됐습�
 slug: "leonard-cushing-kinetoscope-boxing"
 category: "combat-history"
 published: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-10"
 keywords: ["복싱 영상 역사", "레너드 커싱", "키네토스코프"]
 canonical: "https://redboxing-gym.github.io/articles/leonard-cushing-kinetoscope-boxing.html"
 kicker: "격투기 역사"
@@ -27,7 +27,7 @@ draft: false
 
 블랙 마리아는 에디슨의 웨스트오렌지 연구소 근처에 세워져 1893년 2월 완공된 영화 제작 시설입니다. 복싱은 이 촬영소에서 필름에 담을 소재가 됐습니다. [럿거스대학교 에디슨 문서 프로젝트](https://edison.rutgers.edu/research/motion-picture-catalogs/catalogs-and-the-early-motion-picture-industry/the-peephole-kinetoscope)
 
-이 사례를 오늘날의 경기 생중계와 똑같이 생각하면 중요한 차이를 놓칩니다. 관객에게 전달되는 것은 그 순간 벌어지는 승부가 아니라, 미리 촬영해 필름에 담은 움직임이었습니다. 관람 시점과 촬영 시점이 분리된 셈입니다.
+관객은 미리 촬영된 경기 필름을 원하는 시간에 관람할 수 있었습니다.
 
 ## 큰 스크린 대신 상자 안을 들여다봤습니다
 
