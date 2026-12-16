@@ -314,6 +314,48 @@
   line-height: 1.9;
 }
 
+.article-body table {
+  width: 100%;
+  margin-block: 1.5rem 2rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.article-body :is(th, td) {
+  padding: 0.8rem 1rem;
+  border: 1px solid #cbd0d6;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--redboxing-dark);
+  color: #fff;
+  border-color: #555;
+  border-bottom: 3px solid var(--redboxing-red);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.article-body tbody tr:nth-child(even) {
+  background: #f3f5f7;
+}
+
+.article-body td:first-child {
+  font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+  .article-body table {
+    font-size: 0.9375rem;
+  }
+
+  .article-body :is(th, td) {
+    padding: 0.625rem 0.375rem;
+  }
+}
+
 /* Markdown images: preserve proportions without enlarging small originals. */
 .article-body img {
   display: block;
