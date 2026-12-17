@@ -1,0 +1,32 @@
+---
+slug: "han-su-an-london-1948-boxing-bronze"
+title: "준결승에서 지고도 링에 한 번 더: 한수안의 1948년 복싱 동메달"
+description: "1948년 런던 올림픽에서 한수안은 준결승 패배 뒤 3위 결정전을 치렀습니다. 한국 최초의 올림픽 복싱 메달이 나온 과정을 당시 대회 기록으로 살펴봅니다."
+category: "combat-history"
+keywords: ["한수안","1948 런던 올림픽 복싱","한국 첫 올림픽 복싱 동메달","복싱 3위 결정전"]
+tags: ["격투기 역사","한수안","런던 올림픽","한국 복싱","플라이급"]
+kicker: "1948년 런던, 동메달을 건 마지막 경기"
+lead: "1948년 런던 올림픽에서 한수안은 준결승에서 졌습니다. 하지만 그의 대회는 거기서 끝나지 않았습니다. 당시 복싱은 3위 결정전을 따로 치렀고, 한수안은 그 경기에서 한국의 첫 올림픽 복싱 메달을 땄습니다."
+hero_alt: "1940년대 런던 실내 경기장의 복싱 링을 바라보는 한국 선수를 그린 역사 삽화"
+published: "2026-12-16"
+updated: "2026-12-16"
+canonical: "https://redboxing-gym.github.io/articles/han-su-an-london-1948-boxing-bronze.html"
+hero_image: "/assets/img/han-su-an-london-1948-boxing-bronze-hero.webp"
+draft: false
+---
+
+1948년 8월 12일, 런던 올림픽 남자 복싱 플라이급 준결승에서 한수안은 이탈리아의 스파르타코 반디넬리(Spartaco Bandinelli)에게 판정으로 졌습니다. 결승에는 오르지 못했지만 다음 날 일정이 남아 있었습니다. 그때는 준결승에서 진 두 선수가 **동메달 한 개를 놓고 다시 겨뤘습니다.**
+
+![1948년 런던 올림픽 복싱 네 컷. 플라이급 한수안은 준결승에서 판정으로 졌지만 별도의 3위 결정전에 다시 올라 판정승으로 한국 복싱의 첫 올림픽 메달을 받았습니다.](/assets/img/han-su-an-london-1948-boxing-bronze-comic.webp)
+
+## 정부 수립을 앞두고 런던에 간 선수단
+
+대회는 1948년 7월 29일에 시작했습니다. 대한민국 정부가 수립된 8월 15일보다 앞선 때였습니다. [대한민국역사박물관](https://www.much.go.kr/webzine/vol48/sub/sub1.html)은 당시 한국이 미군정 아래에 있었지만 국제올림픽위원회의 가입 승인을 받고 런던 대회에 출전했다고 설명합니다. [국가기록원](https://theme.archives.go.kr/next/photo/olympic01List.do?page=1)의 집계로는 한국 선수단은 약 67명이었으며, 7개 종목에 참가했습니다.
+
+한수안이 출전한 남자 플라이급에는 26개국에서 26명이 실제로 참가했습니다. [대회 공식 보고서](https://stillmed.olympic.org/Documents/Reports/Official%20Past%20Games%20Reports/Summer/1948/ENG/1948-RO-S-London_III.pdf#page=57)에 따르면 한수안은 오스트리아의 로베르트 가우스테러(Robert Gausterer), 프랑스의 막심 코생(Maxime Cochin)과의 경기에서 이겼고, 네덜란드의 아피 코르만(Appie Corman)을 넘어 준결승에 진출했습니다. 공식 보고서의 대진표에서 한수안의 이름 옆에 적힌 국가는 ‘Korea’입니다.
+
+## 패자 두 명 중 한 명만 시상대로 갔습니다
+
+8월 13일, 한수안의 3위 결정전 상대는 체코슬로바키아의 프란티셰크 마이들로흐(František Majdloch)였습니다. 마이들로흐 역시 준결승에서 패한 선수였습니다. 그를 꺾고 결승에 오른 아르헨티나의 파스쿠알 페레스는 반디넬리를 이겨 금메달을 땄습니다. 한수안은 별도의 경기에서 마이들로흐를 판정으로 꺾어 동메달을 받았습니다. [1948년 대회 대진 및 결과](https://www.olympedia.org/results/22214?id=24854)
+
+1948년 런던에서 한국이 딴 메달은 두 개였습니다. 역도 미들급의 김성집이 먼저 동메달을 획득했고, 한수안이 복싱에서 동메달을 더했습니다. [국가기록원 대회 기록](https://theme.archives.go.kr/next/internationalSport/olympicGameA.do)에서 두 종목을 함께 확인할 수 있습니다. 한수안의 메달은 한국의 전체 첫 메달이 아니라, **한국 복싱이 올림픽에서 얻은 첫 메달**입니다. 대회 공식 보고서에는 그 3위를 결정한 별도의 판정승도 남아 있습니다.
