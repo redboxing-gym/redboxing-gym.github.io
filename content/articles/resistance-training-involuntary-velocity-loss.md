@@ -17,7 +17,7 @@ draft: false
 
 스쿼트에서 내려가는 속도는 일정하게 두고 매번 바를 힘차게 올려 보세요. 앞쪽 반복은 여유 있게 올라가지만 뒤로 갈수록 같은 의도에도 바가 느려질 수 있습니다. **반복 속도를 일부러 늦춘 것인지, 빠르게 움직이려는데도 느려진 것인지** 먼저 구분해야 합니다.
 
-![같은 무게로 스쿼트하는 사람의 빠른 초반 반복과 느린 후반 반복, 일부러 속도를 낮춘 별도 상황을 비교하는 네 컷](/assets/img/resistance-training-involuntary-velocity-loss-comic.webp)
+![같은 깊이와 무게의 스쿼트가 세트 후반에 느려지는 모습, 계획적으로 천천히 하는 세트와의 구분, 같은 무게와 깊이로 영상을 비교하는 네 컷](/assets/img/resistance-training-involuntary-velocity-loss-comic.webp)
 
 ## 같은 무게인데 바에 속도가 붙지 않는 이유
 
