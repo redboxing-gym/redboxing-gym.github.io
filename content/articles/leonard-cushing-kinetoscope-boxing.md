@@ -19,7 +19,7 @@ draft: false
 
 이 이야기를 여는 단서는 승패보다 판매 문구입니다. 당시 에디슨 필름 카탈로그는 이 작품을 **라운드별로 판매한다**고 소개했습니다. 복싱의 움직임을 필름 상품으로 다루던 초기의 모습입니다. [AFI 작품 기록](https://catalog.afi.com/Film/41261-LEONARD--CUSHING-FIGHT)
 
-![1894년 복싱 촬영, 라운드별 필름 판매, 관람기를 통한 개인 관람, 링 밖으로 넓어진 관객을 차례로 보여주는 4컷 만화](/assets/img/leonard-cushing-kinetoscope-boxing-comic.webp)
+![1894년 블랙 마리아 촬영소의 복싱 촬영, 라운드별 필름 판매, 한 사람씩 관람기를 들여다보는 모습과 링 밖으로 넓어진 관람을 차례로 보여주는 네 컷](/assets/img/leonard-cushing-kinetoscope-boxing-comic.webp)
 
 ## 경기장이 아니라 촬영소에 들어간 복싱
 
