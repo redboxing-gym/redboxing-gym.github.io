@@ -14,6 +14,7 @@ import unittest
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -189,6 +190,18 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         self.assertEqual(seen_tags, expected_tags)
 
     def test_weight_category_empty_then_populated_in_existing_ui(self):
+        # Exercise the empty state independently of the live article count.
+        def fixture_catalog(root):
+            manifest, legacy, articles = load_articles(root)
+            for article in legacy + articles:
+                if article['category'] == 'weight-management' and article.get('slug') != 'weight-category-fixture':
+                    article['category'] = 'workout-programs'
+                    article['category_label'] = CATEGORIES['workout-programs']
+            return manifest, legacy, articles
+
+        with patch('build.load_articles', fixture_catalog):
+            build(self.root)
+        self.addCleanup(build, self.root)
         for width in [360, 390, 1440]:
             page = self.page(width=width)
             page.goto(self.url + '/articles/index.html', wait_until='networkidle')
@@ -211,7 +224,8 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         try:
             target.write_text('---\n' + yaml.safe_dump(meta, allow_unicode=True)
                               + '---\n' + body, encoding='utf-8')
-            build(self.root)
+            with patch('build.load_articles', fixture_catalog):
+                build(self.root)
             for width in [360, 390, 1440]:
                 with self.subTest(width=width):
                     page = self.page(width=width)
@@ -239,7 +253,6 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                     self.screenshot(page, f'weight-article-{width}')
         finally:
             target.unlink(missing_ok=True)
-            build(self.root)
 
 
 if __name__ == '__main__':

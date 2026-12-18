@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from build import ROOT, build, home_article_groups, load_articles
@@ -98,6 +99,16 @@ class CategoryTests(unittest.TestCase):
         listing = (out / 'articles/index.html').read_text(encoding='utf-8')
         self.assertEqual(listing.count('data-article-card'), len(legacy) + len(public))
         selected = sum(len(group['articles']) for group in home_article_groups(legacy + public))
+        for html, count, eager in [(home, selected, 0), (listing, len(legacy) + len(public), 2)]:
+            images = re.findall(r'<img src="(/assets/card-images/[^"]+)" width="(\d+)" height="(\d+)" loading="(\w+)"', html)
+            self.assertEqual(len(images), count)
+            for index, (src, width, height, loading) in enumerate(images):
+                self.assertEqual(loading, 'eager' if index < eager else 'lazy')
+                with Image.open(out / src.lstrip('/')) as image:
+                    image.load()
+                    self.assertEqual(image.format, 'WEBP')
+                    self.assertEqual(image.size, (int(width), int(height)))
+                    self.assertLessEqual(max(image.size), 864)
         self.assertEqual(home.count('class="article-category"'), selected)
         self.assertEqual(re.findall(r'<button[^>]+data-category="([^"]+)"', listing),
                          ['all', *CATEGORIES])
@@ -111,6 +122,7 @@ class CategoryTests(unittest.TestCase):
             self.assertIn(article['category_label'], listing)
         for article in public:
             html = (out / article['url'].lstrip('/')).read_text(encoding='utf-8')
+            self.assertIn(f'src="{article["hero_image"]}"', html)
             self.assertIn(f'카테고리 · {article["category_label"]}', html)
             self.assertIn('href="/articles/index.html">전체 글 목록 보기', html)
             for tag in article['tags']:
