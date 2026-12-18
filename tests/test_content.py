@@ -18,7 +18,7 @@ class ContentTests(unittest.TestCase):
             shutil.copytree(ROOT / name, self.root / name)
         for path in ROOT.glob('*.html'):
             shutil.copy2(path, self.root / path.name)
-        for name in ['robots.txt', 'sitemap.xml', 'sitemap-pages.xml']:
+        for name in ['favicon.ico', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml']:
             shutil.copy2(ROOT / name, self.root / name)
         self.draft = self.root / 'content/articles/boxing-first-class.md'
 

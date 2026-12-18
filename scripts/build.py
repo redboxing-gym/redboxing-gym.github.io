@@ -193,7 +193,7 @@ def build(root=ROOT):
     out.mkdir()
     for folder in ['assets', 'css', 'js', 'articles']:
         shutil.copytree(root / folder, out / folder)
-    for path in ['index.html', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml',
+    for path in ['index.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml',
                  'google23bb310db4f0bb3a.html', 'navera7eccb22797895e11709710faa396cbf.html']:
         shutil.copy2(root / path, out / path)
     env = Environment(loader=FileSystemLoader(root / 'templates'), undefined=StrictUndefined,
