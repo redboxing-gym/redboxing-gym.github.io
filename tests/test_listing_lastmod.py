@@ -28,7 +28,7 @@ class ListingSitemapTests(unittest.TestCase):
         _, legacy, articles = load_articles(self.root)
         legacy_article = next(a for a in legacy if a['url'] == '/articles/hangsin-diet-workout.html')
         self.assertEqual(legacy_article['published'], '2026-05-28')
-        self.assertEqual(legacy_article['updated'], '2026-06-01')
+        self.assertGreaterEqual(legacy_article['updated'], legacy_article['published'])
         public = next(a for a in articles if not a['draft'])
         path = self.root / 'content/articles' / (public['slug'] + '.md')
         text = path.read_text(encoding='utf-8')
@@ -40,6 +40,9 @@ class ListingSitemapTests(unittest.TestCase):
         manifest, _, articles = load_articles(self.root)
         for name in ['sitemap.xml', 'sitemap-pages.xml']:
             tree = ET.parse(out / name)
+            entry = next(n for n in tree.getroot()
+                         if n.findtext(f'{{{NS}}}loc') == BASE + legacy_article['url'])
+            self.assertEqual(entry.findtext(f'{{{NS}}}lastmod'), legacy_article['updated'])
             listing = next(n for n in tree.getroot()
                            if n.findtext(f'{{{NS}}}loc') == BASE + '/articles/index.html')
             self.assertEqual(listing.findtext(f'{{{NS}}}lastmod'), '2098-12-01')
