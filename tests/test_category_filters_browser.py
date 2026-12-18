@@ -38,7 +38,7 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         cls.root = Path(cls.temp.name)
         for name in ['assets', 'css', 'js', 'articles', 'content', 'templates']:
             shutil.copytree(ROOT / name, cls.root / name)
-        for name in ['index.html', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml',
+        for name in ['index.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml',
                      'google23bb310db4f0bb3a.html', 'navera7eccb22797895e11709710faa396cbf.html']:
             shutil.copy2(ROOT / name, cls.root / name)
         out = build(cls.root)
