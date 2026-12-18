@@ -74,6 +74,16 @@ def validate(root, out, manifest, articles):
     for path in ['index.html', 'articles/index.html',
                  *[a['url'].lstrip('/') for a in articles if not a['draft']]]:
         require(pages[path].feed_links == [BASE + '/rss.xml'], f'{path}: RSS discovery missing or duplicated')
+    for a in manifest['articles']:
+        path = a['url'].lstrip('/')
+        require((out / path).read_bytes() == (root / path).read_bytes(), f'Legacy output changed: {path}')
+        page = pages[path]
+        url = BASE + a['url']
+        require(page.canonicals == [url], f'{path}: missing legacy canonical')
+        require(len(page.schemas) == 1 and page.schemas[0].get('@type') == 'Article'
+                and page.schemas[0].get('mainEntityOfPage', {}).get('@id') == url
+                and page.schemas[0].get('datePublished') == a['published']
+                and page.schemas[0].get('dateModified') == a['updated'], f'{path}: legacy schema mismatch')
     canonicals = set()
     # Validate draft body resources without writing or adding draft pages to public output.
     checks = list(pages.items()) + [(a['url'].lstrip('/'), Page(a['body'])) for a in articles if a['draft']]

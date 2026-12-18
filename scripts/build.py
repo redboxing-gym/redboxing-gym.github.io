@@ -108,6 +108,7 @@ def load_articles(root):
                 f'Protected file changed: {path}')
     legacy = manifest['articles']
     for article in legacy:
+        require(re.fullmatch(r'/articles/[a-z0-9-]+\.html', article['url']), 'Invalid legacy URL')
         set_category_label(article, article['url'])
         # Read the immutable original date rather than inventing a legacy date.
         original = (root / article['url'].lstrip('/')).read_text(encoding='utf-8')
@@ -118,6 +119,7 @@ def load_articles(root):
         modified = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', original)
         require(len(modified) == 1, f"Legacy modification date missing or ambiguous: {article['url']}")
         date.fromisoformat(modified[0])
+        require(modified[0] >= dates[0], f"Legacy modification predates publication: {article['url']}")
         article['updated'] = modified[0]
     used = {a['url'] for a in legacy} | {'/articles/index.html'}
     articles = []
@@ -222,7 +224,9 @@ def build(root=ROOT):
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
-        existing = {node.find(f'{{{NS}}}loc').text for node in tree.getroot()}
+        existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
+        for a in legacy:
+            existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = a['updated']
         entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
         ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + '/articles/index.html'
         listing_date = article_list_lastmod(catalog)

@@ -26,7 +26,7 @@ class HistoryPolicyTests(unittest.TestCase):
         self.git('config', 'core.autocrlf', 'false')
         self.git('remote', 'add', 'origin', self.root.as_uri())
         manifest = json.loads((ROOT / 'content/legacy-articles.json').read_text(encoding='utf-8'))
-        for path in manifest['protected']:
+        for path in [*manifest['protected'], *(a['url'].lstrip('/') for a in manifest['articles'])]:
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, target)
@@ -191,7 +191,16 @@ class HistoryPolicyTests(unittest.TestCase):
 
     def test_legacy_protection_in_both_modes(self):
         base = self.git('rev-parse', 'HEAD')
-        for path in ['articles/boxing-diet-beginner.html', 'google23bb310db4f0bb3a.html']:
+        article = self.root / 'articles/boxing-diet-beginner.html'
+        edited = article.read_bytes().replace(b'<article class="article-body">', b'<article class="article-body"><p>Edit</p>')
+        article.write_bytes(edited)
+        for mode in ['pr', 'deployment']:
+            self.policy(mode=mode, base_sha=base)
+            article.write_bytes(edited.replace(b'"datePublished": "2026-05-28"', b'"datePublished": "2026-05-27"'))
+            with self.assertRaisesRegex(ValueError, 'Legacy publication date changed'):
+                self.policy(mode=mode, base_sha=base)
+            article.write_bytes(edited)
+        for path in ['google23bb310db4f0bb3a.html', 'navera7eccb22797895e11709710faa396cbf.html']:
             original = (self.root / path).read_bytes()
             (self.root / path).write_bytes(original + b'changed')
             for mode in ['pr', 'deployment']:

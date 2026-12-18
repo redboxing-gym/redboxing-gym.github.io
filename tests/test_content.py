@@ -61,11 +61,16 @@ class ContentTests(unittest.TestCase):
         build(self.root)
         self.assertEqual(first, {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in out.rglob('*') if p.is_file()})
 
-    def test_legacy_bytes_protected(self):
+    def test_legacy_edits_copied_and_output_tampering_rejected(self):
         path = self.root / 'articles/boxing-diet-beginner.html'
-        path.write_bytes(path.read_bytes() + b'changed')
-        with self.assertRaisesRegex(ValueError, 'Protected file changed'):
-            build(self.root)
+        path.write_bytes(path.read_bytes().replace(b'<h1>', b'<h1>Edited '))
+        out = build(self.root)
+        result = out / 'articles' / path.name
+        self.assertEqual(path.read_bytes(), result.read_bytes())
+        result.write_bytes(result.read_bytes() + b'changed')
+        manifest, _, articles = load_articles(self.root)
+        with self.assertRaisesRegex(ValueError, 'Legacy output changed'):
+            validate(self.root, out, manifest, articles)
 
     def test_canonical_collision_and_path_traversal(self):
         for before, after in [('boxing-first-class', 'boxing-diet-beginner'), ('boxing-first-class', '../escape')]:

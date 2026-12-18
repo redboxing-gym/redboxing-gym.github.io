@@ -58,8 +58,14 @@ def check(root=ROOT, mode='auto', base_sha=None, require_main_tip=False):
     commits = git(root, 'rev-list', '--first-parent', reference).decode().splitlines()
     require(ORIGINAL_BASELINE in commits, 'Original baseline missing from first-parent history; fetch-depth: 0 required')
     commits = list(reversed(commits[:commits.index(ORIGINAL_BASELINE) + 1]))
-    protected = set(git(root, 'ls-tree', '-r', '--name-only', ORIGINAL_BASELINE, 'articles').decode('utf-8').splitlines())
-    protected |= {'google23bb310db4f0bb3a.html', 'navera7eccb22797895e11709710faa396cbf.html'}
+    paths = set(git(root, 'ls-tree', '-r', '--name-only', ORIGINAL_BASELINE, 'articles').decode('utf-8').splitlines())
+    legacy = {a['url'].lstrip('/'): a for a in manifest['articles']}
+    require(set(legacy) == paths and len(legacy) == len(manifest['articles']), 'Legacy article URLs changed')
+    for path, article in legacy.items():
+        original = git(root, 'show', ORIGINAL_BASELINE + ':' + path).decode('utf-8')
+        dates = re.findall(r'"datePublished"\s*:\s*"([^"]+)"', original)
+        require(dates == [article['published']], f'Legacy publication date changed: {path}')
+    protected = {'google23bb310db4f0bb3a.html', 'navera7eccb22797895e11709710faa396cbf.html'}
     require(set(manifest['protected']) == protected, 'Protected file inventory changed')
     for path in manifest['protected']:
         require(git(root, 'show', ORIGINAL_BASELINE + ':' + path) == (root / path).read_bytes(),
