@@ -579,6 +579,20 @@
   margin-top: 0;
 }
 
+.article-bottom-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+
+.article-bottom-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+
 @media (max-width: 991.98px) {
   .article-card,
   .article-layout {
