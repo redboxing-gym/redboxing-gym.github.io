@@ -5,11 +5,14 @@ import re
 import shutil
 import sys
 from datetime import date
+from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import markdown
 import yaml
+from PIL import Image, ImageOps
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 if __package__:
@@ -182,6 +185,32 @@ def validate_templates(root):
 
 
 
+@lru_cache(maxsize=128)
+def card_thumbnail(source):
+    # Repeated builds in one process can reuse identical source bytes.
+    with Image.open(BytesIO(source)) as image:
+        ImageOps.exif_transpose(image, in_place=True)
+        image.thumbnail((864, 864), Image.Resampling.LANCZOS)
+        output = BytesIO()
+        image.save(output, 'WEBP', quality=78, method=3)
+        return output.getvalue(), image.size
+
+
+def build_card_images(out, catalog):
+    folder = out / 'assets/card-images'
+    folder.mkdir()
+    cards = {}
+    for article in catalog:
+        hero = article['hero_image']
+        if hero in cards:
+            continue
+        data, (width, height) = card_thumbnail((out / hero.lstrip('/')).read_bytes())
+        target = folder / (hashlib.sha256(data).hexdigest() + '.webp')
+        target.write_bytes(data)
+        cards[hero] = dict(src='/' + target.relative_to(out).as_posix(), width=width, height=height)
+    return cards
+
+
 def build(root=ROOT):
     validate_templates(root)
     manifest, legacy, articles = load_articles(root)
@@ -216,11 +245,12 @@ def build(root=ROOT):
     require(home.count(start) == home.count(end) == 1, 'Homepage article markers missing or ambiguous')
     before, rest = home.split(start)
     _, after = rest.split(end)
-    section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog))
+    cards = build_card_images(out, catalog)
+    section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog), cards=cards)
     home = before + start + '\n' + section + '\n\n' + end + after
     (out / 'index.html').write_text(home, encoding='utf-8')
     (out / 'articles/index.html').write_text(env.get_template('article-list.html').render(
-        articles=catalog, categories=CATEGORIES), encoding='utf-8')
+        articles=catalog, categories=CATEGORIES, cards=cards), encoding='utf-8')
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)

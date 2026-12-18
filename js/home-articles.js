@@ -135,8 +135,8 @@ document.querySelectorAll('[data-home-articles]').forEach(root => {
     }).observe(stage);
     controls.hidden = false;
     measure();
-    const images = [...stage.querySelectorAll('img')];
-    Promise.allSettled([...images.map(img => img.decode()), document.fonts.ready]).then(() => {
+    // Intrinsic dimensions reserve space without downloading hidden panels.
+    document.fonts.ready.then(() => {
         measure();
         ready = true;
         root.dataset.homeReady = 'true';

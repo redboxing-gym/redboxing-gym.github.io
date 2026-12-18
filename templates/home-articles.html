@@ -16,7 +16,7 @@
         <div class="home-articles-stage" data-home-stage aria-live="off">
 {% for group in groups %}            <div role="tabpanel" id="home-panel-{{ group.id }}" aria-labelledby="home-tab-{{ group.id }}" data-home-panel{% if not loop.first %} hidden{% endif %}>
                 <div class="row gx-4 gy-4 justify-content-center">
-{% for a in group.articles %}{% include 'article-card.html' %}{% endfor %}                </div>
+{% for a in group.articles %}{% set eager = false %}{% include 'article-card.html' %}{% endfor %}                </div>
             </div>
 {% endfor %}        </div>
 {% endif %}        <div class="text-center mt-4">

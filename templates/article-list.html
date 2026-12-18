@@ -20,7 +20,7 @@
 <p class="article-filter-status" role="status" aria-live="polite" aria-atomic="true" data-category-status>전체 보기 · {{ articles | length }}개 글</p>
 <p data-category-empty hidden>이 카테고리의 글을 준비하고 있습니다.</p>
 <div class="row gx-4 gy-4 justify-content-center" id="article-results">
-{% for a in articles %}{% include 'article-card.html' %}{% endfor %}
+{% for a in articles %}{% set eager = loop.index <= 2 %}{% include 'article-card.html' %}{% endfor %}
 </div></div></section></main>
 <script src="/js/article-filters.js" defer></script>
 </body></html>

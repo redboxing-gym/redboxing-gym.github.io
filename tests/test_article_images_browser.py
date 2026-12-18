@@ -62,7 +62,8 @@ class ArticleImageBrowserTests(unittest.TestCase):
         article['url'] = '/articles/hangsin-boxing-gym-guide.html'
         env = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=True)
         html = env.get_template('article.html').render(a=article, related=[], schema={})
-        card = env.get_template('article-card.html').render(a=article)
+        cards = {article['hero_image']: dict(src='/assets/img/wide.webp', width=1600, height=900)}
+        card = env.get_template('article-card.html').render(a=article, cards=cards, eager=True)
         cls.html = html.replace('<head>', '<head><base href="https://layout.test/articles/test.html">')
         cls.html = cls.html.replace('</main>',
             '<div class="container px-4 px-lg-5"><div class="row">' + card + '</div></div></main>')

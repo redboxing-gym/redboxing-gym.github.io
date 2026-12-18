@@ -272,14 +272,16 @@ class HomeArticleBrowserTests(unittest.TestCase):
                     self.assertGreaterEqual(page.locator('#home-articles-title').bounding_box()['y'], 65)
                     self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
 
-    def test_real_time_rotation_scroll_position_and_no_extra_requests(self):
+    def test_real_time_rotation_scroll_position_and_lazy_cards(self):
         page = self.home(clock=False)
         page.locator('#home-articles-title').scroll_into_view_if_needed()
         self.release(page)
         initial = self.selected(page)
         before = self.position(page)
         requests = []
-        page.on('request', lambda request: requests.append(request.url))
+        # Scrolling near the contact section also wakes the map iframes.
+        page.on('request', lambda request: requests.append(request.url)
+                if request.frame == page.main_frame else None)
         start = time.monotonic()
         page.wait_for_function("id => document.querySelector('#articles [aria-selected=\"true\"]').id !== id",
                                arg=initial, timeout=12500)
@@ -287,7 +289,9 @@ class HomeArticleBrowserTests(unittest.TestCase):
         self.assertGreater(elapsed, 8)
         self.assertLess(elapsed, 12)
         self.assertEqual(self.position(page), before)
-        self.assertEqual(requests, [])
+        page.wait_for_function("""() => [...document.querySelectorAll(
+            '[data-home-panel]:not([hidden]) img')].every(img => img.complete && img.naturalWidth)""")
+        self.assertTrue(all(url.startswith(self.url + '/assets/card-images/') for url in requests), requests)
         self.assertEqual(page.locator('[data-home-stage]').get_attribute('aria-live'), 'off')
         print('HOME_REAL_TIMER_SECONDS', elapsed)
 
