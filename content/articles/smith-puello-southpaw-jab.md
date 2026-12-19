@@ -4,6 +4,7 @@ title: "스미스 대 푸에요 결과: 왼손잡이의 잽에 맞서 지킨 WBC
 description: "달튼 스미스가 알베르토 푸에요를 12라운드 2대1 판정으로 꺾었습니다. 푸에요의 오른손 잽과 스미스의 오른손 대응, 후반까지 이어진 접전을 공식 하이라이트와 함께 살펴봅니다."
 slug: "smith-puello-southpaw-jab"
 published: "2026-10-29"
+published_time: "18:16:36"
 updated: "2026-12-10"
 keywords: ["스미스 푸에요 결과", "달튼 스미스", "알베르토 푸에요", "복싱 왼손잡이 잽"]
 canonical: "https://redboxing-gym.github.io/articles/smith-puello-southpaw-jab.html"

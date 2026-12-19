@@ -4,6 +4,7 @@ title: "복싱 훅 막는 법: 뒷팔 블록과 가드 자세"
 description: "옆에서 오는 훅을 막을 때는 손의 높이뿐 아니라 팔의 방향도 중요합니다. 뒷팔 블록의 원리와 오른팔 위치, 몸통의 작은 회전, 비접촉 점검 순서를 알아봅니다."
 slug: "boxing-hook-rear-arm-block"
 published: "2026-11-10"
+published_time: "19:46:26"
 updated: "2026-12-10"
 keywords: ["복싱 훅 막는 법", "복싱 블로킹", "뒷팔 블록"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-hook-rear-arm-block.html"

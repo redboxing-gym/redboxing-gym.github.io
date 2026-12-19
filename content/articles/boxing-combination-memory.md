@@ -4,6 +4,7 @@ title: "복싱 콤비네이션이 헷갈릴 때: 펀치 순서와 연결 익히�
 description: "복싱 콤비네이션이 헷갈릴 때 짧은 조합부터 늘리는 방법과 전체 동작을 따라 하는 방법을 소개합니다. 펀치 순서뿐 아니라 연결과 리듬도 익혀 보세요."
 slug: "boxing-combination-memory"
 published: "2026-10-20"
+published_time: "14:33:00"
 updated: "2026-12-10"
 keywords: ["복싱 콤비네이션", "복싱 펀치 순서", "복싱 연타", "초보 복싱", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-combination-memory.html"

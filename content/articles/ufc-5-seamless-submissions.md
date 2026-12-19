@@ -4,6 +4,7 @@ description: "UFC 5의 심리스 서브미션과 실제 MMA의 탭 아웃, 구�
 slug: "ufc-5-seamless-submissions"
 category: "combat-culture"
 published: "2026-11-11"
+published_time: "17:35:24"
 updated: "2026-12-15"
 keywords: ["UFC 5 서브미션", "심리스 서브미션", "종합격투기 탭"]
 canonical: "https://redboxing-gym.github.io/articles/ufc-5-seamless-submissions.html"

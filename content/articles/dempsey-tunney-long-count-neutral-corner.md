@@ -4,6 +4,7 @@ description: "1927년 잭 뎀프시는 진 터니를 쓰러뜨렸지만 중립 �
 slug: "dempsey-tunney-long-count-neutral-corner"
 category: "combat-history"
 published: "2026-11-14"
+published_time: "11:21:40"
 updated: "2026-12-09"
 keywords: ["뎀프시 터니 롱 카운트", "복싱 중립 코너", "1927년 복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/dempsey-tunney-long-count-neutral-corner.html"

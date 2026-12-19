@@ -4,6 +4,7 @@ description: "16:8 간헐적 단식이 일반적인 식사량 조절보다 더 �
 slug: "time-restricted-eating-optional"
 category: "weight-management"
 published: "2026-11-14"
+published_time: "09:49:44"
 updated: "2026-12-10"
 keywords: ["16:8 간헐적 단식", "시간제한 식사", "간헐적 단식 체중 감량"]
 canonical: "https://redboxing-gym.github.io/articles/time-restricted-eating-optional.html"

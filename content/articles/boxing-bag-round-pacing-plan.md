@@ -4,6 +4,7 @@ description: "샌드백을 초반부터 몰아치다가 지친다면 호흡, 펀
 slug: "boxing-bag-round-pacing-plan"
 category: "workout-programs"
 published: "2026-11-14"
+published_time: "07:20:51"
 updated: "2026-12-11"
 keywords: ["샌드백 라운드", "복싱 페이스 조절", "샌드백 연습 계획"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-bag-round-pacing-plan.html"

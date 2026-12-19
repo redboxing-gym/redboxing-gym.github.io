@@ -42,8 +42,15 @@ def set_category_label(article, filename):
     article['category_label'] = CATEGORIES[category]
 
 
+def validate_published_time(article, filename):
+    if 'published_time' in article:
+        value = article['published_time']
+        require(isinstance(value, str) and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]', value),
+                f'{filename}: invalid published_time (expected HH:MM:SS KST)')
+
+
 def newest_first(items):
-    return sorted(items, key=lambda a: (a['published'], a['url']), reverse=True)
+    return sorted(items, key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)
 
 
 def home_article_groups(catalog):
@@ -117,6 +124,7 @@ def load_articles(root):
     for article in legacy:
         require(re.fullmatch(r'/articles/[a-z0-9-]+\.html', article['url']), 'Invalid legacy URL')
         set_category_label(article, article['url'])
+        validate_published_time(article, article['url'])
         # Read the immutable original date rather than inventing a legacy date.
         original = (root / article['url'].lstrip('/')).read_text(encoding='utf-8')
         dates = re.findall(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', original)
@@ -136,12 +144,13 @@ def load_articles(root):
         require(match is not None, f'{path.name}: YAML front matter required')
         meta = yaml.load(match[1], Loader=UniqueLoader)
         require(isinstance(meta, dict), f'{path.name}: metadata must be a mapping')
-        allowed = {'title', 'description', 'slug', 'published', 'updated', 'keywords',
+        allowed = {'title', 'description', 'slug', 'published', 'published_time', 'updated', 'keywords',
                    'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt', 'tags', 'related', 'draft', 'category'}
         require(not set(meta) - allowed, f'{path.name}: unknown metadata fields')
-        for key in allowed - {'related', 'tags'}:
+        for key in allowed - {'related', 'tags', 'published_time'}:
             require(key in meta, f'{path.name}: missing {key}')
         set_category_label(meta, path.name)
+        validate_published_time(meta, path.name)
         require(type(meta['draft']) is bool, f'{path.name}: draft must be true or false')
         for key in ['title', 'description', 'slug', 'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt']:
             require(isinstance(meta[key], str) and meta[key].strip(), f'{path.name}: invalid {key}')
@@ -218,7 +227,7 @@ def build_card_images(out, catalog):
 def build(root=ROOT):
     validate_templates(root)
     manifest, legacy, articles = load_articles(root)
-    public = sorted([a for a in articles if not a['draft']], key=lambda a: (a['published'], a['slug']), reverse=True)
+    public = newest_first(a for a in articles if not a['draft'])
     catalog = legacy + public
     out = root / 'dist'
     # Only this fixed, verified directory is disposable.

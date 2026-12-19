@@ -4,6 +4,7 @@ description: "한쪽 팔다리의 훈련이 반대쪽 근력에도 영향을 주
 slug: "cross-education-untrained-limb"
 category: "exercise-science"
 published: "2026-11-15"
+published_time: "18:59:02"
 updated: "2026-12-11"
 keywords: ["교차교육", "한쪽 팔 운동", "근력 전이", "신경 적응"]
 canonical: "https://redboxing-gym.github.io/articles/cross-education-untrained-limb.html"

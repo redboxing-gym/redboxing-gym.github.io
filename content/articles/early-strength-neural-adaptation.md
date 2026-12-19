@@ -4,6 +4,7 @@ title: "근육은 그대로인데 힘이 세졌다? 운동 초반의 신경 적�
 description: "근력운동 초반에 몸의 크기보다 운동 기록이 먼저 달라지는 이유를 운동단위와 신경 신호로 설명합니다. 단기 훈련 연구의 범위와 초보자가 기록을 비교할 기준도 알아봅니다."
 slug: "early-strength-neural-adaptation"
 published: "2026-10-29"
+published_time: "18:33:57"
 updated: "2026-12-09"
 keywords: ["초보 근력운동", "신경 적응", "근력 증가", "운동단위"]
 canonical: "https://redboxing-gym.github.io/articles/early-strength-neural-adaptation.html"

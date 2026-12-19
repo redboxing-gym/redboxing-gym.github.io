@@ -4,6 +4,7 @@ title: "음빌리의 압박을 무너뜨린 카넬로의 카운터와 콤비네�
 description: "카넬로 알바레스가 크리스티안 음빌리의 전진을 가드·상체 움직임·카운터로 받아내고 WBC 타이틀을 탈환했습니다. 7라운드 어퍼컷과 잽, 거리 조절을 분석합니다."
 slug: "canelo-mbilli-pressure-combinations"
 published: "2026-11-04"
+published_time: "20:37:53"
 updated: "2026-12-09"
 keywords: ["카넬로 음빌리 경기", "카넬로 카운터펀치", "복싱 근거리 콤비네이션", "복싱 거리 조절"]
 canonical: "https://redboxing-gym.github.io/articles/canelo-mbilli-pressure-combinations.html"

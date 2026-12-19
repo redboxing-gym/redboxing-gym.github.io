@@ -4,6 +4,7 @@ title: "섀도복싱 펀치 연습법: 팔꿈치 부담 줄이기"
 description: "섀도복싱에서 팔꿈치를 끝까지 세게 펴고 있나요? 펀치를 충분히 뻗으면서도 팔꿈치에 무리가 가지 않도록 속도와 회수 동작을 조절하는 연습을 소개합니다."
 slug: "boxing-shadow-punch-endpoint"
 published: "2026-10-30"
+published_time: "10:19:22"
 updated: "2026-12-09"
 keywords: ["섀도복싱", "섀도복싱 팔꿈치", "복싱 펀치", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-shadow-punch-endpoint.html"

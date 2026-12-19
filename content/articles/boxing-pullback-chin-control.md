@@ -4,6 +4,7 @@ description: "풀백을 할 때 고개만 젖히고 있나요? 뒷다리로 체�
 slug: "boxing-pullback-chin-control"
 category: "boxing-technique"
 published: "2026-11-14"
+published_time: "12:21:58"
 updated: "2026-12-09"
 keywords: ["복싱 풀백", "복싱 뒤로 피하기", "풀백 턱 들림"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-pullback-chin-control.html"

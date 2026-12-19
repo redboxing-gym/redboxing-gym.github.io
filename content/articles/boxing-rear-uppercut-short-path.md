@@ -4,6 +4,7 @@ title: "복싱 어퍼컷 치는 법: 주먹을 허리까지 내리지 않는 이
 description: "어퍼컷을 치려고 손을 크게 내리고 있나요? 뒷손 어퍼컷의 짧은 상승 경로와 다리·골반의 연결을 이해하고, 퍼 올리기와 몸 젖히기를 구분해 점검하는 연습을 소개합니다."
 slug: "boxing-rear-uppercut-short-path"
 published: "2026-10-30"
+published_time: "01:18:09"
 updated: "2026-12-09"
 keywords: ["복싱 어퍼컷", "뒷손 어퍼컷", "어퍼컷 치는 법", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-rear-uppercut-short-path.html"

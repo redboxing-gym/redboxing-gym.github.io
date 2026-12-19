@@ -4,6 +4,7 @@ description: "과자 봉지에 적힌 150kcal, 정말 한 봉지의 열량일까
 slug: "nutrition-label-portion-calories"
 category: "weight-management"
 published: "2026-11-14"
+published_time: "02:49:26"
 updated: "2026-11-14"
 keywords: ["영양표시 읽는 법", "칼로리 계산", "총 내용량", "100g당 칼로리"]
 canonical: "https://redboxing-gym.github.io/articles/nutrition-label-portion-calories.html"

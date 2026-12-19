@@ -4,6 +4,7 @@ description: "스트리트 파이터 6의 모던 조작과 클래식 조작의 �
 slug: "street-fighter-6-modern-action-choice"
 category: "combat-culture"
 published: "2026-11-15"
+published_time: "16:28:23"
 updated: "2026-12-15"
 keywords: ["스트리트 파이터 6 모던 조작", "클래식 조작", "어시스트 콤보", "격투게임 입문", "격투기 기술 숙련"]
 canonical: "https://redboxing-gym.github.io/articles/street-fighter-6-modern-action-choice.html"

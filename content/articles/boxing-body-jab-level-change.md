@@ -4,6 +4,7 @@ title: "복싱 바디 잽 치는 법: 무릎을 활용한 높이 조절"
 description: "복싱 바디 잽을 칠 때 허리만 숙이고 있나요? 무릎을 굽혀 몸의 높이를 낮추고, 뒷손 가드와 시선을 유지하며 바디 잽을 뻗는 방법을 알아봅니다."
 slug: "boxing-body-jab-level-change"
 published: "2026-10-30"
+published_time: "11:15:08"
 updated: "2026-12-10"
 keywords: ["복싱 바디 잽", "바디 잽 치는 법", "복싱 높이 조절", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-body-jab-level-change.html"

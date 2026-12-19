@@ -4,6 +4,7 @@ description: "체번 클라크가 크리스 빌럼스미스를 7라운드 1분 2
 slug: "clarke-billam-smith-knockdown-pressure"
 category: "match-analysis"
 published: "2026-11-11"
+published_time: "22:32:37"
 updated: "2026-12-11"
 keywords: ["클라크 빌럼스미스 결과", "주파 복싱 12", "복싱 오른손 반격", "복싱 로프 공방"]
 canonical: "https://redboxing-gym.github.io/articles/clarke-billam-smith-knockdown-pressure.html"

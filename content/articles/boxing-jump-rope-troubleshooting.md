@@ -4,6 +4,7 @@ title: "줄넘기가 자꾸 걸리는 이유 4가지 | 줄 길이부터 손목·
 description: "줄넘기가 자꾸 걸린다면 줄 길이, 손목 위치, 점프 높이와 타이밍부터 점검해 보세요. 초보자를 위한 기본 뛰기와 복싱식 줄넘기 연습 순서를 소개합니다."
 slug: "boxing-jump-rope-troubleshooting"
 published: "2026-10-20"
+published_time: "02:16:40"
 updated: "2026-12-09"
 keywords:
   - 줄넘기 자꾸 걸림

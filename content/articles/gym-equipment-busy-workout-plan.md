@@ -4,6 +4,7 @@ description: "체스트프레스, 랫풀다운, 레그프레스가 사용 중이
 slug: "gym-equipment-busy-workout-plan"
 category: "workout-programs"
 published: "2026-11-14"
+published_time: "03:52:07"
 updated: "2026-12-11"
 keywords: ["운동 기구 사용 중", "헬스장 대체 운동", "운동 순서 변경", "근력운동 계획"]
 canonical: "https://redboxing-gym.github.io/articles/gym-equipment-busy-workout-plan.html"

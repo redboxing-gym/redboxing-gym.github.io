@@ -4,6 +4,7 @@ description: "웨이트 직후 근육이 커 보이는 이유를 혈류와 체�
 slug: "muscle-pump-size-measurement"
 category: "exercise-science"
 published: "2026-11-14"
+published_time: "12:50:56"
 updated: "2026-12-10"
 keywords: ["근육 펌핑", "펌핑 근육 성장", "운동 후 팔둘레", "근육 크기 측정"]
 canonical: "https://redboxing-gym.github.io/articles/muscle-pump-size-measurement.html"

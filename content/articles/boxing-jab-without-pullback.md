@@ -4,6 +4,7 @@ title: "잽을 치기 전 손을 당기지 마세요: 상대에게 읽히지 않
 description: "복싱 잽을 치기 전 손을 뒤로 당기면 상대가 공격을 예상하기 쉽습니다. 예비 동작을 줄이고 가드에서 뻗어 회수하는 방법과 원투 연결 연습을 알아봅니다."
 slug: "boxing-jab-without-pullback"
 published: "2026-10-29"
+published_time: "19:21:02"
 updated: "2026-12-10"
 keywords: ["복싱 잽", "잽 치는 법", "잽 예비 동작", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-jab-without-pullback.html"

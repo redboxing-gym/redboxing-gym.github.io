@@ -4,6 +4,7 @@ description: "철권 8의 킹을 통해 프로레슬링과 올림픽 레슬링�
 slug: "tekken-king-wrestling-styles"
 category: "combat-culture"
 published: "2026-11-15"
+published_time: "20:00:07"
 updated: "2026-12-15"
 keywords: ["철권 킹", "프로레슬링", "자유형 그레코로만 차이"]
 canonical: "https://redboxing-gym.github.io/articles/tekken-king-wrestling-styles.html"

@@ -4,6 +4,7 @@ title: "뒤부아 vs 워들리 2차전 결과: 2라운드 TKO로 지킨 WBO 타�
 description: "다니엘 뒤부아가 파비오 워들리와의 재대결에서 2라운드 TKO로 WBO 헤비급 타이틀을 지켰습니다. 첫 경기와 달라진 초반 흐름, 코너의 수건 투척과 경기 중단을 살펴봅니다."
 slug: "dubois-wardley-rematch-result"
 published: "2026-10-23"
+published_time: "18:33:30"
 updated: "2026-12-09"
 keywords: ["뒤부아 워들리 2차전 결과", "다니엘 뒤부아", "WBO 헤비급"]
 canonical: "https://redboxing-gym.github.io/articles/dubois-wardley-rematch-result.html"

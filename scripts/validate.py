@@ -146,7 +146,7 @@ def validate(root, out, manifest, articles):
     expected = {BASE + '/', BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
                 *[a['canonical'] for a in articles if not a['draft']]}
     catalog = sorted([a for a in manifest['articles'] + articles if not a.get('draft')],
-                     key=lambda a: (a['published'], a['url']), reverse=True)
+                     key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)
     dates = {}
     titles, descriptions = set(), set()
     for path, url in {'articles/index.html': '/articles/index.html', **paths}.items():

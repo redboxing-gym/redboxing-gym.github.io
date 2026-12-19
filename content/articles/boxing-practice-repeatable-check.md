@@ -4,6 +4,7 @@ description: "30초 동안 익숙한 섀도복싱 동작을 반복하고 횟수�
 slug: "boxing-practice-repeatable-check"
 category: "workout-programs"
 published: "2026-11-16"
+published_time: "03:28:56"
 updated: "2026-12-11"
 keywords: ["복싱 실력 확인", "복싱 연습 계획", "섀도복싱 기록"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-practice-repeatable-check.html"

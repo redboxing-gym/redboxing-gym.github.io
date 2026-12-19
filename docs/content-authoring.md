@@ -41,6 +41,7 @@ draft: true
 | slug | 영문 소문자·숫자·단어 사이 하이픈. 파일명과 일치 |
 | category | 필수 문자열. [분류 정의](../scripts/categories.py)의 8개 식별자 중 하나. 제목 단어보다 본문의 핵심 질문에 맞는 대표 주제 하나를 선택 |
 | published / updated | 따옴표로 감싼 YYYY-MM-DD. 수정일은 작성일 이후 또는 같은 날 |
+| published_time | 선택 사항. 최초 등록 PR 생성 시각을 한국시간 기준 `"HH:MM:SS"`로 기록합니다. PR 생성 전에는 생략하고 임의의 시각을 넣지 않습니다. 기존 값은 글을 수정해도 유지합니다. |
 | keywords | 한 개 이상 문자열 목록 |
 | canonical | `https://redboxing-gym.github.io/articles/<slug>.html`과 정확히 일치 |
 | kicker / lead | 카드·대표 영역 문구. kicker는 글 성격에 맞는 짧고 자연스러운 한국어 |

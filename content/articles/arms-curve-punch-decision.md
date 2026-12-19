@@ -4,6 +4,7 @@ description: "닌텐도 ARMS의 곡선 펀치 조작과 잡기, 캐릭터별 능
 slug: "arms-curve-punch-decision"
 category: "combat-culture"
 published: "2026-11-14"
+published_time: "06:50:59"
 updated: "2026-12-15"
 keywords: ["ARMS 곡선 펀치", "암즈 조작", "ARMS 캐릭터"]
 canonical: "https://redboxing-gym.github.io/articles/arms-curve-punch-decision.html"

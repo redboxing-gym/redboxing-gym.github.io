@@ -4,6 +4,7 @@ title: "두 번이나 쓰러뜨리고도 패배한 브라가, 히즈리예프전
 description: "브라가의 오른손이 두 차례 다운을 만들었지만 승자는 히즈리예프였습니다. 오른손 공격, 후속 타격, 잽과 거리 조절의 원리를 PFL 경기와 함께 살펴봅니다."
 slug: "khizriev-braga-split-decision"
 published: "2026-10-24"
+published_time: "11:53:48"
 updated: "2026-12-10"
 keywords: ["히즈리예프 브라가 결과", "PFL 시카고", "격투기 경기 리뷰"]
 canonical: "https://redboxing-gym.github.io/articles/khizriev-braga-split-decision.html"

@@ -4,6 +4,7 @@ title: "오수나 vs 칸젤로시: 카운터와 5라운드 재공세 분석"
 description: "오수나와 칸젤로시의 2026년 10월 17일 경기에서 4라운드의 거리 조절과 5라운드의 재공세를 살펴봅니다. 실제 경기 장면을 복싱 기본기 연습과 연결해 해석합니다."
 slug: "osuna-cangelosi-fifth-round-response"
 published: "2026-10-24"
+published_time: "13:08:28"
 updated: "2026-12-10"
 keywords: ["복싱 카운터", "복싱 거리 조절", "복싱 경기 분석", "복싱 콤비네이션", "오수나 칸젤로시"]
 canonical: "https://redboxing-gym.github.io/articles/osuna-cangelosi-fifth-round-response.html"

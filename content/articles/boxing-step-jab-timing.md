@@ -4,6 +4,7 @@ description: "전진 잽에서 걸음과 펀치가 따로 나가나요? 앞발 �
 slug: "boxing-step-jab-timing"
 category: "boxing-technique"
 published: "2026-11-14"
+published_time: "05:21:34"
 updated: "2026-12-09"
 keywords: ["복싱 전진 잽", "스텝 잽", "잽 타이밍"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-step-jab-timing.html"

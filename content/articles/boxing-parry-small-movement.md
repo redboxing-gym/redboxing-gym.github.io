@@ -4,6 +4,7 @@ title: "복싱 패링, 손을 얼마나 움직여야 할까? 크게 쳐내는 �
 description: "패링할 때 손이 크게 벌어진다면 이동 폭과 팔꿈치부터 살펴보세요. 직선 펀치의 방향을 작게 바꾸는 원리와 비접촉 점검, 코치와 연습할 때 확인할 기준을 안내합니다."
 slug: "boxing-parry-small-movement"
 published: "2026-10-29"
+published_time: "15:01:24"
 updated: "2026-12-09"
 keywords: ["복싱 패링", "패링 하는 법", "복싱 방어", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-parry-small-movement.html"

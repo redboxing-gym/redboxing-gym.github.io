@@ -4,6 +4,7 @@ description: "복근 운동을 열심히 해도 뱃살이 그대로인 이유는
 slug: "abdominal-exercise-belly-fat"
 category: "weight-management"
 published: "2026-11-15"
+published_time: "22:59:15"
 updated: "2026-12-10"
 keywords: ["뱃살 빼는 운동", "복근 운동", "부분 감량"]
 canonical: "https://redboxing-gym.github.io/articles/abdominal-exercise-belly-fat.html"

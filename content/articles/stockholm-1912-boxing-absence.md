@@ -4,6 +4,7 @@ description: "1904년과 1908년에 열렸던 올림픽 복싱이 1912년 스톡
 slug: "stockholm-1912-boxing-absence"
 category: "combat-history"
 published: "2026-11-13"
+published_time: "22:47:43"
 updated: "2026-12-10"
 keywords: ["1912년 올림픽 복싱", "스톡홀름 올림픽", "복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/stockholm-1912-boxing-absence.html"

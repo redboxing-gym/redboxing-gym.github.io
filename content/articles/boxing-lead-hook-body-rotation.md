@@ -4,6 +4,7 @@ title: "복싱 앞손 훅 치는 법: 팔만 휘두르지 않고 몸통 회전 �
 description: "앞손 훅을 칠 때 팔만 움직이나요? 몸통 회전과 굽힌 팔이 연결되는 원리, 앞발과 무릎의 움직임, 흔한 실수와 느린 비접촉 점검법을 알아봅니다."
 slug: "boxing-lead-hook-body-rotation"
 published: "2026-10-29"
+published_time: "23:25:41"
 updated: "2026-12-09"
 keywords: ["복싱 훅 치는 법", "앞손 훅", "훅 몸통 회전", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-lead-hook-body-rotation.html"

@@ -4,6 +4,7 @@ description: "1920년 복싱 금메달을 딴 에디 이건은 12년 뒤 봅슬�
 slug: "eddie-eagan-boxing-bobsleigh-gold"
 category: "combat-history"
 published: "2026-11-16"
+published_time: "00:29:27"
 updated: "2026-12-09"
 keywords: ["에디 이건", "복싱 봅슬레이 금메달", "동계 하계 올림픽 금메달"]
 canonical: "https://redboxing-gym.github.io/articles/eddie-eagan-boxing-bobsleigh-gold.html"

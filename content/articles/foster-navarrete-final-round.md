@@ -4,6 +4,7 @@ title: "마지막 라운드에 두 차례 다운, 포스터의 카운터 분석"
 description: "포스터가 나바레테의 전진을 카운터 오른손으로 공략해 12라운드 두 차례 다운을 만들었습니다. 거리 조절, 반격 타이밍, WBC·WBO·IBF 통합전 결과를 분석합니다."
 slug: "foster-navarrete-final-round"
 published: "2026-10-28"
+published_time: "14:48:26"
 updated: "2026-12-09"
 keywords: ["포스터 나바레테 경기", "복싱 카운터펀치", "복싱 거리 조절"]
 canonical: "https://redboxing-gym.github.io/articles/foster-navarrete-final-round.html"

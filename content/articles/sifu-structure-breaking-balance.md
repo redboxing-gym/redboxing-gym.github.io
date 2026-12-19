@@ -4,6 +4,7 @@ description: "시푸의 백미권 모티브와 구조 게이지, 블록과 패�
 slug: "sifu-structure-breaking-balance"
 category: "combat-culture"
 published: "2026-11-16"
+published_time: "03:00:24"
 updated: "2026-12-15"
 keywords: ["시푸 구조 게이지", "시푸 전투 시스템", "백미권", "유도 기울이기"]
 canonical: "https://redboxing-gym.github.io/articles/sifu-structure-breaking-balance.html"
