@@ -4,7 +4,9 @@ title: "레센디스 대 마주디어 결과: 후반 추격을 넘긴 10라운�
 description: "아르만도 레센디스가 코엔 마주디어를 10라운드 전원일치 판정으로 꺾었습니다. 전반의 우세와 후반 추격, 마지막 라운드의 대응을 공식 하이라이트와 함께 살펴봅니다."
 slug: "resendiz-mazoudier-late-rally"
 published: "2026-10-23"
+published_time: "20:29:48"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["레센디스 마주디어 결과", "복싱 경기 리뷰", "복싱 관전"]
 canonical: "https://redboxing-gym.github.io/articles/resendiz-mazoudier-late-rally.html"
 kicker: "복싱 경기 돌아보기"

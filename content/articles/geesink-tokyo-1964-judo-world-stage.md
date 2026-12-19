@@ -4,7 +4,9 @@ description: "1964년 도쿄 올림픽 유도 무제한급에서 네덜란드의
 slug: "geesink-tokyo-1964-judo-world-stage"
 category: "combat-history"
 published: "2026-11-16"
+published_time: "03:57:59"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["안톤 헤이싱크", "1964 도쿄 올림픽 유도", "유도 역사", "유도 무제한급"]
 canonical: "https://redboxing-gym.github.io/articles/geesink-tokyo-1964-judo-world-stage.html"
 kicker: "격투기의 역사"

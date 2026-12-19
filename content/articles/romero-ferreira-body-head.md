@@ -4,7 +4,9 @@ title: "복싱 바디샷이 안면 공격의 기회를 만드는 원리 | 로메
 description: "로메로와 페레이라의 1라운드 경기를 통해 바디샷으로 방어 반응을 유도하고 안면 공격으로 전환하는 복싱 원리를 살펴봅니다. 초보자 미트 연습에도 연결해 봅니다."
 slug: "romero-ferreira-body-head"
 published: "2026-10-24"
+published_time: "12:50:55"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["복싱 바디샷", "복싱 콤비네이션", "복싱 안면 공격", "복싱 경기 분석", "로메로 페레이라"]
 canonical: "https://redboxing-gym.github.io/articles/romero-ferreira-body-head.html"
 kicker: "경기로 배우는 복싱"

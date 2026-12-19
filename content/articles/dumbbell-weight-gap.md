@@ -4,7 +4,9 @@ description: "덤벨 무게 간격이 클 때 반복 횟수 증가, 중량 혼�
 slug: "dumbbell-weight-gap"
 category: "workout-programs"
 published: "2026-11-15"
+published_time: "16:58:39"
 updated: "2026-12-11"
+updated_time: "20:23:11"
 keywords: ["덤벨 증량", "덤벨 무게 간격", "웨이트 증량 계획"]
 canonical: "https://redboxing-gym.github.io/articles/dumbbell-weight-gap.html"
 kicker: "운동 실전 연구소"

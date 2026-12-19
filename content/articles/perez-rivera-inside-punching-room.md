@@ -4,7 +4,9 @@ description: "아브라함 페레스가 얀키엘 리베라를 12라운드 전�
 slug: "perez-rivera-inside-punching-room"
 category: "match-analysis"
 published: "2026-11-14"
+published_time: "08:21:54"
 updated: "2026-12-11"
+updated_time: "19:04:36"
 keywords: ["페레스 리베라 결과", "복싱 근접전", "복싱 펀치 거리"]
 canonical: "https://redboxing-gym.github.io/articles/perez-rivera-inside-punching-room.html"
 kicker: "복싱 경기 리뷰"

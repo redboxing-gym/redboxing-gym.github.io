@@ -4,7 +4,9 @@ description: "줄넘기나 샌드백 없이 집에서 즐기는 10분 복싱 홈
 slug: "home-boxing-no-jump-plan"
 category: "workout-programs"
 published: "2026-11-15"
+published_time: "23:59:53"
 updated: "2026-12-11"
+updated_time: "19:55:51"
 keywords: ["집에서 복싱", "복싱 홈트", "점프 없는 운동", "섀도복싱 연습"]
 canonical: "https://redboxing-gym.github.io/articles/home-boxing-no-jump-plan.html"
 kicker: "운동 실전 연구소"

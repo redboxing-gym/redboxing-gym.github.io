@@ -4,7 +4,9 @@ description: "바쁜 일상에서 놓치기 쉬운 식사의 여유. 천천히 �
 slug: "slow-eating-meal-intake"
 category: "weight-management"
 published: "2026-11-16"
+published_time: "02:28:33"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["천천히 먹기", "식사 속도", "식사량 조절"]
 canonical: "https://redboxing-gym.github.io/articles/slow-eating-meal-intake.html"
 kicker: "식사 습관 살펴보기"

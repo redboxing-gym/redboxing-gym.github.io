@@ -4,7 +4,9 @@ description: "스트리트 파이터 6의 체력 게이지와 실제 격투기�
 slug: "street-fighter-6-health-bar-boxing-scoring"
 category: "combat-culture"
 published: "2026-11-11"
+published_time: "17:58:50"
 updated: "2026-12-15"
+updated_time: "19:50:22"
 keywords: ["스트리트 파이터 6 체력 게이지", "격투기 판정", "복싱 10점제"]
 canonical: "https://redboxing-gym.github.io/articles/street-fighter-6-health-bar-boxing-scoring.html"
 kicker: "게임으로 보는 격투기"

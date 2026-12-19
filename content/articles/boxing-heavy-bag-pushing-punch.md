@@ -4,7 +4,9 @@ description: "샌드백을 친 뒤에도 주먹으로 계속 밀고 있나요? �
 slug: "boxing-heavy-bag-pushing-punch"
 category: "boxing-technique"
 published: "2026-11-14"
+published_time: "08:50:08"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["샌드백 밀어치기", "샌드백 치는 법", "복싱 펀치 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-heavy-bag-pushing-punch.html"
 kicker: "복싱 기술과 교정"

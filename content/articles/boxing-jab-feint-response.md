@@ -4,7 +4,9 @@ title: "복싱 잽 페인트 하는 법: 상대 반응을 읽고 다음 공격 �
 description: "잽 페인트는 단순히 손을 흔드는 기술이 아닙니다. 실제 잽과 닮은 출발, 타격 거리, 상대의 가드·발 움직임을 읽고 다음 행동을 선택하는 방법을 알아봅니다."
 slug: "boxing-jab-feint-response"
 published: "2026-10-30"
+published_time: "06:20:58"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 페인트", "잽 페인트", "복싱 속임 동작"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-jab-feint-response.html"
 kicker: "복싱 기술 연습"

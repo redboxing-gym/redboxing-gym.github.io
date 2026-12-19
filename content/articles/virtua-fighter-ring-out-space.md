@@ -4,7 +4,9 @@ description: "버추어 파이터의 링아웃과 벽 공방, 스모의 장외 �
 slug: "virtua-fighter-ring-out-space"
 category: "combat-culture"
 published: "2026-11-14"
+published_time: "10:20:58"
 updated: "2026-12-15"
+updated_time: "21:00:31"
 keywords: ["버추어 파이터 링아웃", "격투게임 공간", "스모 규칙"]
 canonical: "https://redboxing-gym.github.io/articles/virtua-fighter-ring-out-space.html"
 kicker: "격투게임과 경기 공간"

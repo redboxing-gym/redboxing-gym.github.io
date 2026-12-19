@@ -4,7 +4,9 @@ description: "1952년 헬싱키 올림픽에서 공동 3위에 오른 복서 20�
 slug: "helsinki-1952-boxing-bronze-delay"
 category: "combat-history"
 published: "2026-11-14"
+published_time: "07:51:27"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["올림픽 복싱 동메달", "1952 헬싱키 복싱", "복싱 공동 3위 역사"]
 canonical: "https://redboxing-gym.github.io/articles/helsinki-1952-boxing-bronze-delay.html"
 kicker: "격투기 역사"

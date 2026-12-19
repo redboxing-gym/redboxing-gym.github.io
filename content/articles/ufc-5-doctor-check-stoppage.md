@@ -4,7 +4,9 @@ description: "UFC 5의 부상 시스템과 닥터 체크를 소개하고 실제 
 slug: "ufc-5-doctor-check-stoppage"
 category: "combat-culture"
 published: "2026-11-15"
+published_time: "23:28:47"
 updated: "2026-12-15"
+updated_time: "21:51:48"
 keywords: ["UFC 5 닥터 스톱", "닥터 스톱 뜻", "MMA 경기 중단"]
 canonical: "https://redboxing-gym.github.io/articles/ufc-5-doctor-check-stoppage.html"
 kicker: "게임으로 읽는 격투기"

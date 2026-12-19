@@ -4,7 +4,9 @@ description: "존 오로비오가 헨드리 세데뇨를 3라운드 TKO로 꺾�
 slug: "orobio-cedeno-right-hand-left-hook"
 category: "match-analysis"
 published: "2026-11-15"
+published_time: "21:31:09"
 updated: "2026-12-11"
+updated_time: "18:58:20"
 keywords: ["오로비오 세데뇨 결과", "존 오로비오", "복싱 오른손 왼손 훅", "복싱 경기 분석"]
 canonical: "https://redboxing-gym.github.io/articles/orobio-cedeno-right-hand-left-hook.html"
 kicker: "공식 하이라이트로 보는 복싱"

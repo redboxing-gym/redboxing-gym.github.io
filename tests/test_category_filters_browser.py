@@ -71,53 +71,99 @@ class CategoryFilterBrowserTests(unittest.TestCase):
             target.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=str(target / f'{name}.png'))
 
-    def test_all_filters_keyboard_selection_and_no_navigation(self):
+    def test_all_filters_keyboard_selection_and_navigation(self):
         page = self.page()
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(self.url + '/articles/index.html', wait_until='networkidle')
         start_url = page.url
-        navigations = []
-        page.on('framenavigated', lambda frame: navigations.append(frame.url))
         cards = page.locator('[data-article-card]')
         total = cards.count()
         self.assertGreater(total, 5)
         self.assertEqual(page.locator('[data-article-card]:visible').count(), total)
-        buttons = page.locator('[data-category-filter] button')
+        buttons = page.locator('[data-category-filter] a')
         self.assertEqual(buttons.count(), len(CATEGORIES) + 1)
+        _, legacy, articles = load_articles(self.root)
         for category in CATEGORIES:
-            button = page.locator(f'button[data-category="{category}"]')
+            button = page.locator(f'a[data-category="{category}"]')
             button.click()
+            self.assertEqual(page.url, self.url + f'/articles/{category}/')
             visible = page.locator('[data-article-card]:visible')
             self.assertEqual(visible.count(), page.locator(
                 f'[data-article-card][data-category="{category}"]').count())
             self.assertTrue(all(value == category for value in visible.evaluate_all(
                 '(cards) => cards.map(card => card.dataset.category)')))
-            self.assertEqual(page.locator('button[aria-pressed="true"]').count(), 1)
-            self.assertEqual(button.get_attribute('aria-pressed'), 'true')
-            self.assertIn(str(visible.count()) + '개 글', page.get_by_role('status').inner_text())
+            self.assertEqual(page.locator('a[aria-current="page"]').count(), 1)
+            self.assertEqual(button.get_attribute('aria-current'), 'page')
+            count = sum(a['category'] == category and not a.get('draft') for a in legacy + articles)
+            self.assertEqual(visible.count(), min(count, 10))
+            self.assertIn(str(count) + '개 글', page.get_by_role('status').inner_text())
+            self.assertEqual(page.locator('.article-pages').count(), int(count > 10))
             self.assertEqual(page.locator('[data-category-empty]').is_visible(), visible.count() == 0)
-        first = page.get_by_role('button', name='전체 보기', exact=True)
+        first = page.get_by_role('link', name='전체 보기', exact=True)
         first.focus()
-        page.keyboard.press('Space')
+        page.keyboard.press('Enter')
+        page.wait_for_url(start_url)
         self.assertEqual(page.locator('[data-article-card]:visible').count(), total)
+        first.focus()
         page.keyboard.press('Tab')
         self.assertEqual(page.locator(':focus').get_attribute('data-category'), 'match-analysis')
         page.keyboard.press('Enter')
-        self.assertEqual(page.locator(':focus').get_attribute('aria-pressed'), 'true')
+        page.wait_for_url(self.url + '/articles/match-analysis/')
+        page.go_back()
         self.assertEqual(page.url, start_url)
-        self.assertEqual(navigations, [])
         self.assertEqual(errors, [])
+
+    def test_pagination_navigation_without_javascript(self):
+        _, legacy, articles = load_articles(self.root)
+        ordered = sorted([a for a in legacy + articles if not a.get('draft')],
+                         key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']),
+                         reverse=True)
+        for width in [360, 390, 1440]:
+            page = self.page(width=width, javascript=False)
+            page.goto(self.url + '/articles/index.html')
+            seen = []
+            number = 1
+            while True:
+                nav = page.locator('.article-pages')
+                self.assertEqual(nav.locator('[aria-current]').inner_text(), str(number))
+                self.assertEqual(nav.locator('a[aria-label]').count(), 4)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                seen.extend(page.locator('a.article-card').evaluate_all(
+                    '(links) => links.map(link => link.getAttribute("href"))'))
+                if not nav.locator('[rel=next]').count():
+                    break
+                nav.locator('[rel=next]').click()
+                number += 1
+                self.assertTrue(page.url.endswith(f'/articles/page/{number}/'))
+            self.assertEqual(seen, [a['url'] for a in ordered])
+            last = page.url
+            nav.locator('[rel=prev]').click()
+            page.reload()
+            self.assertTrue(page.url.endswith(f'/articles/page/{number - 1}/'))
+            page.go_back()
+            self.assertEqual(page.url, last)
+            page.locator('a[data-category="boxing-technique"]').click()
+            nav.locator('[aria-label="2페이지"]').click()
+            self.assertTrue(page.url.endswith('/articles/boxing-technique/page/2/'))
+            nav.locator('[rel=prev]').click()
+            self.assertTrue(page.url.endswith('/articles/boxing-technique/'))
 
     def test_without_javascript_all_links_and_cards_remain_visible(self):
         page = self.page(width=390, javascript=False)
         page.goto(self.url + '/articles/index.html', wait_until='networkidle')
-        self.assertFalse(page.locator('[data-category-filter]').is_visible())
+        self.assertTrue(page.locator('[data-category-filter]').is_visible())
         cards = page.locator('[data-article-card]')
         self.assertEqual(page.locator('[data-article-card]:visible').count(), cards.count())
         self.assertEqual(cards.locator('a.article-card[href]').count(), cards.count())
         self.assertGreater(cards.count(), 5)
         self.screenshot(page, 'list-no-javascript-390')
+        page.locator('a[data-category="boxing-beginners"]').click()
+        page.reload()
+        self.assertTrue(page.url.endswith('/articles/boxing-beginners/'))
+        self.assertGreater(cards.count(), 0)
+        cards.first.locator('a.article-card').click()
+        self.assertTrue(page.url.endswith('.html'))
 
     def test_desktop_mobile_list_home_and_article_layout(self):
         measurements = []
@@ -136,8 +182,8 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                     self.assertEqual(values['brokenImages'], 0)
                     if name == 'list':
                         self.assertTrue(page.locator('[data-category-filter]').is_visible())
-                        self.assertEqual(page.locator('[data-category-filter] button').count(), len(CATEGORIES) + 1)
-                        page.get_by_role('button', name='운동과학', exact=True).click()
+                        self.assertEqual(page.locator('[data-category-filter] a').count(), len(CATEGORIES) + 1)
+                        page.get_by_role('link', name='운동과학', exact=True).click()
                     elif name == 'article':
                         self.assertTrue(page.locator('.article-taxonomy .article-category').is_visible())
                         self.assertGreater(page.locator('.article-tags li').count(), 0)
@@ -184,9 +230,9 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                         self.screenshot(page, f'localized-{slug}-{width}')
             page.goto(self.url + '/articles/index.html', wait_until='networkidle')
             labels = page.locator('.article-card-label').all_text_contents()
-            self.assertEqual(len(labels), len(legacy) + len([a for a in articles if not a['draft']]))
+            self.assertEqual(len(labels), 10)
             self.assertTrue(all(not any(c.isascii() and c.isalpha() for c in label) for label in labels))
-            self.assertEqual(page.locator('[data-category-filter] button').count(), len(CATEGORIES) + 1)
+            self.assertEqual(page.locator('[data-category-filter] a').count(), len(CATEGORIES) + 1)
         self.assertEqual(seen_tags, expected_tags)
 
     def test_weight_category_empty_then_populated_in_existing_ui(self):
@@ -205,7 +251,7 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         for width in [360, 390, 1440]:
             page = self.page(width=width)
             page.goto(self.url + '/articles/index.html', wait_until='networkidle')
-            button = page.get_by_role('button', name='다이어트·체중 관리', exact=True)
+            button = page.get_by_role('link', name='다이어트·체중 관리', exact=True)
             button.click()
             self.assertEqual(page.locator('[data-article-card]:visible').count(), 0)
             self.assertTrue(page.locator('[data-category-empty]').is_visible())
@@ -230,7 +276,7 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                 with self.subTest(width=width):
                     page = self.page(width=width)
                     page.goto(self.url + '/articles/index.html', wait_until='networkidle')
-                    page.get_by_role('button', name='다이어트·체중 관리', exact=True).click()
+                    page.get_by_role('link', name='다이어트·체중 관리', exact=True).click()
                     self.assertEqual(page.locator('[data-article-card]:visible').count(), 1)
                     self.assertFalse(page.locator('[data-category-empty]').is_visible())
                     self.assertEqual(page.locator('[data-article-card]:visible .article-category').inner_text(),

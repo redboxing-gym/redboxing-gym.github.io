@@ -4,7 +4,9 @@ description: "펀치 사이에도 어깨가 귀 쪽으로 올라가 있나요? �
 slug: "boxing-shoulder-tension-between-punches"
 category: "boxing-technique"
 published: "2026-11-16"
+published_time: "01:27:07"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 어깨 힘 빼기", "복싱 어깨 긴장", "복싱 가드", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-shoulder-tension-between-punches.html"
 kicker: "복싱 기술과 교정"

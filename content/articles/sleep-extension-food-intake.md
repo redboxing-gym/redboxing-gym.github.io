@@ -4,7 +4,9 @@ description: "잠이 부족하면 더 많이 먹게 될까요? 수면 시간을 
 slug: "sleep-extension-food-intake"
 category: "weight-management"
 published: "2026-11-14"
+published_time: "06:19:20"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["수면 다이어트", "수면 시간 식사량", "잠 부족 체중 관리"]
 canonical: "https://redboxing-gym.github.io/articles/sleep-extension-food-intake.html"
 kicker: "수면과 체중 관리"

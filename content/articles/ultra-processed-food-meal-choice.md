@@ -4,7 +4,9 @@ description: "가공식품은 다이어트의 적일까요? 가공 정도가 높
 slug: "ultra-processed-food-meal-choice"
 category: "weight-management"
 published: "2026-11-15"
+published_time: "19:28:43"
 updated: "2026-12-10"
+updated_time: "15:45:04"
 keywords: ["가공식품", "초가공식품", "다이어트"]
 canonical: "https://redboxing-gym.github.io/articles/ultra-processed-food-meal-choice.html"
 kicker: "다이어트·체중 관리"

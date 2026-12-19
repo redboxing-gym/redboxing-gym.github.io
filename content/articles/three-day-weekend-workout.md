@@ -4,7 +4,9 @@ title: "주 3일 운동으로도 효과가 있을까? 금·토·일 주말 운�
 description: "평일에 시간이 없어도 금·토·일 주 3일 운동으로 체력과 건강을 관리할 수 있을까? 운동 권장량, 주말 운동의 효과, 복싱과 웨이트를 병행하는 현실적인 루틴을 알아봅니다."
 slug: "three-day-weekend-workout"
 published: "2026-10-14"
+published_time: "14:42:16"
 updated: "2026-12-10"
+updated_time: "15:45:04"
 keywords:
   - 주 3일 운동
   - 주말 운동 효과

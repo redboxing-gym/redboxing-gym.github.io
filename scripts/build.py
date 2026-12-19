@@ -17,11 +17,11 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 if __package__:
     from .rss_feed import render_feed
-    from .categories import CATEGORIES
+    from .categories import CATEGORIES, CATEGORY_INTROS
     from .recommendations import recommend_related
 else:
     from rss_feed import render_feed
-    from categories import CATEGORIES
+    from categories import CATEGORIES, CATEGORY_INTROS
     from recommendations import recommend_related
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,21 +42,69 @@ def set_category_label(article, filename):
     article['category_label'] = CATEGORIES[category]
 
 
+def validate_article_times(article, filename):
+    for key in ('published_time', 'updated_time'):
+        if key in article:
+            value = article[key]
+            require(isinstance(value, str) and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]', value),
+                    f'{filename}: invalid {key} (expected HH:MM:SS KST)')
+
+
+def article_lastmod(article):
+    day = article.get('updated', article['published'])
+    if 'updated_time' in article:
+        return f"{day}T{article['updated_time']}+09:00"
+    return day
+
+
+def newest_first(items):
+    return sorted(items, key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)
+
+
 def home_article_groups(catalog):
     """Bounded homepage selection; the complete catalog stays on the list page."""
     groups = []
     for category, label in CATEGORIES.items():
-        items = sorted((a for a in catalog if a['category'] == category and not a.get('draft', False)),
-                       key=lambda a: (a['published'], a['url']), reverse=True)[:4]
+        items = newest_first(a for a in catalog
+                             if a['category'] == category and not a.get('draft', False))[:4]
         if items:
             groups.append({'id': category, 'label': label, 'articles': items})
     return groups
 
 
+PAGE_SIZE = 10
+
+
+def listing_url(key, number):
+    base = '/articles/' if key == 'all' else f'/articles/{key}/'
+    if number == 1:
+        return base + 'index.html' if key == 'all' else base
+    return f'{base}page/{number}/'
+
+
+def listing_pages(items, key):
+    count = max(1, (len(items) + PAGE_SIZE - 1) // PAGE_SIZE)
+    for number in range(1, count + 1):
+        offset = (number - 1) * PAGE_SIZE
+        first = max(1, min(number - 2, count - 4))
+        yield {
+            'number': number, 'count': count, 'total': len(items),
+            'articles': items[offset:offset + PAGE_SIZE],
+            'url': listing_url(key, number),
+            'prev': listing_url(key, number - 1) if number > 1 else None,
+            'next': listing_url(key, number + 1) if number < count else None,
+            'links': [(i, listing_url(key, i)) for i in range(first, min(count + 1, first + 5))],
+        }
+
+
 def article_list_lastmod(catalog):
     """Date-based proxy for catalog changes; never use the build clock."""
-    return max((a[key] for a in catalog if not a.get('draft', False)
-                for key in ('published', 'updated') if key in a), default=None)
+    stamps = [article_lastmod(a) for a in catalog if not a.get('draft', False)]
+    latest = max(stamps, default=None)
+    # Avoid claiming an exact time when a same-day edit has only a date.
+    if latest and latest[:10] in stamps:
+        return latest[:10]
+    return latest
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -113,6 +161,7 @@ def load_articles(root):
     for article in legacy:
         require(re.fullmatch(r'/articles/[a-z0-9-]+\.html', article['url']), 'Invalid legacy URL')
         set_category_label(article, article['url'])
+        validate_article_times(article, article['url'])
         # Read the immutable original date rather than inventing a legacy date.
         original = (root / article['url'].lstrip('/')).read_text(encoding='utf-8')
         dates = re.findall(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', original)
@@ -132,12 +181,13 @@ def load_articles(root):
         require(match is not None, f'{path.name}: YAML front matter required')
         meta = yaml.load(match[1], Loader=UniqueLoader)
         require(isinstance(meta, dict), f'{path.name}: metadata must be a mapping')
-        allowed = {'title', 'description', 'slug', 'published', 'updated', 'keywords',
+        allowed = {'title', 'description', 'slug', 'published', 'published_time', 'updated', 'updated_time', 'keywords',
                    'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt', 'tags', 'related', 'draft', 'category'}
         require(not set(meta) - allowed, f'{path.name}: unknown metadata fields')
-        for key in allowed - {'related', 'tags'}:
+        for key in allowed - {'related', 'tags', 'published_time', 'updated_time'}:
             require(key in meta, f'{path.name}: missing {key}')
         set_category_label(meta, path.name)
+        validate_article_times(meta, path.name)
         require(type(meta['draft']) is bool, f'{path.name}: draft must be true or false')
         for key in ['title', 'description', 'slug', 'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt']:
             require(isinstance(meta[key], str) and meta[key].strip(), f'{path.name}: invalid {key}')
@@ -214,7 +264,7 @@ def build_card_images(out, catalog):
 def build(root=ROOT):
     validate_templates(root)
     manifest, legacy, articles = load_articles(root)
-    public = sorted([a for a in articles if not a['draft']], key=lambda a: (a['published'], a['slug']), reverse=True)
+    public = newest_first(a for a in articles if not a['draft'])
     catalog = legacy + public
     out = root / 'dist'
     # Only this fixed, verified directory is disposable.
@@ -249,24 +299,40 @@ def build(root=ROOT):
     section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog), cards=cards)
     home = before + start + '\n' + section + '\n\n' + end + after
     (out / 'index.html').write_text(home, encoding='utf-8')
-    (out / 'articles/index.html').write_text(env.get_template('article-list.html').render(
-        articles=catalog, categories=CATEGORIES, cards=cards), encoding='utf-8')
+    listings = {}
+    ordered = newest_first(catalog)
+    template = env.get_template('article-list.html')
+    for key in ['all', *CATEGORIES]:
+        items = ordered if key == 'all' else [a for a in ordered if a['category'] == key]
+        for page in listing_pages(items, key):
+            url = page['url']
+            listings[url] = page['articles']
+            target = out / url.lstrip('/')
+            if url.endswith('/'):
+                target.mkdir(parents=True)
+                target /= 'index.html'
+            target.write_text(template.render(
+                page=page, articles=page['articles'], categories=CATEGORIES, cards=cards, current=key,
+                canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
         existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
         for a in legacy:
-            existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = a['updated']
-        entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
-        ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + '/articles/index.html'
-        listing_date = article_list_lastmod(catalog)
-        if listing_date:
-            ET.SubElement(entry, f'{{{NS}}}lastmod').text = listing_date
+            existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = article_lastmod(a)
+        for url, items in listings.items():
+            if not items and url != '/articles/index.html':
+                continue
+            entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
+            ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + url
+            listing_date = article_list_lastmod(items)
+            if listing_date:
+                ET.SubElement(entry, f'{{{NS}}}lastmod').text = listing_date
         for a in public:
             require(a['canonical'] not in existing, f'Duplicate sitemap URL: {a["canonical"]}')
             entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
             ET.SubElement(entry, f'{{{NS}}}loc').text = a['canonical']
-            ET.SubElement(entry, f'{{{NS}}}lastmod').text = a['updated']
+            ET.SubElement(entry, f'{{{NS}}}lastmod').text = article_lastmod(a)
         ET.register_namespace('', NS)
         tree.write(out / name, encoding='utf-8', xml_declaration=True)
     (out / '.nojekyll').touch()

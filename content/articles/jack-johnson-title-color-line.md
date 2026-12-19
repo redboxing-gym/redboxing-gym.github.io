@@ -4,7 +4,9 @@ description: "1908년 최초의 흑인 세계 헤비급 챔피언이 된 잭 존
 slug: "jack-johnson-title-color-line"
 category: "combat-history"
 published: "2026-11-13"
+published_time: "22:56:56"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["잭 존슨", "흑인 헤비급 챔피언", "복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/jack-johnson-title-color-line.html"
 kicker: "격투기 역사"

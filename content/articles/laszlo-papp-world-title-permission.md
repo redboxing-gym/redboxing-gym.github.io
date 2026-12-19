@@ -4,7 +4,9 @@ description: "올림픽 3회 금메달리스트이자 프로 무패 복서 라�
 slug: "laszlo-papp-world-title-permission"
 category: "combat-history"
 published: "2026-11-14"
+published_time: "04:21:09"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["라슬로 파프", "파프 세계 타이틀", "헝가리 복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/laszlo-papp-world-title-permission.html"
 kicker: "격투기 역사"

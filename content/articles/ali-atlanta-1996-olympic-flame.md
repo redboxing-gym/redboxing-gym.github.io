@@ -4,7 +4,9 @@ description: "1960년 로마 올림픽 복싱 금메달리스트 무하마드 �
 slug: "ali-atlanta-1996-olympic-flame"
 category: "combat-history"
 published: "2026-11-15"
+published_time: "20:59:01"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["알리 성화 점화", "1996 애틀랜타 올림픽", "무하마드 알리 역사"]
 canonical: "https://redboxing-gym.github.io/articles/ali-atlanta-1996-olympic-flame.html"
 kicker: "격투기 역사"

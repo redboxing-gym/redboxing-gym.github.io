@@ -4,7 +4,9 @@ title: "복싱 거울 연습, 어디를 볼까? 손만 따라보지 않는 시�
 description: "거울 앞에서 복싱을 연습할 때 주먹이나 발만 보게 되나요? 정면에 시선 기준을 정하고, 세부 자세는 멈춰 확인하며, 거울 없이도 앞을 보는 연습을 소개합니다."
 slug: "boxing-mirror-gaze"
 published: "2026-10-20"
+published_time: "15:00:52"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 거울 연습", "복싱 시선", "초보 복싱", "섀도복싱"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-mirror-gaze.html"
 kicker: "처음 배우는 복싱"

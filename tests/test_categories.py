@@ -11,11 +11,47 @@ import yaml
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build import ROOT, build, home_article_groups, load_articles
+from build import ROOT, build, home_article_groups, load_articles, listing_pages, newest_first, validate_article_times
 from categories import CATEGORIES
 
 
 class CategoryTests(unittest.TestCase):
+    def test_newest_first_ignores_edits_and_breaks_ties_by_url(self):
+        items = [
+            dict(url='/articles/a.html', published='2026-01-02', updated='2026-12-01'),
+            dict(url='/articles/z.html', published='2026-01-01', updated='2026-12-02'),
+            dict(url='/articles/b.html', published='2026-01-02', updated='2026-01-02'),
+        ]
+        expected = [items[2], items[0], items[1]]
+        self.assertEqual(newest_first(items), expected)
+        items[1]['updated'] = '2027-01-01'
+        self.assertEqual(newest_first(items), expected)
+
+    def test_pagination_boundaries_and_window(self):
+        for size in [0, 1, 10, 11, 20, 21, 50, 51, 102]:
+            items = list(range(size))
+            pages = list(listing_pages(items, 'all'))
+            self.assertEqual(len(pages), max(1, (size + 9) // 10))
+            self.assertEqual([i for p in pages for i in p['articles']], items)
+            for i, page in enumerate(pages):
+                self.assertLessEqual(len(page['articles']), 10)
+                self.assertEqual(len(page['links']), min(5, len(pages)))
+                self.assertIn((i + 1, page['url']), page['links'])
+                self.assertEqual(page['prev'], pages[i - 1]['url'] if i else None)
+                self.assertEqual(page['next'], pages[i + 1]['url'] if i + 1 < len(pages) else None)
+
+    def test_optional_kst_sort_time(self):
+        base = dict(published='2026-01-02', url='/articles/z.html')
+        early = dict(base, url='/articles/b.html', published_time='01:00:00')
+        late = dict(base, url='/articles/a.html', published_time='23:59:59')
+        older = dict(late, published='2026-01-01', url='/articles/y.html')
+        for item in [base, early, late]:
+            validate_article_times(item, item['url'])
+        self.assertEqual(newest_first([base, older, early, late]), [late, early, base, older])
+        for invalid in [None, 123, '', '9:30:00', '24:00:00', '12:60:00', '01:01:60', '13:00:00Z']:
+            with self.assertRaisesRegex(ValueError, 'invalid published_time'):
+                validate_article_times(dict(base, published_time=invalid), 'test.md')
+
     def test_eight_category_ids_labels_and_navigation_order(self):
         self.assertEqual(list(CATEGORIES.items()), [
             ('match-analysis', '경기 분석'), ('boxing-technique', '복싱 기술'),
@@ -97,9 +133,11 @@ class CategoryTests(unittest.TestCase):
         public = [a for a in articles if not a['draft']]
         home = (out / 'index.html').read_text(encoding='utf-8')
         listing = (out / 'articles/index.html').read_text(encoding='utf-8')
-        self.assertEqual(listing.count('data-article-card'), len(legacy) + len(public))
+        remaining = [p.read_text(encoding='utf-8') for p in out.glob('articles/page/*/index.html')]
+        all_pages = listing + ''.join(remaining)
+        self.assertEqual(all_pages.count('data-article-card'), len(legacy) + len(public))
         selected = sum(len(group['articles']) for group in home_article_groups(legacy + public))
-        for html, count, eager in [(home, selected, 0), (listing, len(legacy) + len(public), 2)]:
+        for html, count, eager in [(home, selected, 0), *((html, html.count('data-article-card'), 2) for html in [listing, *remaining])]:
             images = re.findall(r'<img src="(/assets/card-images/[^"]+)" width="(\d+)" height="(\d+)" loading="(\w+)"', html)
             self.assertEqual(len(images), count)
             for index, (src, width, height, loading) in enumerate(images):
@@ -110,16 +148,16 @@ class CategoryTests(unittest.TestCase):
                     self.assertEqual(image.size, (int(width), int(height)))
                     self.assertLessEqual(max(image.size), 864)
         self.assertEqual(home.count('class="article-category"'), selected)
-        self.assertEqual(re.findall(r'<button[^>]+data-category="([^"]+)"', listing),
+        self.assertEqual(re.findall(r'<a[^>]+data-category="([^"]+)"', listing),
                          ['all', *CATEGORIES])
-        self.assertIn('data-category-filter hidden', listing)
-        self.assertIn('aria-pressed="true"', listing)
+        self.assertNotIn('data-category-filter hidden', listing)
+        self.assertIn('aria-current="page"', listing)
         self.assertNotRegex(listing, r'<div[^>]+data-article-card[^>]*\bhidden\b')
         self.assertNotIn('/articles/boxing-first-class.html', listing)
         self.assertFalse((out / 'articles/boxing-first-class.html').exists())
         for article in legacy + public:
-            self.assertIn(f'href="{article["url"]}"', listing)
-            self.assertIn(article['category_label'], listing)
+            self.assertIn(f'href="{article["url"]}"', all_pages)
+            self.assertIn(article['category_label'], all_pages)
         for article in public:
             html = (out / article['url'].lstrip('/')).read_text(encoding='utf-8')
             self.assertIn(f'src="{article["hero_image"]}"', html)

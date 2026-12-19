@@ -4,7 +4,9 @@ description: "1889년 설리번과 킬레인의 75라운드 혈투는 약 2시�
 slug: "boxing-rounds-before-time-limits"
 category: "combat-history"
 published: "2026-11-13"
+published_time: "21:45:10"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 라운드 역사", "퀸즈베리 규칙", "설리번 킬레인 75라운드"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-rounds-before-time-limits.html"
 kicker: "격투기 역사"

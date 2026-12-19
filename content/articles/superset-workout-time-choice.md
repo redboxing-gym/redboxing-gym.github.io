@@ -4,7 +4,9 @@ description: "슈퍼세트와 일반 세트의 운동 시간 차이를 연구 �
 slug: "superset-workout-time-choice"
 category: "workout-programs"
 published: "2026-11-15"
+published_time: "20:27:45"
 updated: "2026-12-11"
+updated_time: "20:12:44"
 keywords: ["슈퍼세트", "슈퍼세트 휴식", "운동 시간 줄이기", "웨이트 운동 순서"]
 canonical: "https://redboxing-gym.github.io/articles/superset-workout-time-choice.html"
 kicker: "운동 실전 연구소"

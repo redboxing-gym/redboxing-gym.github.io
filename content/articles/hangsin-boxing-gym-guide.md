@@ -4,7 +4,9 @@ title: "행신동 복싱장 고르는 법: 초보자를 위한 7가지 체크리
 description: "행신동에서 복싱장을 찾는 초보자를 위한 선택 기준 7가지. 지도 방식, 시설, 이용 시간, 비용, 안전과 체험 상담까지 꼼꼼히 확인해 보세요."
 slug: "hangsin-boxing-gym-guide"
 published: "2026-10-14"
+published_time: "15:46:32"
 updated: "2026-10-14"
+updated_time: "15:46:32"
 keywords:
   - 행신동 복싱장
   - 행신동 복싱

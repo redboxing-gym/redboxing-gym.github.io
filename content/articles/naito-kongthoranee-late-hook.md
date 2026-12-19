@@ -4,7 +4,9 @@ title: "나이토 대 콩토라니: 마지막 라운드의 왼손 훅이 가른 
 description: "나이토 다이키가 콩토라니를 29-27 전원일치 판정으로 꺾었습니다. ONE 파이트 나이트 49 킥복싱 경기에서 킥 공세와 3라운드 왼손 훅 다운이 만든 흐름의 변화를 살펴봅니다."
 slug: "naito-kongthoranee-late-hook"
 published: "2026-11-13"
+published_time: "21:42:21"
 updated: "2026-12-11"
+updated_time: "19:16:08"
 keywords: ["나이토 콩토라니 결과", "ONE 파이트 나이트 49", "킥복싱 경기 리뷰"]
 canonical: "https://redboxing-gym.github.io/articles/naito-kongthoranee-late-hook.html"
 kicker: "격투 스포츠 경기 돌아보기"

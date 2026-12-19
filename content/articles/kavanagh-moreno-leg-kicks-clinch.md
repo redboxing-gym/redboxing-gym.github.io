@@ -4,7 +4,9 @@ title: "모레노의 압박을 무너뜨린 잽과 거리 조절: 카바나의 U
 description: "로너 카바나가 브랜던 모레노에게 판정승을 거둔 UFC 멕시코 경기. 잽과 카운터, 스텝으로 거리를 관리한 방식과 모레노의 클린치 대응을 분석합니다."
 slug: "kavanagh-moreno-leg-kicks-clinch"
 published: "2026-10-30"
+published_time: "06:12:01"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["카바나 모레노", "복싱 잽 거리 조절", "UFC 멕시코 경기"]
 canonical: "https://redboxing-gym.github.io/articles/kavanagh-moreno-leg-kicks-clinch.html"
 kicker: "격투 스포츠 다시 보기"

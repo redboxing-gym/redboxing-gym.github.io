@@ -16,11 +16,11 @@ ATOM = 'http://www.w3.org/2005/Atom'
 
 def feed_articles(articles):
     return sorted((a for a in articles if not a['draft']),
-                  key=lambda a: (a['published'], a['slug']), reverse=True)[:FEED_LIMIT]
+                  key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['canonical']), reverse=True)[:FEED_LIMIT]
 
 
 def rss_date(value):
-    # The authoring contract stores dates, not times: consistently use midnight KST.
+    # PR creation time only determines order. Keep the existing date-based RSS timestamp.
     return format_datetime(datetime.fromisoformat(value).replace(tzinfo=KST))
 
 

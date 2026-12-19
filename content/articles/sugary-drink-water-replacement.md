@@ -4,7 +4,9 @@ description: "매일 마시는 달콤한 음료 한 잔을 물로 바꾸면 어�
 slug: "sugary-drink-water-replacement"
 category: "weight-management"
 published: "2026-11-14"
-updated: "2026-11-14"
+published_time: "13:20:53"
+updated: "2026-11-17"
+updated_time: "18:25:04"
 keywords: ["음료 다이어트", "가당 음료 줄이기", "물과 체중 관리"]
 canonical: "https://redboxing-gym.github.io/articles/sugary-drink-water-replacement.html"
 kicker: "다이어트·체중 관리"

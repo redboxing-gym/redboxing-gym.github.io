@@ -4,7 +4,9 @@ title: "가벼운 무게로도 근육이 자랄까? 근육 성장과 최대근�
 description: "가벼운 덤벨도 근육 성장에 도움이 될까요? 운동단위 동원과 피로의 원리, 가벼운 무게와 무거운 무게를 비교한 연구의 조건, 운동 목표에 맞춰 저항을 고르는 기준을 알아봅니다."
 slug: "light-heavy-load-muscle-growth"
 published: "2026-10-30"
+published_time: "09:10:58"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["가벼운 무게 근육 성장", "저중량 고반복", "근비대 최대근력 차이"]
 canonical: "https://redboxing-gym.github.io/articles/light-heavy-load-muscle-growth.html"
 kicker: "운동과학"

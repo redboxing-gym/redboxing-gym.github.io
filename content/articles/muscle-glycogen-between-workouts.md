@@ -4,7 +4,9 @@ description: "근육의 저장 탄수화물인 글리코겐이 다시 채워지�
 slug: "muscle-glycogen-between-workouts"
 category: "exercise-science"
 published: "2026-11-14"
+published_time: "05:51:36"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["근육 글리코겐 회복", "운동 후 탄수화물", "운동 회복"]
 canonical: "https://redboxing-gym.github.io/articles/muscle-glycogen-between-workouts.html"
 kicker: "운동과학"

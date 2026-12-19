@@ -32,6 +32,12 @@ class FeedUnitTests(unittest.TestCase):
         self.assertEqual([i.findtext('link') for i in items],
                          [f'{BASE}/articles/post-{n:02}.html' for n in range(29, 9, -1)])
 
+    def test_optional_time_orders_items_without_changing_rss_dates(self):
+        timed = article(1, published_time='19:18:00')
+        items = ET.fromstring(render_feed([article(2), timed], BASE)).findall('channel/item')
+        self.assertEqual(items[0].findtext('link'), timed['canonical'])
+        self.assertEqual(items[0].findtext('pubDate'), items[1].findtext('pubDate'))
+
     def test_dates_guids_and_determinism_survive_content_update(self):
         data = [article()]
         first = render_feed(data, BASE)

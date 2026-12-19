@@ -4,7 +4,9 @@ title: "근육통이 줄면 운동 효과도 줄어들까? 반복 운동에 적�
 description: "처음에는 아팠던 운동이 익숙해지면 왜 덜 아플까요? 지연성 근육통과 반복 운동 효과의 원리, 근육 성장 연구의 한계, 통증 대신 살펴볼 훈련 기준을 알아봅니다."
 slug: "muscle-soreness-repeated-bout"
 published: "2026-10-29"
+published_time: "19:30:09"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["근육통 운동 효과", "지연성 근육통", "반복 운동 효과"]
 canonical: "https://redboxing-gym.github.io/articles/muscle-soreness-repeated-bout.html"
 kicker: "몸으로 이해하는 운동과학"
