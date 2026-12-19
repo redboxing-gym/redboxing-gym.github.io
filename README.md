@@ -11,6 +11,7 @@
 - [아티클 기획·중복 확인](ARTICLE_IDEAS.md)
 - [검색 의도별 키워드](SEO_KEYWORDS.md)
 - [SEO 개선 로드맵과 진행 체크리스트](docs/seo-roadmap.md)
+- [유지보수 로드맵과 레거시 정리 목록](docs/maintenance-roadmap.md)
 - [과거 수정 기록](ARTICLE_FIX_NOTES.md)
 - [과거 배포 전환 이력](docs/deployment-transition.md)
 
