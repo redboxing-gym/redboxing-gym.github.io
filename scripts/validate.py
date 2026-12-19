@@ -7,6 +7,7 @@ from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
 from build import BASE, NS, ROOT, article_list_lastmod, home_article_groups, load_articles, require
+from categories import CATEGORIES
 from rss_feed import validate_feed
 
 
@@ -14,6 +15,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.canonicals, self.meta = [], set(), [], {}
+        self.cards = []
         self.feed_links = []
         self.h1 = 0
         self.title = ''
@@ -25,6 +27,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'a' and 'article-card' in a.get('class', '').split():
+            self.cards.append(a.get('href'))
         if 'id' in a:
             self.ids.add(a['id'])
         if tag == 'h1':
@@ -84,6 +88,7 @@ def validate(root, out, manifest, articles):
                 and page.schemas[0].get('mainEntityOfPage', {}).get('@id') == url
                 and page.schemas[0].get('datePublished') == a['published']
                 and page.schemas[0].get('dateModified') == a['updated'], f'{path}: legacy schema mismatch')
+    paths = {f'articles/{key}/index.html': f'/articles/{key}/' for key in CATEGORIES}
     canonicals = set()
     # Validate draft body resources without writing or adding draft pages to public output.
     checks = list(pages.items()) + [(a['url'].lstrip('/'), Page(a['body'])) for a in articles if a['draft']]
@@ -110,7 +115,7 @@ def validate(root, out, manifest, articles):
             canonical = page.canonicals[0]
             require(canonical not in canonicals, f'{path}: duplicate canonical')
             canonicals.add(canonical)
-            require(canonical == BASE + ('/' if path == 'index.html' else '/' + path), f'{path}: canonical mismatch')
+            require(canonical == BASE + paths.get(path, '/' if path == 'index.html' else '/' + path), f'{path}: canonical mismatch')
             require(page.title.strip() and page.meta.get('description'), f'{path}: missing SEO text')
             require(page.meta.get('og:url') == canonical, f'{path}: og:url mismatch')
             require(page.h1 == 1, f'{path}: expected one H1')
@@ -140,13 +145,34 @@ def validate(root, out, manifest, articles):
     require('/articles/index.html' in pages['index.html'].refs, 'Homepage catalog CTA missing')
     expected = {BASE + '/', BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
                 *[a['canonical'] for a in articles if not a['draft']]}
+    catalog = sorted([a for a in manifest['articles'] + articles if not a.get('draft')],
+                     key=lambda a: (a['published'], a['url']), reverse=True)
+    dates = {}
+    titles, descriptions = set(), set()
+    for path, url in {'articles/index.html': '/articles/index.html', **paths}.items():
+        page = pages[path]
+        items = catalog if path not in paths else [a for a in catalog if a['category'] == path.split('/')[1]]
+        require(page.canonicals == [BASE + url], f'{path}: missing listing canonical')
+        require(page.title not in titles and page.meta['description'] not in descriptions,
+                f'{path}: duplicate listing metadata')
+        titles.add(page.title)
+        descriptions.add(page.meta['description'])
+        require(set(paths.values()).issubset(page.refs) and '/articles/index.html' in page.refs,
+                f'{path}: missing category navigation')
+        require(page.cards == [a['url'] for a in items], f'{path}: article order or count mismatch')
+        if items or path not in paths:
+            expected.add(BASE + url)
+            dates[BASE + url] = article_list_lastmod(items)
+        else:
+            require(page.meta.get('robots') == 'noindex', f'{path}: empty category indexable')
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         entries = ET.parse(out / name).getroot().findall(f'{{{NS}}}url')
         urls = [n.find(f'{{{NS}}}loc').text for n in entries]
         require(len(urls) == len(set(urls)) and set(urls) == expected, f'{name}: sitemap URL mismatch')
-        listing = next(n for n in entries if n.findtext(f'{{{NS}}}loc') == BASE + '/articles/index.html')
-        require(listing.findtext(f'{{{NS}}}lastmod') == article_list_lastmod(manifest['articles'] + articles),
-                f'{name}: article listing lastmod mismatch')
+        for url, entry in zip(urls, entries):
+            if url in dates:
+                require(entry.findtext(f'{{{NS}}}lastmod') == dates[url],
+                        f'{name}: article listing lastmod mismatch {url}')
     print(f'PASS: SEO, structured data, protected bytes, resources, anchors and sitemaps ({len(pages)} HTML files)')
 
 

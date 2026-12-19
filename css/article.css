@@ -26,7 +26,10 @@
   gap: 0.5rem;
 }
 
-.article-filter-options button {
+.article-filter-options a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 2.75rem;
   padding: 0.5rem 0.875rem;
   border: 1px solid #ced4da;
@@ -38,13 +41,13 @@
   font-weight: 700;
 }
 
-.article-filter-options button[aria-pressed="true"] {
+.article-filter-options a[aria-current="page"] {
   border-color: var(--redboxing-red);
   background: var(--redboxing-red);
   color: #fff;
 }
 
-.article-filter-options button:focus-visible,
+.article-filter-options a:focus-visible,
 .article-list-link:focus-visible {
   outline: 3px solid var(--redboxing-dark);
   outline-offset: 3px;

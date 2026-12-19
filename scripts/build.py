@@ -17,11 +17,11 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 if __package__:
     from .rss_feed import render_feed
-    from .categories import CATEGORIES
+    from .categories import CATEGORIES, CATEGORY_INTROS
     from .recommendations import recommend_related
 else:
     from rss_feed import render_feed
-    from categories import CATEGORIES
+    from categories import CATEGORIES, CATEGORY_INTROS
     from recommendations import recommend_related
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,12 +42,16 @@ def set_category_label(article, filename):
     article['category_label'] = CATEGORIES[category]
 
 
+def newest_first(items):
+    return sorted(items, key=lambda a: (a['published'], a['url']), reverse=True)
+
+
 def home_article_groups(catalog):
     """Bounded homepage selection; the complete catalog stays on the list page."""
     groups = []
     for category, label in CATEGORIES.items():
-        items = sorted((a for a in catalog if a['category'] == category and not a.get('draft', False)),
-                       key=lambda a: (a['published'], a['url']), reverse=True)[:4]
+        items = newest_first(a for a in catalog
+                             if a['category'] == category and not a.get('draft', False))[:4]
         if items:
             groups.append({'id': category, 'label': label, 'articles': items})
     return groups
@@ -249,19 +253,33 @@ def build(root=ROOT):
     section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog), cards=cards)
     home = before + start + '\n' + section + '\n\n' + end + after
     (out / 'index.html').write_text(home, encoding='utf-8')
-    (out / 'articles/index.html').write_text(env.get_template('article-list.html').render(
-        articles=catalog, categories=CATEGORIES, cards=cards), encoding='utf-8')
+    listings = {'/articles/index.html': newest_first(catalog)}
+    template = env.get_template('article-list.html')
+    for key in ['all', *CATEGORIES]:
+        url = '/articles/index.html' if key == 'all' else f'/articles/{key}/'
+        if key != 'all':
+            listings[url] = [a for a in listings['/articles/index.html'] if a['category'] == key]
+        target = out / url.lstrip('/')
+        if url.endswith('/'):
+            target.mkdir()
+            target /= 'index.html'
+        target.write_text(template.render(
+            articles=listings[url], categories=CATEGORIES, cards=cards, current=key,
+            canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
         existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
         for a in legacy:
             existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = a['updated']
-        entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
-        ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + '/articles/index.html'
-        listing_date = article_list_lastmod(catalog)
-        if listing_date:
-            ET.SubElement(entry, f'{{{NS}}}lastmod').text = listing_date
+        for url, items in listings.items():
+            if not items and url != '/articles/index.html':
+                continue
+            entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
+            ET.SubElement(entry, f'{{{NS}}}loc').text = BASE + url
+            listing_date = article_list_lastmod(items)
+            if listing_date:
+                ET.SubElement(entry, f'{{{NS}}}lastmod').text = listing_date
         for a in public:
             require(a['canonical'] not in existing, f'Duplicate sitemap URL: {a["canonical"]}')
             entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')

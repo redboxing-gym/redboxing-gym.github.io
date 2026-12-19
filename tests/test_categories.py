@@ -11,11 +11,22 @@ import yaml
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build import ROOT, build, home_article_groups, load_articles
+from build import ROOT, build, home_article_groups, load_articles, newest_first
 from categories import CATEGORIES
 
 
 class CategoryTests(unittest.TestCase):
+    def test_newest_first_ignores_edits_and_breaks_ties_by_url(self):
+        items = [
+            dict(url='/articles/a.html', published='2026-01-02', updated='2026-12-01'),
+            dict(url='/articles/z.html', published='2026-01-01', updated='2026-12-02'),
+            dict(url='/articles/b.html', published='2026-01-02', updated='2026-01-02'),
+        ]
+        expected = [items[2], items[0], items[1]]
+        self.assertEqual(newest_first(items), expected)
+        items[1]['updated'] = '2027-01-01'
+        self.assertEqual(newest_first(items), expected)
+
     def test_eight_category_ids_labels_and_navigation_order(self):
         self.assertEqual(list(CATEGORIES.items()), [
             ('match-analysis', '경기 분석'), ('boxing-technique', '복싱 기술'),
@@ -110,10 +121,10 @@ class CategoryTests(unittest.TestCase):
                     self.assertEqual(image.size, (int(width), int(height)))
                     self.assertLessEqual(max(image.size), 864)
         self.assertEqual(home.count('class="article-category"'), selected)
-        self.assertEqual(re.findall(r'<button[^>]+data-category="([^"]+)"', listing),
+        self.assertEqual(re.findall(r'<a[^>]+data-category="([^"]+)"', listing),
                          ['all', *CATEGORIES])
-        self.assertIn('data-category-filter hidden', listing)
-        self.assertIn('aria-pressed="true"', listing)
+        self.assertNotIn('data-category-filter hidden', listing)
+        self.assertIn('aria-current="page"', listing)
         self.assertNotRegex(listing, r'<div[^>]+data-article-card[^>]*\bhidden\b')
         self.assertNotIn('/articles/boxing-first-class.html', listing)
         self.assertFalse((out / 'articles/boxing-first-class.html').exists())
