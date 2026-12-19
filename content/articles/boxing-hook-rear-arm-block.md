@@ -6,6 +6,7 @@ slug: "boxing-hook-rear-arm-block"
 published: "2026-11-10"
 published_time: "19:46:26"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 훅 막는 법", "복싱 블로킹", "뒷팔 블록"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-hook-rear-arm-block.html"
 kicker: "복싱 기술과 교정"

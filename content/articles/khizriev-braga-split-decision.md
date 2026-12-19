@@ -6,6 +6,7 @@ slug: "khizriev-braga-split-decision"
 published: "2026-10-24"
 published_time: "11:53:48"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["히즈리예프 브라가 결과", "PFL 시카고", "격투기 경기 리뷰"]
 canonical: "https://redboxing-gym.github.io/articles/khizriev-braga-split-decision.html"
 kicker: "격투 스포츠 경기 돌아보기"

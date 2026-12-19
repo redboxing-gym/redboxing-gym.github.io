@@ -6,6 +6,7 @@ slug: "stretching-range-of-motion-tolerance"
 published: "2026-10-30"
 published_time: "10:28:03"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["스트레칭 원리", "관절 가동범위", "유연성"]
 canonical: "https://redboxing-gym.github.io/articles/stretching-range-of-motion-tolerance.html"
 kicker: "쉽게 읽는 운동과학"

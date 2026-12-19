@@ -11,7 +11,7 @@ import yaml
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build import ROOT, build, home_article_groups, load_articles, newest_first, validate_published_time
+from build import ROOT, build, home_article_groups, load_articles, newest_first, validate_article_times
 from categories import CATEGORIES
 
 
@@ -33,11 +33,11 @@ class CategoryTests(unittest.TestCase):
         late = dict(base, url='/articles/a.html', published_time='23:59:59')
         older = dict(late, published='2026-01-01', url='/articles/y.html')
         for item in [base, early, late]:
-            validate_published_time(item, item['url'])
+            validate_article_times(item, item['url'])
         self.assertEqual(newest_first([base, older, early, late]), [late, early, base, older])
         for invalid in [None, 123, '', '9:30:00', '24:00:00', '12:60:00', '01:01:60', '13:00:00Z']:
             with self.assertRaisesRegex(ValueError, 'invalid published_time'):
-                validate_published_time(dict(base, published_time=invalid), 'test.md')
+                validate_article_times(dict(base, published_time=invalid), 'test.md')
 
     def test_eight_category_ids_labels_and_navigation_order(self):
         self.assertEqual(list(CATEGORIES.items()), [

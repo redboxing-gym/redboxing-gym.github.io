@@ -6,6 +6,7 @@ slug: "canelo-mbilli-pressure-combinations"
 published: "2026-11-04"
 published_time: "20:37:53"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["카넬로 음빌리 경기", "카넬로 카운터펀치", "복싱 근거리 콤비네이션", "복싱 거리 조절"]
 canonical: "https://redboxing-gym.github.io/articles/canelo-mbilli-pressure-combinations.html"
 kicker: "복싱 경기 리뷰"

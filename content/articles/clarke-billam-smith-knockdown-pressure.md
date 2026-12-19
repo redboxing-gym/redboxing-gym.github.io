@@ -6,6 +6,7 @@ category: "match-analysis"
 published: "2026-11-11"
 published_time: "22:32:37"
 updated: "2026-12-11"
+updated_time: "18:27:59"
 keywords: ["클라크 빌럼스미스 결과", "주파 복싱 12", "복싱 오른손 반격", "복싱 로프 공방"]
 canonical: "https://redboxing-gym.github.io/articles/clarke-billam-smith-knockdown-pressure.html"
 kicker: "공식 하이라이트로 보는 복싱"

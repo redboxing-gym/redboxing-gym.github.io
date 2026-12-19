@@ -6,6 +6,7 @@ slug: "smith-puello-southpaw-jab"
 published: "2026-10-29"
 published_time: "18:16:36"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["스미스 푸에요 결과", "달튼 스미스", "알베르토 푸에요", "복싱 왼손잡이 잽"]
 canonical: "https://redboxing-gym.github.io/articles/smith-puello-southpaw-jab.html"
 kicker: "복싱 경기 리뷰"

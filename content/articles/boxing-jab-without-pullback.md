@@ -6,6 +6,7 @@ slug: "boxing-jab-without-pullback"
 published: "2026-10-29"
 published_time: "19:21:02"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 잽", "잽 치는 법", "잽 예비 동작", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-jab-without-pullback.html"
 kicker: "복싱 기술과 교정"

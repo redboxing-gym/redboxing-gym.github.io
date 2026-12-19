@@ -6,6 +6,7 @@ slug: "boxing-slip-balance"
 published: "2026-10-29"
 published_time: "18:24:38"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 슬립", "슬립 하는 법", "복싱 방어", "복싱 균형"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-slip-balance.html"
 kicker: "복싱 기술과 교정"

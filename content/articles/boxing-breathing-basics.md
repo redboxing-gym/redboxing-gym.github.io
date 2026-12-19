@@ -6,6 +6,7 @@ slug: "boxing-breathing-basics"
 published: "2026-10-19"
 published_time: "22:21:15"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 호흡법", "초보 복싱", "복싱 기초", "펀치 호흡"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-breathing-basics.html"
 kicker: "복싱 입문 가이드"

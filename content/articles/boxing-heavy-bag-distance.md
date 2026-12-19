@@ -6,6 +6,7 @@ slug: "boxing-heavy-bag-distance"
 published: "2026-10-19"
 published_time: "22:33:09"
 updated: "2026-12-09"
+updated_time: "19:39:00"
 keywords:
   - 복싱 거리 조절
   - 샌드백 거리

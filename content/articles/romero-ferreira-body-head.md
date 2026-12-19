@@ -6,6 +6,7 @@ slug: "romero-ferreira-body-head"
 published: "2026-10-24"
 published_time: "12:50:55"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["복싱 바디샷", "복싱 콤비네이션", "복싱 안면 공격", "복싱 경기 분석", "로메로 페레이라"]
 canonical: "https://redboxing-gym.github.io/articles/romero-ferreira-body-head.html"
 kicker: "경기로 배우는 복싱"

@@ -6,6 +6,7 @@ category: "combat-culture"
 published: "2026-11-15"
 published_time: "20:00:07"
 updated: "2026-12-15"
+updated_time: "21:31:23"
 keywords: ["철권 킹", "프로레슬링", "자유형 그레코로만 차이"]
 canonical: "https://redboxing-gym.github.io/articles/tekken-king-wrestling-styles.html"
 kicker: "게임으로 읽는 격투기 문화"

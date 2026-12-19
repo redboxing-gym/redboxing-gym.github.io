@@ -6,6 +6,7 @@ slug: "boxing-parry-small-movement"
 published: "2026-10-29"
 published_time: "15:01:24"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 패링", "패링 하는 법", "복싱 방어", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-parry-small-movement.html"
 kicker: "복싱 기술과 교정"

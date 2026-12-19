@@ -6,6 +6,7 @@ category: "combat-history"
 published: "2026-11-13"
 published_time: "21:55:22"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["루이스 슈멜링 1938", "복싱 라디오 중계", "조 루이스 역사"]
 canonical: "https://redboxing-gym.github.io/articles/louis-schmeling-radio-memory.html"
 kicker: "소리로 남은 복싱 역사"

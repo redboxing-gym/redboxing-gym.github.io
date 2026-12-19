@@ -6,6 +6,7 @@ slug: "boxing-footwork-feet-crossing"
 published: "2026-10-20"
 published_time: "02:24:50"
 updated: "2026-12-09"
+updated_time: "19:39:00"
 keywords: ["복싱 스텝", "복싱 풋워크", "초보 복싱", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-footwork-feet-crossing.html"
 kicker: "초보 복싱 스텝"

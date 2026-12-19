@@ -6,6 +6,7 @@ slug: "exercise-lactate-fuel-shuttle"
 published: "2026-10-30"
 published_time: "04:24:22"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["운동 젖산", "젖산 셔틀", "젖산 에너지 대사"]
 canonical: "https://redboxing-gym.github.io/articles/exercise-lactate-fuel-shuttle.html"
 kicker: "운동과학"

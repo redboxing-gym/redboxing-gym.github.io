@@ -6,6 +6,7 @@ slug: "boxing-shadow-punch-endpoint"
 published: "2026-10-30"
 published_time: "10:19:22"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["섀도복싱", "섀도복싱 팔꿈치", "복싱 펀치", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-shadow-punch-endpoint.html"
 kicker: "복싱 기술과 교정"

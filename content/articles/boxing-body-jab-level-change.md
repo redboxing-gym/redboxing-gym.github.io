@@ -6,6 +6,7 @@ slug: "boxing-body-jab-level-change"
 published: "2026-10-30"
 published_time: "11:15:08"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 바디 잽", "바디 잽 치는 법", "복싱 높이 조절", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-body-jab-level-change.html"
 kicker: "복싱 기술 연습"

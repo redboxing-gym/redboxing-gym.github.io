@@ -6,6 +6,7 @@ category: "exercise-science"
 published: "2026-11-14"
 published_time: "09:22:54"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["힘줄 적응", "힘줄 강성", "근력운동", "아킬레스건"]
 canonical: "https://redboxing-gym.github.io/articles/tendon-stiffness-resistance-training.html"
 kicker: "몸의 변화를 읽는 운동과학"

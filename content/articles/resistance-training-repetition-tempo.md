@@ -6,6 +6,7 @@ slug: "resistance-training-repetition-tempo"
 published: "2026-10-30"
 published_time: "05:31:55"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["근력운동 반복 속도", "천천히 웨이트", "근육 긴장 시간"]
 canonical: "https://redboxing-gym.github.io/articles/resistance-training-repetition-tempo.html"
 kicker: "쉽게 읽는 운동과학"

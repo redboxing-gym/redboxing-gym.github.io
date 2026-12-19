@@ -6,6 +6,7 @@ slug: "boxing-jab-feint-response"
 published: "2026-10-30"
 published_time: "06:20:58"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 페인트", "잽 페인트", "복싱 속임 동작"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-jab-feint-response.html"
 kicker: "복싱 기술 연습"

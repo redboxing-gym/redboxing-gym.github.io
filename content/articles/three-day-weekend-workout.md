@@ -6,6 +6,7 @@ slug: "three-day-weekend-workout"
 published: "2026-10-14"
 published_time: "14:42:16"
 updated: "2026-12-10"
+updated_time: "15:45:04"
 keywords:
   - 주 3일 운동
   - 주말 운동 효과

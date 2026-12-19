@@ -6,6 +6,7 @@ slug: "osuna-cangelosi-fifth-round-response"
 published: "2026-10-24"
 published_time: "13:08:28"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["복싱 카운터", "복싱 거리 조절", "복싱 경기 분석", "복싱 콤비네이션", "오수나 칸젤로시"]
 canonical: "https://redboxing-gym.github.io/articles/osuna-cangelosi-fifth-round-response.html"
 kicker: "경기로 배우는 복싱"

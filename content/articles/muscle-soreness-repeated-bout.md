@@ -6,6 +6,7 @@ slug: "muscle-soreness-repeated-bout"
 published: "2026-10-29"
 published_time: "19:30:09"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["근육통 운동 효과", "지연성 근육통", "반복 운동 효과"]
 canonical: "https://redboxing-gym.github.io/articles/muscle-soreness-repeated-bout.html"
 kicker: "몸으로 이해하는 운동과학"

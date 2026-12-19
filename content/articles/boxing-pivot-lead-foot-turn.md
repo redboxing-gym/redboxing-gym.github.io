@@ -6,6 +6,7 @@ slug: "boxing-pivot-lead-foot-turn"
 published: "2026-10-30"
 published_time: "04:12:47"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 피벗", "피벗 하는 법", "복싱 방향 전환"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-pivot-lead-foot-turn.html"
 kicker: "복싱 방향 전환"

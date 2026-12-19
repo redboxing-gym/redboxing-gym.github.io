@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-11-14"
 published_time: "12:21:58"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 풀백", "복싱 뒤로 피하기", "풀백 턱 들림"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-pullback-chin-control.html"
 kicker: "복싱 기술과 교정"

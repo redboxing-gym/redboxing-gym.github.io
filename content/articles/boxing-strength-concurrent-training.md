@@ -6,6 +6,7 @@ slug: "boxing-strength-concurrent-training"
 published: "2026-10-30"
 published_time: "00:31:24"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 웨이트 병행", "유산소 근력 운동", "병행 훈련", "근육 성장"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-strength-concurrent-training.html"
 kicker: "운동과학"

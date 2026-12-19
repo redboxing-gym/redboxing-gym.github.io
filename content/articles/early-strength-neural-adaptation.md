@@ -6,6 +6,7 @@ slug: "early-strength-neural-adaptation"
 published: "2026-10-29"
 published_time: "18:33:57"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["초보 근력운동", "신경 적응", "근력 증가", "운동단위"]
 canonical: "https://redboxing-gym.github.io/articles/early-strength-neural-adaptation.html"
 kicker: "쉽게 이해하는 운동과학"

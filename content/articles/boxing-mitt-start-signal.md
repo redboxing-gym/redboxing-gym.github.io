@@ -6,6 +6,7 @@ slug: "boxing-mitt-start-signal"
 published: "2026-10-29"
 published_time: "14:08:32"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 미트 연습", "미트 트레이닝", "복싱 원투"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-mitt-start-signal.html"
 kicker: "생활체육 복싱 입문"

@@ -6,6 +6,7 @@ category: "combat-culture"
 published: "2026-11-14"
 published_time: "06:50:59"
 updated: "2026-12-15"
+updated_time: "20:50:21"
 keywords: ["ARMS 곡선 펀치", "암즈 조작", "ARMS 캐릭터"]
 canonical: "https://redboxing-gym.github.io/articles/arms-curve-punch-decision.html"
 kicker: "게임으로 읽는 격투기"

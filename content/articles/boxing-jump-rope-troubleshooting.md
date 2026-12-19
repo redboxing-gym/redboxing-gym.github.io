@@ -6,6 +6,7 @@ slug: "boxing-jump-rope-troubleshooting"
 published: "2026-10-20"
 published_time: "02:16:40"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords:
   - 줄넘기 자꾸 걸림
   - 줄넘기 길이 조절

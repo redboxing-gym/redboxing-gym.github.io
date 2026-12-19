@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
-from build import BASE, NS, ROOT, article_list_lastmod, home_article_groups, load_articles, require
+from build import BASE, NS, ROOT, article_lastmod, article_list_lastmod, home_article_groups, load_articles, require
 from categories import CATEGORIES
 from rss_feed import validate_feed
 
@@ -147,7 +147,7 @@ def validate(root, out, manifest, articles):
                 *[a['canonical'] for a in articles if not a['draft']]}
     catalog = sorted([a for a in manifest['articles'] + articles if not a.get('draft')],
                      key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)
-    dates = {}
+    dates = {BASE + a["url"]: article_lastmod(a) for a in catalog}
     titles, descriptions = set(), set()
     for path, url in {'articles/index.html': '/articles/index.html', **paths}.items():
         page = pages[path]
@@ -172,7 +172,7 @@ def validate(root, out, manifest, articles):
         for url, entry in zip(urls, entries):
             if url in dates:
                 require(entry.findtext(f'{{{NS}}}lastmod') == dates[url],
-                        f'{name}: article listing lastmod mismatch {url}')
+                        f'{name}: lastmod mismatch {url}')
     print(f'PASS: SEO, structured data, protected bytes, resources, anchors and sitemaps ({len(pages)} HTML files)')
 
 

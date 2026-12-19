@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-11-14"
 published_time: "08:50:08"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["샌드백 밀어치기", "샌드백 치는 법", "복싱 펀치 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-heavy-bag-pushing-punch.html"
 kicker: "복싱 기술과 교정"

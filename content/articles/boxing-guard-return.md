@@ -6,6 +6,7 @@ slug: "boxing-guard-return"
 published: "2026-10-20"
 published_time: "14:17:17"
 updated: "2026-12-09"
+updated_time: "19:39:00"
 keywords:
   - 복싱 가드
   - 복싱 기본 자세

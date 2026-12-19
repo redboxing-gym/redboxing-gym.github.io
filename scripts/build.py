@@ -42,11 +42,19 @@ def set_category_label(article, filename):
     article['category_label'] = CATEGORIES[category]
 
 
-def validate_published_time(article, filename):
-    if 'published_time' in article:
-        value = article['published_time']
-        require(isinstance(value, str) and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]', value),
-                f'{filename}: invalid published_time (expected HH:MM:SS KST)')
+def validate_article_times(article, filename):
+    for key in ('published_time', 'updated_time'):
+        if key in article:
+            value = article[key]
+            require(isinstance(value, str) and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]', value),
+                    f'{filename}: invalid {key} (expected HH:MM:SS KST)')
+
+
+def article_lastmod(article):
+    day = article.get('updated', article['published'])
+    if 'updated_time' in article:
+        return f"{day}T{article['updated_time']}+09:00"
+    return day
 
 
 def newest_first(items):
@@ -66,8 +74,12 @@ def home_article_groups(catalog):
 
 def article_list_lastmod(catalog):
     """Date-based proxy for catalog changes; never use the build clock."""
-    return max((a[key] for a in catalog if not a.get('draft', False)
-                for key in ('published', 'updated') if key in a), default=None)
+    stamps = [article_lastmod(a) for a in catalog if not a.get('draft', False)]
+    latest = max(stamps, default=None)
+    # Avoid claiming an exact time when a same-day edit has only a date.
+    if latest and latest[:10] in stamps:
+        return latest[:10]
+    return latest
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -124,7 +136,7 @@ def load_articles(root):
     for article in legacy:
         require(re.fullmatch(r'/articles/[a-z0-9-]+\.html', article['url']), 'Invalid legacy URL')
         set_category_label(article, article['url'])
-        validate_published_time(article, article['url'])
+        validate_article_times(article, article['url'])
         # Read the immutable original date rather than inventing a legacy date.
         original = (root / article['url'].lstrip('/')).read_text(encoding='utf-8')
         dates = re.findall(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', original)
@@ -144,13 +156,13 @@ def load_articles(root):
         require(match is not None, f'{path.name}: YAML front matter required')
         meta = yaml.load(match[1], Loader=UniqueLoader)
         require(isinstance(meta, dict), f'{path.name}: metadata must be a mapping')
-        allowed = {'title', 'description', 'slug', 'published', 'published_time', 'updated', 'keywords',
+        allowed = {'title', 'description', 'slug', 'published', 'published_time', 'updated', 'updated_time', 'keywords',
                    'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt', 'tags', 'related', 'draft', 'category'}
         require(not set(meta) - allowed, f'{path.name}: unknown metadata fields')
-        for key in allowed - {'related', 'tags', 'published_time'}:
+        for key in allowed - {'related', 'tags', 'published_time', 'updated_time'}:
             require(key in meta, f'{path.name}: missing {key}')
         set_category_label(meta, path.name)
-        validate_published_time(meta, path.name)
+        validate_article_times(meta, path.name)
         require(type(meta['draft']) is bool, f'{path.name}: draft must be true or false')
         for key in ['title', 'description', 'slug', 'canonical', 'kicker', 'lead', 'hero_image', 'hero_alt']:
             require(isinstance(meta[key], str) and meta[key].strip(), f'{path.name}: invalid {key}')
@@ -280,7 +292,7 @@ def build(root=ROOT):
         tree = ET.parse(root / name)
         existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
         for a in legacy:
-            existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = a['updated']
+            existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = article_lastmod(a)
         for url, items in listings.items():
             if not items and url != '/articles/index.html':
                 continue
@@ -293,7 +305,7 @@ def build(root=ROOT):
             require(a['canonical'] not in existing, f'Duplicate sitemap URL: {a["canonical"]}')
             entry = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
             ET.SubElement(entry, f'{{{NS}}}loc').text = a['canonical']
-            ET.SubElement(entry, f'{{{NS}}}lastmod').text = a['updated']
+            ET.SubElement(entry, f'{{{NS}}}lastmod').text = article_lastmod(a)
         ET.register_namespace('', NS)
         tree.write(out / name, encoding='utf-8', xml_declaration=True)
     (out / '.nojekyll').touch()

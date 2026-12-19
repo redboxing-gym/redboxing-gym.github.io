@@ -6,6 +6,7 @@ slug: "foster-navarrete-final-round"
 published: "2026-10-28"
 published_time: "14:48:26"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["포스터 나바레테 경기", "복싱 카운터펀치", "복싱 거리 조절"]
 canonical: "https://redboxing-gym.github.io/articles/foster-navarrete-final-round.html"
 kicker: "복싱 경기 돌아보기"

@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-11-15"
 published_time: "22:01:09"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 스트레이트 뒷발", "스트레이트 뒤꿈치", "복싱 뒷발 회전"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-rear-straight-heel-turn.html"
 kicker: "복싱 기술과 교정"

@@ -6,6 +6,7 @@ category: "exercise-science"
 published: "2026-11-15"
 published_time: "22:30:15"
 updated: "2026-12-11"
+updated_time: "17:12:39"
 keywords: ["신장성 수축", "편심성 수축", "무게 내리기", "근육 에너지 소비"]
 canonical: "https://redboxing-gym.github.io/articles/eccentric-lowering-energy-cost.html"
 kicker: "운동과학"

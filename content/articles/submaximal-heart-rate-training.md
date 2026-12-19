@@ -6,6 +6,7 @@ category: "exercise-science"
 published: "2026-11-14"
 published_time: "02:21:52"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["운동 심박수 감소", "지구력 훈련 적응", "일회박출량", "같은 속도 심박수"]
 canonical: "https://redboxing-gym.github.io/articles/submaximal-heart-rate-training.html"
 kicker: "운동과학"

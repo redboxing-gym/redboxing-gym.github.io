@@ -6,6 +6,7 @@ slug: "sweat-evaporation-exercise-cooling"
 published: "2026-10-30"
 published_time: "11:29:22"
 updated: "2026-12-10"
+updated_time: "15:40:30"
 keywords: ["운동 중 땀", "땀 증발", "체온 조절", "습도와 운동"]
 canonical: "https://redboxing-gym.github.io/articles/sweat-evaporation-exercise-cooling.html"
 kicker: "운동과학"

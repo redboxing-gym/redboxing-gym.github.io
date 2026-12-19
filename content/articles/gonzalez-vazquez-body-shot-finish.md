@@ -6,6 +6,7 @@ slug: "gonzalez-vazquez-body-shot-finish"
 published: "2026-10-29"
 published_time: "23:14:13"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["곤살레스 바스케스 결과", "복싱 몸통 공격", "바디샷 KO"]
 canonical: "https://redboxing-gym.github.io/articles/gonzalez-vazquez-body-shot-finish.html"
 kicker: "복싱 경기 돌아보기"

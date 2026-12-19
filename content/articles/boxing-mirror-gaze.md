@@ -6,6 +6,7 @@ slug: "boxing-mirror-gaze"
 published: "2026-10-20"
 published_time: "15:00:52"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 거울 연습", "복싱 시선", "초보 복싱", "섀도복싱"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-mirror-gaze.html"
 kicker: "처음 배우는 복싱"

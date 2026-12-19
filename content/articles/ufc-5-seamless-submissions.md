@@ -6,6 +6,7 @@ category: "combat-culture"
 published: "2026-11-11"
 published_time: "17:35:24"
 updated: "2026-12-15"
+updated_time: "22:03:13"
 keywords: ["UFC 5 서브미션", "심리스 서브미션", "종합격투기 탭"]
 canonical: "https://redboxing-gym.github.io/articles/ufc-5-seamless-submissions.html"
 kicker: "게임으로 읽는 격투기"

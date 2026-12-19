@@ -6,6 +6,7 @@ slug: "boxing-rear-uppercut-short-path"
 published: "2026-10-30"
 published_time: "01:18:09"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 어퍼컷", "뒷손 어퍼컷", "어퍼컷 치는 법", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-rear-uppercut-short-path.html"
 kicker: "복싱 기술과 교정"

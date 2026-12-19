@@ -6,6 +6,7 @@ slug: "boxing-combination-memory"
 published: "2026-10-20"
 published_time: "14:33:00"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 콤비네이션", "복싱 펀치 순서", "복싱 연타", "초보 복싱", "복싱 기초"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-combination-memory.html"
 kicker: "복싱 기초"

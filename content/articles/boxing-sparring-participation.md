@@ -6,6 +6,7 @@ slug: "boxing-sparring-participation"
 published: "2026-10-20"
 published_time: "15:09:48"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 스파링", "초보 복싱", "스파링 참여"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-sparring-participation.html"
 kicker: "복싱 수업 대화"

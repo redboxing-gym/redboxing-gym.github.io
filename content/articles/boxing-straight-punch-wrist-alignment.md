@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-11-15"
 published_time: "18:28:34"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords: ["복싱 손목 정렬", "직선 펀치", "잽", "스트레이트"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-straight-punch-wrist-alignment.html"
 kicker: "복싱 기술과 교정"

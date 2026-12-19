@@ -6,6 +6,7 @@ slug: "boxing-stance-front-foot"
 published: "2026-10-20"
 published_time: "14:44:50"
 updated: "2026-12-09"
+updated_time: "20:17:58"
 keywords:
   - 복싱 스탠스
   - 복싱 앞발

@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-11-10"
 published_time: "23:28:25"
 updated: "2026-12-10"
+updated_time: "15:51:01"
 keywords: ["복싱 더블 잽", "더블 잽 치는 법", "두 번째 잽", "복싱 잽 연습"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-double-jab-second-reach.html"
 kicker: "복싱 기술과 교정"

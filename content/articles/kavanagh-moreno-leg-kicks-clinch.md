@@ -6,6 +6,7 @@ slug: "kavanagh-moreno-leg-kicks-clinch"
 published: "2026-10-30"
 published_time: "06:12:01"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["카바나 모레노", "복싱 잽 거리 조절", "UFC 멕시코 경기"]
 canonical: "https://redboxing-gym.github.io/articles/kavanagh-moreno-leg-kicks-clinch.html"
 kicker: "격투 스포츠 다시 보기"

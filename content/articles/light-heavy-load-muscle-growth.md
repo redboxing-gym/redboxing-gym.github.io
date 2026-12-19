@@ -6,6 +6,7 @@ slug: "light-heavy-load-muscle-growth"
 published: "2026-10-30"
 published_time: "09:10:58"
 updated: "2026-12-10"
+updated_time: "15:26:18"
 keywords: ["가벼운 무게 근육 성장", "저중량 고반복", "근비대 최대근력 차이"]
 canonical: "https://redboxing-gym.github.io/articles/light-heavy-load-muscle-growth.html"
 kicker: "운동과학"

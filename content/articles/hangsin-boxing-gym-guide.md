@@ -6,6 +6,7 @@ slug: "hangsin-boxing-gym-guide"
 published: "2026-10-14"
 published_time: "15:46:32"
 updated: "2026-10-14"
+updated_time: "15:46:32"
 keywords:
   - 행신동 복싱장
   - 행신동 복싱

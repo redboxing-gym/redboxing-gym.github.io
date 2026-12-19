@@ -6,6 +6,7 @@ category: "exercise-science"
 published: "2026-11-15"
 published_time: "18:59:02"
 updated: "2026-12-11"
+updated_time: "16:46:59"
 keywords: ["교차교육", "한쪽 팔 운동", "근력 전이", "신경 적응"]
 canonical: "https://redboxing-gym.github.io/articles/cross-education-untrained-limb.html"
 kicker: "운동과학"

@@ -6,6 +6,7 @@ slug: "boxing-feedback-one-at-a-time"
 published: "2026-10-19"
 published_time: "22:00:46"
 updated: "2026-12-10"
+updated_time: "15:49:44"
 keywords: ["복싱 자세 교정", "초보 복싱", "복싱 배우기"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-feedback-one-at-a-time.html"
 kicker: "하나씩 배우는 복싱"

@@ -6,6 +6,7 @@ category: "exercise-science"
 published: "2026-11-16"
 published_time: "01:58:58"
 updated: "2026-12-11"
+updated_time: "18:05:55"
 keywords: ["운동 후반 심박수", "심혈관 드리프트", "일회박출량", "운동 강도 기록"]
 canonical: "https://redboxing-gym.github.io/articles/cardiovascular-drift-steady-exercise.html"
 kicker: "운동과학"

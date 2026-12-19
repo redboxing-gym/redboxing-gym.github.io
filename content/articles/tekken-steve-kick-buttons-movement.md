@@ -6,6 +6,7 @@ category: "combat-culture"
 published: "2026-11-14"
 published_time: "03:21:48"
 updated: "2026-12-15"
+updated_time: "20:26:33"
 keywords: ["철권 스티브 폭스", "스티브 킥 버튼", "철권 복싱"]
 canonical: "https://redboxing-gym.github.io/articles/tekken-steve-kick-buttons-movement.html"
 kicker: "게임으로 읽는 복싱"

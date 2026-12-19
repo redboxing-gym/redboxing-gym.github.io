@@ -6,6 +6,7 @@ slug: "boxing-weave-keep-opponent-in-view"
 published: "2026-10-30"
 published_time: "00:20:24"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["복싱 위빙", "위빙 하는 법", "복싱 방어", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-weave-keep-opponent-in-view.html"
 kicker: "복싱 기술 연습"

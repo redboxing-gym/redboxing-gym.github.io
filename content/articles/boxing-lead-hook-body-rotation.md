@@ -6,6 +6,7 @@ slug: "boxing-lead-hook-body-rotation"
 published: "2026-10-29"
 published_time: "23:25:41"
 updated: "2026-12-09"
+updated_time: "20:06:49"
 keywords: ["복싱 훅 치는 법", "앞손 훅", "훅 몸통 회전", "복싱 자세 교정"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-lead-hook-body-rotation.html"
 kicker: "복싱 기술과 교정"

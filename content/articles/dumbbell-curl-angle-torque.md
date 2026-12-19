@@ -6,6 +6,7 @@ slug: "dumbbell-curl-angle-torque"
 published: "2026-10-29"
 published_time: "23:37:15"
 updated: "2026-12-09"
+updated_time: "20:32:02"
 keywords: ["덤벨 컬", "관절 각도", "운동 토크", "저항 방향"]
 canonical: "https://redboxing-gym.github.io/articles/dumbbell-curl-angle-torque.html"
 kicker: "쉽게 풀어 보는 운동과학"

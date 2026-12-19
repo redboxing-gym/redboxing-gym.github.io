@@ -6,6 +6,7 @@ slug: "boxing-glove-ounce-label"
 published: "2026-10-20"
 published_time: "15:45:00"
 updated: "2026-12-09"
+updated_time: "19:39:00"
 keywords: ["복싱 글러브 온스", "복싱 글러브 사이즈", "백글러브", "스파링 글러브", "초보 복싱"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-glove-ounce-label.html"
 kicker: "복싱 장비 가이드"

@@ -6,6 +6,7 @@ slug: "resendiz-mazoudier-late-rally"
 published: "2026-10-23"
 published_time: "20:29:48"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["레센디스 마주디어 결과", "복싱 경기 리뷰", "복싱 관전"]
 canonical: "https://redboxing-gym.github.io/articles/resendiz-mazoudier-late-rally.html"
 kicker: "복싱 경기 돌아보기"

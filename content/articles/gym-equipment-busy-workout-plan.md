@@ -6,6 +6,7 @@ category: "workout-programs"
 published: "2026-11-14"
 published_time: "03:52:07"
 updated: "2026-12-11"
+updated_time: "20:54:11"
 keywords: ["운동 기구 사용 중", "헬스장 대체 운동", "운동 순서 변경", "근력운동 계획"]
 canonical: "https://redboxing-gym.github.io/articles/gym-equipment-busy-workout-plan.html"
 kicker: "운동 실전 연구소"

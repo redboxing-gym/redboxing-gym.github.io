@@ -6,6 +6,7 @@ slug: "rest-between-sets-energy-recovery"
 published: "2026-10-29"
 published_time: "15:47:53"
 updated: "2026-12-10"
+updated_time: "15:33:09"
 keywords: ["세트 사이 휴식시간", "인산크레아틴 회복", "복싱 체력 운동"]
 canonical: "https://redboxing-gym.github.io/articles/rest-between-sets-energy-recovery.html"
 kicker: "운동과학 쉽게 읽기"
