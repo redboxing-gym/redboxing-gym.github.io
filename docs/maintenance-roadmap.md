@@ -16,8 +16,7 @@
   - 완료 기준 — 두 파일에서 홈 수정일이 일치한다. 주요 변경 시 갱신되고 같은 입력의 재빌드에서는 유지되는지 테스트한다. 글별·목록별 수정일도 함께 검사한다.
 
 - [ ] **2. 현재 운영 문서의 모순 해소**
-  - [원고 가이드](content-authoring.md)의 기존 HTML 전체 보존 문구를 [프로젝트 지침](../AGENTS.md), [게시 정책](publishing.md), [보호 검사](../scripts/check_changes.py)와 대조한다. 별도 편집 시 URL·canonical·최초 게시일은 유지한다.
-  - [홈 순환 문서](home-article-rotation.md)의 PR #93 작업 예정 표현과 체중 관리 분류가 비었다는 설명을 갱신한다. 전체 목록의 페이지 나누기와 [SEO 3번](seo-roadmap.md)의 배포 상태도 확인한다.
+  - [원고 가이드](content-authoring.md)와 [홈 순환 문서](home-article-rotation.md)는 정비했다. [SEO 3번](seo-roadmap.md)의 배포 후 확인 결과와 지점 상세 페이지 연동 상태를 별도로 기록한다.
   - 완료 기준 — 현행 지침이 일치하고 과거 검증 수치에는 기준 시점이 있다. 지점 상세 페이지 연동처럼 남은 일은 따로 표시한다.
 
 - [ ] **3. 기존 HTML 5개의 문의 버튼과 목록 이동 정리**
@@ -45,9 +44,9 @@
   - [BingSiteAuth.xml](../BingSiteAuth.xml)은 배포 대상에서 빠져 있고 홈에는 `msvalidate.01`이 있다. Bing 웹마스터 도구의 소유권 확인 방식을 확인하기 전에는 삭제하지 않는다.
   - 완료 기준 — 두 사이트맵의 URL·수정일·중복 여부를 검사하고 소유권 확인 수단을 기록한다. Google·네이버 확인 파일은 그대로 유지한다.
 
-- [ ] **8. 현행 지침과 과거 조사·검증 기록 분리**
-  - [카테고리 문서](category-system.md)의 과거 검증 부분, [초기 화면 QA](qa/README.md), [태그 한글화](tag-localization-review.md), [태그 분류](tag-taxonomy-review.md), [배포 전환](deployment-transition.md), [과거 수정 이력](../ARTICLE_FIX_NOTES.md)을 검토한다.
-  - 완료 기준 — 기록의 기준 시점과 현재 적용 여부가 명확하다. 이동한 경우 README·문서 링크와 외부 러너 참조가 깨지지 않는지 확인한다.
+- [x] **8. 일회성 보고서 정리**
+  - 태그 조사 자료와 초기 화면 검증 자료를 제거하고 카테고리·홈 순환 문서에는 현행 기준과 검증 방법을 남겼다. 과거 보고서가 필요하면 [정리 전 문서](https://github.com/redboxing-gym/redboxing-gym.github.io/tree/14cb2e41a9e46725c8a3f154ea72e2179bfb671b/docs)를 확인한다.
+  - [배포 전환](deployment-transition.md)은 장애 복구 절차가 있고 [수정 메모](../ARTICLE_FIX_NOTES.md)는 작성자의 요청 이력을 담고 있어 유지한다.
 
 ## 로컬 PC 별도 점검
 
@@ -59,3 +58,4 @@
 | --- | --- | --- | --- |
 | 2026-12-19 | 최초 조사 | 코드·문서·배포 결과 비교, 저장소 작업 8건과 로컬 점검 1건 등록 | `14cb2e4` |
 | 2026-12-19 | 6번 중 로컬 배포 설정 정리 | 이전 서버 전용 배포 스크립트와 VS Code 실행·작업 설정, 서버 설정 파일을 제거했다. 홈의 고정 카드는 별도로 점검한다. | [PR #180](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/180) |
+| 2026-12-19 | 8번 보고서 정리 | 사이트와 러너의 참조를 확인하고 일회성 보고서와 화면 캡처를 제거했다. | [PR #180](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/180) |
