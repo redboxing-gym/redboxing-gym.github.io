@@ -72,6 +72,31 @@ def home_article_groups(catalog):
     return groups
 
 
+PAGE_SIZE = 10
+
+
+def listing_url(key, number):
+    base = '/articles/' if key == 'all' else f'/articles/{key}/'
+    if number == 1:
+        return base + 'index.html' if key == 'all' else base
+    return f'{base}page/{number}/'
+
+
+def listing_pages(items, key):
+    count = max(1, (len(items) + PAGE_SIZE - 1) // PAGE_SIZE)
+    for number in range(1, count + 1):
+        offset = (number - 1) * PAGE_SIZE
+        first = max(1, min(number - 2, count - 4))
+        yield {
+            'number': number, 'count': count, 'total': len(items),
+            'articles': items[offset:offset + PAGE_SIZE],
+            'url': listing_url(key, number),
+            'prev': listing_url(key, number - 1) if number > 1 else None,
+            'next': listing_url(key, number + 1) if number < count else None,
+            'links': [(i, listing_url(key, i)) for i in range(first, min(count + 1, first + 5))],
+        }
+
+
 def article_list_lastmod(catalog):
     """Date-based proxy for catalog changes; never use the build clock."""
     stamps = [article_lastmod(a) for a in catalog if not a.get('draft', False)]
@@ -274,19 +299,21 @@ def build(root=ROOT):
     section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog), cards=cards)
     home = before + start + '\n' + section + '\n\n' + end + after
     (out / 'index.html').write_text(home, encoding='utf-8')
-    listings = {'/articles/index.html': newest_first(catalog)}
+    listings = {}
+    ordered = newest_first(catalog)
     template = env.get_template('article-list.html')
     for key in ['all', *CATEGORIES]:
-        url = '/articles/index.html' if key == 'all' else f'/articles/{key}/'
-        if key != 'all':
-            listings[url] = [a for a in listings['/articles/index.html'] if a['category'] == key]
-        target = out / url.lstrip('/')
-        if url.endswith('/'):
-            target.mkdir()
-            target /= 'index.html'
-        target.write_text(template.render(
-            articles=listings[url], categories=CATEGORIES, cards=cards, current=key,
-            canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
+        items = ordered if key == 'all' else [a for a in ordered if a['category'] == key]
+        for page in listing_pages(items, key):
+            url = page['url']
+            listings[url] = page['articles']
+            target = out / url.lstrip('/')
+            if url.endswith('/'):
+                target.mkdir(parents=True)
+                target /= 'index.html'
+            target.write_text(template.render(
+                page=page, articles=page['articles'], categories=CATEGORIES, cards=cards, current=key,
+                canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)

@@ -86,6 +86,8 @@ PR A의 기준 main은 `d559484dc16bf156b07d09d90cd83a346689774c`입니다. 제�
 - `/articles/index.html`은 기존 HTML과 Markdown 공개 글을 합쳐 최초 게시일 내림차순으로 보여 줍니다. 같은 날에는 `published_time` 내림차순, 시각까지 같으면 URL 내림차순입니다. 시간 생략 시 정렬에만 `00:00:00`을 사용합니다. 수정일은 순서에 영향을 주지 않습니다.
 - 기존 공개 글 102개는 main에 글이 처음 추가된 PR 100개의 GitHub `createdAt`을 한국시간으로 변환했습니다. 기존 게시일과 모두 일치했습니다. Markdown은 원고에, 기존 HTML은 `content/legacy-articles.json`에 시각을 저장합니다. PR 생성 시각은 실제 배포 시각과 다를 수 있습니다.
 - 필터는 일반 HTML 링크입니다. Tab과 Enter로 이동하며 현재 목록은 `aria-current="page"`로 표시합니다. JavaScript 없이도 전체 보기와 8개 분류를 오갈 수 있습니다.
+- 전체 목록과 각 카테고리는 10개씩 나눕니다. 첫 페이지 주소는 유지하고 2페이지부터 `/articles/page/2/` 또는 `/articles/boxing-technique/page/2/`처럼 생성합니다. 필터를 선택하면 해당 목록의 첫 페이지로 이동합니다.
+- 글이 10개를 넘으면 이전·다음 링크와 현재 페이지 주변의 번호를 최대 5개 표시합니다. 각 페이지는 고유 제목·설명·canonical을 가지며 두 사이트맵에 포함됩니다.
 - `/articles/<category>/`는 같은 정렬과 카드 디자인을 사용하며 고유 제목, 소개문, canonical과 글 수를 제공합니다. 소개문은 `scripts/categories.py`에서 관리합니다. 두 사이트맵의 목록별 lastmod는 [공개 글의 최근 수정 시점](publishing.md)을 따릅니다. 빈 분류는 준비 중 안내와 noindex를 표시하고 사이트맵에서 제외합니다.
 - 홈과 목록 카드에 대표 카테고리를 표시합니다. 홈은 [카테고리별 최신 글 순환](home-article-rotation.md)으로 표시 수를 제한하고, 목록은 전체 공개 글을 유지합니다. 빌드는 루트 `index.html`을 덮어쓰지 않으며 보호 HTML 원본을 보존합니다.
 - Markdown 상세 페이지에는 대표 카테고리·기존 태그·전체 목록 링크를 표시합니다. 기존 HTML 상세 페이지는 원본 그대로 배포합니다.

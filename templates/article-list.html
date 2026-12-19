@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 {% set label = categories.get(current, '전체 보기') %}
-<title>{% if intro %}{{ label }} | {% endif %}복싱 운동 가이드 | 레드복싱</title>
-<meta name="description" content="{{ intro or '레드복싱의 다이어트, 초보 복싱, 운동 가이드 전체 글입니다.' }}" />
+<title>{% if intro %}{{ label }} | {% endif %}복싱 운동 가이드{% if page.number > 1 %} · {{ page.number }}페이지{% endif %} | 레드복싱</title>
+<meta name="description" content="{{ intro or '레드복싱의 다이어트, 초보 복싱, 운동 가이드 전체 글입니다.' }}{% if page.number > 1 %} {{ page.number }}페이지.{% endif %}" />
 {% if not articles and intro %}<meta name="robots" content="noindex" />{% endif %}
 <link rel="canonical" href="{{ canonical }}" />
 <meta property="og:url" content="{{ canonical }}" />
@@ -20,9 +20,19 @@
 <a href="/articles/index.html" data-category="all"{% if current == 'all' %} aria-current="page"{% endif %}>전체 보기</a>
 {% for identifier, name in categories.items() %}<a href="/articles/{{ identifier }}/" data-category="{{ identifier }}"{% if current == identifier %} aria-current="page"{% endif %}>{{ name }}</a>
 {% endfor %}</div></fieldset>
-<p class="article-filter-status" role="status" data-category-status>{{ label }} · {{ articles | length }}개 글{% if intro %} — {{ intro }}{% endif %}</p>
+<p class="article-filter-status" role="status" data-category-status>{{ label }} · {{ page.total }}개 글{% if page.count > 1 %} · {{ page.number }}/{{ page.count }}페이지{% endif %}{% if intro %} — {{ intro }}{% endif %}</p>
 {% if not articles %}<p data-category-empty>이 카테고리의 글을 준비하고 있습니다.</p>{% endif %}
 <div class="row gx-4 gy-4 justify-content-center" id="article-results">
 {% for a in articles %}{% set eager = loop.index <= 2 %}{% include 'article-card.html' %}{% endfor %}
-</div></div></section></main>
+</div>
+{% if page.count > 1 %}
+<nav class="article-pages" aria-label="글 목록 페이지">
+{% if page.prev %}<a rel="prev" href="{{ page.prev }}">이전</a>{% else %}<span aria-disabled="true">이전</span>{% endif %}
+{% for number, href in page.links %}
+{% if number == page.number %}<span aria-current="page">{{ number }}</span>{% else %}<a href="{{ href }}" aria-label="{{ number }}페이지">{{ number }}</a>{% endif %}
+{% endfor %}
+{% if page.next %}<a rel="next" href="{{ page.next }}">다음</a>{% else %}<span aria-disabled="true">다음</span>{% endif %}
+</nav>
+{% endif %}
+</div></section></main>
 </body></html>

@@ -4,7 +4,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build import BASE, NS, article_lastmod, article_list_lastmod, build, load_articles, validate_article_times
+from build import BASE, NS, article_lastmod, article_list_lastmod, build, load_articles, newest_first, validate_article_times
 from validate import validate
 import test_content
 
@@ -41,7 +41,7 @@ class ListingSitemapTests(unittest.TestCase):
         legacy_article = next(a for a in legacy if a['url'] == '/articles/hangsin-diet-workout.html')
         self.assertEqual(legacy_article['published'], '2026-05-28')
         self.assertGreaterEqual(legacy_article['updated'], legacy_article['published'])
-        public = next(a for a in articles if not a['draft'])
+        public = newest_first(a for a in articles if not a['draft'])[0]
         path = self.root / 'content/articles' / (public['slug'] + '.md')
         text = path.read_text(encoding='utf-8')
         text = ''.join(line for line in text.splitlines(keepends=True) if not line.startswith('updated_time:'))

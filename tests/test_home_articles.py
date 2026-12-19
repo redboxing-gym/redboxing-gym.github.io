@@ -92,7 +92,8 @@ class HomeBuildTests(unittest.TestCase):
         # Unsampled articles still have a mandatory discoverable complete-list link.
         selected = {a['url'] for g in groups for a in g['articles']}
         unsampled = next(a for a in articles if not a['draft'] and a['url'] not in selected)
-        listing = out / 'articles/index.html'
+        listing = next(p for p in [out / 'articles/index.html', *out.glob('articles/page/*/index.html')]
+                       if unsampled['url'] in p.read_text(encoding='utf-8'))
         listing.write_text(listing.read_text(encoding='utf-8').replace(
             f'href="{unsampled["url"]}"', 'href="/articles/index.html"'), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'missing listing link'):

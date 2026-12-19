@@ -83,6 +83,7 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         self.assertEqual(page.locator('[data-article-card]:visible').count(), total)
         buttons = page.locator('[data-category-filter] a')
         self.assertEqual(buttons.count(), len(CATEGORIES) + 1)
+        _, legacy, articles = load_articles(self.root)
         for category in CATEGORIES:
             button = page.locator(f'a[data-category="{category}"]')
             button.click()
@@ -94,7 +95,10 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                 '(cards) => cards.map(card => card.dataset.category)')))
             self.assertEqual(page.locator('a[aria-current="page"]').count(), 1)
             self.assertEqual(button.get_attribute('aria-current'), 'page')
-            self.assertIn(str(visible.count()) + '개 글', page.get_by_role('status').inner_text())
+            count = sum(a['category'] == category and not a.get('draft') for a in legacy + articles)
+            self.assertEqual(visible.count(), min(count, 10))
+            self.assertIn(str(count) + '개 글', page.get_by_role('status').inner_text())
+            self.assertEqual(page.locator('.article-pages').count(), int(count > 10))
             self.assertEqual(page.locator('[data-category-empty]').is_visible(), visible.count() == 0)
         first = page.get_by_role('link', name='전체 보기', exact=True)
         first.focus()
@@ -109,6 +113,41 @@ class CategoryFilterBrowserTests(unittest.TestCase):
         page.go_back()
         self.assertEqual(page.url, start_url)
         self.assertEqual(errors, [])
+
+    def test_pagination_navigation_without_javascript(self):
+        _, legacy, articles = load_articles(self.root)
+        ordered = sorted([a for a in legacy + articles if not a.get('draft')],
+                         key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']),
+                         reverse=True)
+        for width in [360, 390, 1440]:
+            page = self.page(width=width, javascript=False)
+            page.goto(self.url + '/articles/index.html')
+            seen = []
+            number = 1
+            while True:
+                nav = page.locator('.article-pages')
+                self.assertEqual(nav.locator('[aria-current]').inner_text(), str(number))
+                self.assertEqual(nav.locator('a[aria-label]').count(), 4)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                seen.extend(page.locator('a.article-card').evaluate_all(
+                    '(links) => links.map(link => link.getAttribute("href"))'))
+                if not nav.locator('[rel=next]').count():
+                    break
+                nav.locator('[rel=next]').click()
+                number += 1
+                self.assertTrue(page.url.endswith(f'/articles/page/{number}/'))
+            self.assertEqual(seen, [a['url'] for a in ordered])
+            last = page.url
+            nav.locator('[rel=prev]').click()
+            page.reload()
+            self.assertTrue(page.url.endswith(f'/articles/page/{number - 1}/'))
+            page.go_back()
+            self.assertEqual(page.url, last)
+            page.locator('a[data-category="boxing-technique"]').click()
+            nav.locator('[aria-label="2페이지"]').click()
+            self.assertTrue(page.url.endswith('/articles/boxing-technique/page/2/'))
+            nav.locator('[rel=prev]').click()
+            self.assertTrue(page.url.endswith('/articles/boxing-technique/'))
 
     def test_without_javascript_all_links_and_cards_remain_visible(self):
         page = self.page(width=390, javascript=False)
@@ -191,7 +230,7 @@ class CategoryFilterBrowserTests(unittest.TestCase):
                         self.screenshot(page, f'localized-{slug}-{width}')
             page.goto(self.url + '/articles/index.html', wait_until='networkidle')
             labels = page.locator('.article-card-label').all_text_contents()
-            self.assertEqual(len(labels), len(legacy) + len([a for a in articles if not a['draft']]))
+            self.assertEqual(len(labels), 10)
             self.assertTrue(all(not any(c.isascii() and c.isalpha() for c in label) for label in labels))
             self.assertEqual(page.locator('[data-category-filter] a').count(), len(CATEGORIES) + 1)
         self.assertEqual(seen_tags, expected_tags)
