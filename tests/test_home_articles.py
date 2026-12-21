@@ -61,6 +61,10 @@ class HomeBuildTests(unittest.TestCase):
         links = re.findall(r'<a class="js-scroll-trigger" href="([^"]+)">([^<]+)</a>', menu)
         self.assertEqual(links[3:6], [('#facility', '시설'), ('/#articles', '복싱 가이드'),
                                      ('#price', '이용안내')])
+        self.assertEqual(links[6:8], [('/branches/hangsin/', '행신점 둘러보기'), ('#contact', '오시는 길')])
+        card = home.split('id="hangsin"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('class="btn branch-detail" href="/branches/hangsin/"', card)
+        self.assertLess(card.index('/branches/hangsin/'), card.index('tel:031-972-8899'))
         self.assertIn('href="/articles/index.html">전체 아티클 보기', home)
         for path in ['articles/index.html', 'articles/boxing-breathing-basics.html']:
             html = (out / path).read_text(encoding='utf-8')
