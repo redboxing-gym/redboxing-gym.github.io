@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
-from build import PAGE_SIZE, listing_url, BASE, NS, ROOT, article_lastmod, article_list_lastmod, home_article_groups, load_articles, require
+from build import HANGSIN_URL, PAGE_SIZE, listing_url, BASE, NS, ROOT, article_lastmod, article_list_lastmod, home_article_groups, load_articles, require
 from categories import CATEGORIES
 from rss_feed import validate_feed
 
@@ -94,6 +94,17 @@ def validate(root, out, manifest, articles):
     paths = {path: '/' + path.removesuffix('index.html') for path in pages
              if path.startswith('articles/') and path.endswith('/index.html') and path != 'articles/index.html'}
     paths['articles/index.html'] = '/articles/index.html'
+    branch_path = HANGSIN_URL.lstrip('/') + 'index.html'
+    branch = pages[branch_path]
+    gym = next(g for g in pages['index.html'].schemas[0]['@graph'] if g.get('@id') == BASE + '/#hangsin')
+    require(gym['url'] == BASE + HANGSIN_URL and branch.canonicals == [gym['url']]
+            and branch.schemas == [{'@context': 'https://schema.org', **gym}], 'Hangsin gym schema mismatch')
+    require(HANGSIN_URL in pages['index.html'].refs, 'Missing Hangsin homepage link')
+    require({'tel:031-972-8899', 'https://open.kakao.com/o/s6yotGwi', gym['hasMap']}.issubset(branch.refs),
+            'Missing Hangsin contact or directions')
+    require(HANGSIN_URL in pages['articles/hangsin-boxing-gym-guide.html'].refs,
+            'Missing Hangsin guide link')
+    canonical_paths = {**paths, 'index.html': '/', branch_path: HANGSIN_URL}
     canonicals = set()
     # Validate draft body resources without writing or adding draft pages to public output.
     checks = list(pages.items()) + [(a['url'].lstrip('/'), Page(a['body'])) for a in articles if a['draft']]
@@ -120,7 +131,7 @@ def validate(root, out, manifest, articles):
             canonical = page.canonicals[0]
             require(canonical not in canonicals, f'{path}: duplicate canonical')
             canonicals.add(canonical)
-            require(canonical == BASE + paths.get(path, '/' if path == 'index.html' else '/' + path), f'{path}: canonical mismatch')
+            require(canonical == BASE + canonical_paths.get(path, '/' + path), f'{path}: canonical mismatch')
             require(page.title.strip() and page.meta.get('description'), f'{path}: missing SEO text')
             require(page.meta.get('og:url') == canonical, f'{path}: og:url mismatch')
             require(page.h1 == 1, f'{path}: expected one H1')
@@ -146,7 +157,7 @@ def validate(root, out, manifest, articles):
                    if ref.startswith('/articles/') and ref != '/articles/index.html'}
     require(actual_home == expected_home, 'Homepage category selection mismatch')
     require('/articles/index.html' in pages['index.html'].refs, 'Homepage catalog CTA missing')
-    expected = {BASE + '/', BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
+    expected = {BASE + '/', BASE + HANGSIN_URL, BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
                 *[a['canonical'] for a in articles if not a['draft']]}
     catalog = sorted([a for a in manifest['articles'] + articles if not a.get('draft')],
                      key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)

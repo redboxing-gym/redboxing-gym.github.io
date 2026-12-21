@@ -26,6 +26,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://redboxing-gym.github.io'
+HANGSIN_URL = '/branches/hangsin/'
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
 
@@ -299,6 +300,14 @@ def build(root=ROOT):
     section = env.get_template('home-articles.html').render(groups=home_article_groups(catalog), cards=cards)
     home = before + start + '\n' + section + '\n\n' + end + after
     (out / 'index.html').write_text(home, encoding='utf-8')
+    # Reuse the homepage entity so both pages publish the same location and hours.
+    from validate import Page, validate
+    graph = Page(home).schemas[0]['@graph']
+    gym = next(item for item in graph if item.get('@id') == BASE + '/#hangsin')
+    branch = out / HANGSIN_URL.strip('/')
+    branch.mkdir(parents=True)
+    (branch / 'index.html').write_text(env.get_template('hangsin.html').render(
+        gym=gym, schema={'@context': 'https://schema.org', **gym}), encoding='utf-8')
     listings = {}
     ordered = newest_first(catalog)
     template = env.get_template('article-list.html')
@@ -320,6 +329,9 @@ def build(root=ROOT):
         existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
         for a in legacy:
             existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = article_lastmod(a)
+        location = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
+        ET.SubElement(location, f'{{{NS}}}loc').text = BASE + HANGSIN_URL
+        ET.SubElement(location, f'{{{NS}}}lastmod').text = '2026-12-21'
         for url, items in listings.items():
             if not items and url != '/articles/index.html':
                 continue
@@ -336,7 +348,6 @@ def build(root=ROOT):
         ET.register_namespace('', NS)
         tree.write(out / name, encoding='utf-8', xml_declaration=True)
     (out / '.nojekyll').touch()
-    from validate import validate
     validate(root, out, manifest, articles)
     print(f'PASS: {len(legacy)} legacy, {len(public)} published, {len(articles)-len(public)} drafts excluded')
     return out
