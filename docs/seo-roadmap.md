@@ -2,7 +2,7 @@
 
 검색으로 들어온 독자가 글을 빠르게 읽고, 가까운 지점의 수업을 확인하고, 해당 지점에 문의할 수 있도록 개선한다.
 
-**1~6?? ????.** ?? ??? 4??? 7? ??????? ?? ????.
+**1~6번을 완료했다.** 다음 작업은 4단계의 7번 작성자·검수자 정보 확인이다.
 
 ## 진행 방법
 
@@ -26,9 +26,9 @@
   - 완료 기준 — 홈과 관련 글에서 각 지점으로 이동할 수 있다. 두 페이지의 대표 주소(canonical)와 사이트맵을 확인하고 모바일에서 지도·전화·카카오톡이 올바른 지점으로 연결되는지 검사한다.
 
 - [x] **3. 지역 구조화 데이터 정비**
-  - [작업 브랜치](https://github.com/redboxing-gym/redboxing-gym.github.io/tree/seo/local-gym-schema)에서 홈의 두 지점에 도로명 주소와 우편번호를 반영했다. 역·병원 안내는 화면의 위치 설명에만 남긴다.
+  - [PR #179](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/179)에서 홈의 두 지점에 도로명 주소와 우편번호를 반영했다. 역·병원 안내는 화면의 위치 설명에만 남긴다.
   - 행신점은 [원빌딩 주소](https://findby.co.kr/details/10518-412814376212-st-652b0e5d8c641f9e388c901d)와 기존 지도 핀을 대조했다. 을지로점은 [저동빌딩 주소](https://findby.co.kr/details/04552-111403101002-st-652c0cbdf27008be2c57171c)와 [체육시설 등록 좌표](https://www.kkgin.com/find/gym/%EB%A0%88%EB%93%9C%EB%B3%B5%EC%8B%B1-%EC%9D%84%EC%A7%80%EB%A1%9C_f2c683af9d/)를 대조하고 지도와 JSON-LD를 함께 수정했다.
-  - 2번 상세 페이지를 만들 때도 `@id`는 `https://redboxing-gym.github.io/#hangsin`과 `https://redboxing-gym.github.io/#euljiro`를 유지한다. 각 지점의 `url`은 해당 상세 페이지로 연결한다.
+  - 홈과 상세 페이지에서 지점별 `@id`는 `https://redboxing-gym.github.io/#hangsin`과 `https://redboxing-gym.github.io/#euljiro`를 유지한다. 각 지점의 `url`은 해당 상세 페이지로 연결한다.
   - 완료 기준 — 지점별 `ExerciseGym`의 이름·주소·전화·좌표·URL이 실제 지점 정보와 일치한다. 홈과 상세 페이지에서 같은 지점은 같은 식별자를 쓰고 [Google 지역 비즈니스 가이드](https://developers.google.com/search/docs/appearance/structured-data/local-business)에 따라 검사한다.
 
 ## 3단계 · 글이 늘어도 주제별로 찾기 쉽게 만들기
@@ -74,6 +74,6 @@ Chromium에서 새 브라우저 컨텍스트로 페이지별 390 × 844px 화면
 | 2026-12-18 | 1번 로컬 검증 | 홈 35건 → 4건(9.29 → 0.53 MB), 목록 100건 → 6건(26.78 → 0.28 MB) | 동일한 102개 글로 변경 전후 빌드 비교. 기준 커밋 `cdaa1f6` |
 | 2026-12-19 | 1번 배포 후 검증 완료 | 홈 35건 → 4건(9.29 → 0.53 MB), 전체 목록 100건 → 6건(26.78 → 0.28 MB). 카테고리 전환과 스크롤 후 확인한 카드 이미지가 정상 표시되고 위치 변화가 없었다. | [PR #177](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/177) 배포본, 위와 동일한 모바일 조건 |
 | 2026-12-19 | 3번 홈 지역 정보 | 두 지점의 주소·전화·지도 핀·식별자를 검사하고 360·390·1440px에서 지점 링크를 확인했다. 배포 후 공개 URL 검사와 2번 상세 페이지 연동이 남았다. | [지점별 검증 테스트](../tests/test_gym_schema.py) |
-| 2026-12-19 | 4~6? ?? | ?? ??? ??? ??, ????? ?? ???, ??? 10?? ??? ???? ????. | [PR #178](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/178) |
-| 2026-12-23 | 2? ?? ? ?? ?? | 390px ??? ???? ?? ???? ?? ???? ?? ??, ? ?? ???? ?????????? ?? ??? ????. ? ?? ??? ?? URL? ???? ? ????? ???? ? ?? ????. | [PR #181](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/181) |
-| 2026-12-23 | 3? ?? ??? ?? ?? ?? | ?? ?? ? ?? ???? ExerciseGym ???, ??, ??, ????, ??, URL? ???? ????. | [PR #179](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/179), [PR #181](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/181) |
+| 2026-12-19 | 4~6번 배포 | 최초 게시일 최신순 정렬, 카테고리별 독립 페이지, 페이지당 10개씩 목록 나누기를 적용했다. | [PR #178](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/178) |
+| 2026-12-23 | 2번 배포 후 검증 완료 | 390px 모바일 화면에서 홈과 스트레스 해소 아티클의 지점 링크, 두 상세 페이지의 지도·전화·카카오톡 링크 대상을 확인했다. 각 대표 주소가 공개 URL과 일치하고 두 사이트맵에 지점별로 한 번씩 포함됐다. | [PR #181](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/181) |
+| 2026-12-23 | 3번 상세 페이지 연동 검증 완료 | 공개 홈과 각 상세 페이지의 ExerciseGym 식별자, 이름, 주소, 전화번호, 좌표, URL이 지점별로 일치했다. | [PR #179](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/179), [PR #181](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/181) |
