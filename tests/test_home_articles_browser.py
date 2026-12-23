@@ -19,6 +19,7 @@ class HomeArticleBrowserTests(unittest.TestCase):
         context = self.browser.new_context(viewport={'width': width, 'height': 1000},
                                            has_touch=width < 992, java_script_enabled=javascript)
         self.addCleanup(context.close)
+        context.route('https://www.googletagmanager.com/**', lambda route: route.abort())
         context.route('https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css',
                       lambda route: route.fulfill(body=self.bootstrap, content_type='text/css'))
         page = context.new_page()

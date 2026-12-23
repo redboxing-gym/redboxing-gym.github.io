@@ -265,6 +265,46 @@ def build_card_images(out, catalog):
     return cards
 
 
+def install_analytics(out, env, catalog, listings, legacy, protected):
+    # Only published paths and editorial metadata may be used for internal links.
+    pages = {'/': {'page_type': 'landing'}}
+    for key in BRANCHES:
+        pages[f'/branches/{key}/'] = {'page_type': 'branch', 'branch': key}
+    for url in listings:
+        key = url.split('/')[2]
+        pages[url] = ({'page_type': 'category', 'article_category': key}
+                      if key in CATEGORIES else {'page_type': 'article_list'})
+    for item in catalog:
+        pages[item['url']] = dict(page_type='article', article_category=item['category'],
+                                  article_slug=Path(item['url']).stem, article_title=item['title'][:100])
+
+    script = out / 'js/analytics.js'
+    source = script.read_text(encoding='utf-8')
+    marker = '/* PUBLIC_PAGES */{}'
+    require(source.count(marker) == 1, 'Missing public page catalog marker')
+    script.write_text(source.replace(marker, json.dumps(pages, ensure_ascii=False)), encoding='utf-8')
+    head = env.get_template('analytics-head.html')
+    body = env.get_template('analytics-body.html').render()
+    originals = {'/'} | {a['url'] for a in legacy}
+    for file in out.rglob('*.html'):
+        relative = file.relative_to(out).as_posix()
+        if relative in protected:
+            continue
+        path = '/' + relative
+        if file.name == 'index.html' and path != '/articles/index.html':
+            path = path.removesuffix('index.html')
+        require(path in pages, f'Unclassified analytics page: {path}')
+        meta = pages[path]
+        top = head.render(path=path, category=meta.get('article_category', ''))
+        html = file.read_text(encoding='utf-8')
+        if path not in originals:
+            html = re.sub(r'<meta charset="utf-8"[^>]*>', lambda m: m[0] + '\n' + top, html, count=1)
+            html = re.sub(r'<body\b[^>]*>', lambda m: m[0] + '\n' + body, html, count=1)
+            file.write_text(html, encoding='utf-8')
+        require(html.count(top) == html.count(body) == 1 and html.count('GTM-K9GNFZK6') == 2,
+                f'{path}: missing or duplicate analytics installation')
+
+
 def build(root=ROOT):
     validate_templates(root)
     manifest, legacy, articles = load_articles(root)
@@ -327,6 +367,7 @@ def build(root=ROOT):
             target.write_text(template.render(
                 page=page, articles=page['articles'], categories=CATEGORIES, cards=cards, current=key,
                 canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
+    install_analytics(out, env, catalog, listings, legacy, manifest['protected'])
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
