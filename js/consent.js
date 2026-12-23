@@ -1,0 +1,135 @@
+(() => {
+    'use strict';
+    const mode = 'OPT_IN';
+    const optOutReviewed = false;
+    const version = '1';
+    const key = 'rb-consent';
+    const lifetime = 180 * 86400000;
+    const disable = 'ga-disable-G-TTYZSXEX6V';
+    const panel = document.querySelector('#rb-panel');
+    const settings = document.querySelector('#rb-settings');
+    const status = document.querySelector('#rb-status');
+    const stopCookies = () => {
+        for (const pair of document.cookie.split(';')) {
+            const name = pair.trim().split('=')[0];
+            if (!/^_ga(?:_[\w-]+)?$/.test(name)) continue;
+            for (const domain of ['', '; Domain=' + location.hostname]) {
+                document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+            }
+        }
+    };
+    window[disable] = true;
+    if (!panel || !settings || !status) return;
+    const auto = mode === 'OPT_OUT' && optOutReviewed;
+    const valid = mode === 'OPT_IN' || auto;
+    let running = false, timer, expires = 0;
+    function show(open) {
+        panel.hidden = !open;
+        settings.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('rb-open', open);
+    }
+    function consent(command, analytics_storage) {
+        function queue() { window.dataLayer.push(arguments); }
+        queue('consent', command, {analytics_storage, ad_storage: 'denied',
+            ad_user_data: 'denied', ad_personalization: 'denied'});
+    }
+    function start() {
+        if (running) return;
+        const {path, rbCategory} = document.querySelector('script[data-path]').dataset;
+        const clean = new URL(path, location.origin);
+        for (const [name, value] of new URLSearchParams(location.search)) {
+            if (/^utm_(source|medium|campaign|content|id|term)$/.test(name)
+                && /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(value) && !/(?:\d[-_]*){7}/.test(value)) {
+                clean.searchParams.set(name, value);
+            }
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({rb_location: clean.href,
+            rb_referrer: document.referrer && new URL(document.referrer).origin + '/',
+            rb_category: rbCategory || undefined});
+        consent('default', 'denied');
+        consent('update', 'granted');
+        running = true;
+        window[disable] = false;
+        window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K9GNFZK6';
+        document.head.append(tag);
+        window.dispatchEvent(new Event('rb:allowed'));
+    }
+    function stop() {
+        window[disable] = true;
+        const loaded = running;
+        running = false;
+        try {
+            if (loaded) consent('update', 'denied');
+        } finally {
+            try { stopCookies(); } catch { /* Browser blocks cookie access. */ }
+            if (loaded) location.reload();
+        }
+    }
+    function refresh() {
+        clearTimeout(timer);
+        expires = 0;
+        let state = 'unset';
+        try {
+            const raw = localStorage.getItem(key);
+            if (raw !== null) {
+                const [revision, choice, until, ...rest] = raw.split(':');
+                expires = Number(until);
+                if (revision === version && !rest.length && ['yes', 'no'].includes(choice)
+                    && Number.isSafeInteger(expires) && expires > Date.now() && expires <= Date.now() + lifetime) {
+                    state = choice;
+                    timer = setTimeout(refresh, Math.min(86400000, expires - Date.now()));
+                } else {
+                    state = 'expired';
+                    localStorage.setItem(key, 'expired');
+                }
+            }
+        } catch { state = 'blocked'; }
+        if (!valid) state = 'blocked';
+        const enabled = state === 'yes' || (auto && state === 'unset');
+        status.textContent = state === 'blocked' ? '저장 불가 · 분석 중지' :
+            state === 'yes' ? '허용됨' : state === 'no' ? '거부됨' :
+            enabled ? '분석 중 · 거부 가능' : '선택 전 · 분석 꺼짐';
+        panel.querySelector('[data-choice=yes]').disabled = state === 'blocked';
+        panel.querySelector('[data-choice=no]').textContent = enabled ? '거부·철회' : '거부';
+        show(!['yes', 'no'].includes(state));
+        if (enabled) start();
+        else stop();
+    }
+    window.rbCanMeasure = () => running && !window[disable] && (!expires || Date.now() < expires);
+    settings.hidden = false;
+    settings.addEventListener('click', () => {
+        show(true);
+        panel.focus({preventScroll: true});
+    });
+    panel.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            show(false);
+            settings.focus();
+        }
+    });
+    panel.addEventListener('click', e => {
+        const choice = e.target.dataset.choice;
+        if (!['yes', 'no'].includes(choice)) return;
+        try {
+            const value = [version, choice, Date.now() + lifetime].join(':');
+            localStorage.setItem(key, value);
+            if (localStorage.getItem(key) !== value) throw Error();
+        } catch {
+            status.textContent = '저장 불가 · 분석 중지';
+            try { localStorage.removeItem(key); } catch { /* unavailable */ }
+            stop();
+            if (choice === 'no') show(false);
+            return;
+        }
+        refresh();
+    });
+    window.addEventListener('storage', e => { if (!e.key || e.key === key) refresh(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    refresh();
+    if (!panel.hidden) document.body.classList.add('rb-welcome');
+})();

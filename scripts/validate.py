@@ -102,7 +102,7 @@ def validate(root, out, manifest, articles):
     paths = {path: '/' + path.removesuffix('index.html') for path in pages
              if path.startswith('articles/') and path.endswith('/index.html') and path != 'articles/index.html'}
     paths['articles/index.html'] = '/articles/index.html'
-    canonical_paths = {**paths, 'index.html': '/'}
+    canonical_paths = {**paths, 'privacy/index.html': '/privacy/', 'index.html': '/'}
     branch_urls = set()
     for key, chat in BRANCHES.items():
         url = f'/branches/{key}/'

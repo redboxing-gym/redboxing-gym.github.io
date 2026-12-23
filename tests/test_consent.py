@@ -1,0 +1,131 @@
+"""Run after build with RUN_ANALYTICS_BROWSER=1. Never contact Google."""
+import os
+import unittest
+from pathlib import Path
+from urllib.parse import urlsplit
+
+OUT = Path(__file__).resolve().parents[1] / 'dist'
+BASE = 'https://local.test'
+GTM = 'https://www.googletagmanager.com/gtm.js?id=GTM-K9GNFZK6'
+
+
+@unittest.skipUnless(os.getenv('RUN_ANALYTICS_BROWSER') == '1', 'Opt-in consent checks')
+class ConsentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        cls.addClassCleanup(pw.stop)
+        cls.browser = pw.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+
+    def visit(self, width=390, init='', js=True, mode='OPT_IN', reviewed=False):
+        ctx = self.browser.new_context(viewport={'width': width, 'height': 844},
+                                       java_script_enabled=js)
+        self.addCleanup(ctx.close)
+        self.requests = []
+
+        def route(r):
+            url = urlsplit(r.request.url)
+            if url.netloc != 'local.test':
+                if 'googletagmanager' in url.netloc or 'google-analytics' in url.netloc:
+                    self.requests.append(r.request.url)
+                if r.request.url == GTM:
+                    return r.fulfill(content_type='application/javascript', body="""
+                        document.cookie = '_ga=mock; Path=/';
+                        document.cookie = '_ga_TTYZSXEX6V=mock; Path=/';
+                        fetch('https://www.google-analytics.com/g/collect').catch(()=>{});
+                    """)
+                return r.abort()
+            file = OUT / url.path.lstrip('/')
+            if file.is_dir():
+                file /= 'index.html'
+            if not file.is_file() or not file.resolve().is_relative_to(OUT):
+                return r.abort()
+            if file.name == 'consent.js':
+                script = file.read_text('utf8').replace("'OPT_IN';", repr(mode) + ';', 1)
+                if reviewed:
+                    script = script.replace('optOutReviewed = false', 'optOutReviewed = true')
+                return r.fulfill(body=script, content_type='application/javascript')
+            return r.fulfill(path=file)
+
+        ctx.route('**/*', route)
+        p = ctx.new_page()
+        p.set_default_timeout(5000)
+        if init:
+            p.add_init_script(init)
+        p.goto(BASE + '/')
+        return p
+
+    def test_reject_and_revisit(self):
+        for width in (360, 390, 1440):
+            p = self.visit(width)
+            self.assertFalse(self.requests)
+            self.assertFalse(p.context.cookies())
+            box = p.locator('#rb-panel').bounding_box()
+            self.assertLess(box['y'] + box['height'], p.locator('.mobile-cta-bar').bounding_box()['y'])
+            p.locator('[data-choice=no]').focus()
+            p.keyboard.press('Enter')
+            p.reload()
+            self.assertTrue(p.locator('#rb-panel').is_hidden())
+            p.goto(BASE + '/privacy/')
+            p.locator('#rb-settings').click()
+            self.assertEqual(p.locator('#rb-status').inner_text(), '거부됨')
+            self.assertFalse(self.requests)
+            self.assertFalse(p.context.cookies())
+
+    def test_grant_and_withdraw(self):
+        p = self.visit()
+        p.goto(BASE + '/articles/boxing-calorie-burn.html')
+        p.evaluate("""() => {
+            document.querySelector('.article-bottom-cta').scrollIntoView({behavior:'instant'});
+            window.addEventListener('click', e => e.preventDefault());
+            document.querySelector('.mobile-cta-bar a').click();
+        }""")
+        self.assertFalse(p.evaluate('!!window.dataLayer'))
+        self.assertFalse(self.requests)
+        p.locator('[data-choice=yes]').click()
+        p.wait_for_function("document.cookie.includes('_ga=')")
+        self.assertEqual(self.requests.count(GTM), 1)
+        self.assertEqual(p.evaluate('dataLayer.slice(1,3).map(x=>[x[1],x[2].analytics_storage,x[2].ad_storage,x[2].ad_user_data,x[2].ad_personalization])'),
+                         [['default', 'denied', 'denied', 'denied', 'denied'],
+                          ['update', 'granted', 'denied', 'denied', 'denied']])
+        self.assertFalse(p.evaluate("dataLayer.some(x=>x.event?.endsWith('_click') || x.event==='article_scroll')"))
+        p.evaluate("document.querySelector('.mobile-cta-bar a').click()")
+        self.assertEqual(p.evaluate('dataLayer.at(-1).event'), 'phone_click')
+        p.goto(BASE + '/branches/hangsin/')
+        self.assertEqual(self.requests.count(GTM), 2)
+        p.locator('#rb-settings').click()
+        self.assertEqual(p.locator('#rb-status').inner_text(), '허용됨')
+        with p.expect_navigation():
+            p.locator('[data-choice=no]').click()
+        self.assertEqual(self.requests.count(GTM), 2)
+        before = list(self.requests)
+        p.reload()
+        p.goto(BASE + '/articles/index.html')
+        self.assertFalse(p.context.cookies())
+        self.assertFalse(p.evaluate('!!window.dataLayer'))
+        self.assertEqual(before, self.requests)
+
+    def test_disabled_storage_no_script_and_expiry(self):
+        for init in ["Object.defineProperty(window,'localStorage',{get(){throw Error()}})",
+                     "localStorage.setItem('rb-consent','1:yes:100')",
+                     "localStorage.setItem('rb-consent','0:yes:'+(Date.now()+100000))"]:
+            p = self.visit(init=init)
+            self.assertTrue(p.locator('#rb-panel').is_visible())
+            self.assertFalse(self.requests)
+        p = self.visit(js=False)
+        self.assertTrue(p.locator('.rb-links a').is_visible())
+        self.assertFalse(self.requests)
+
+    def test_opt_out_requires_review(self):
+        for mode in ('OPT_OUT', 'invalid'):
+            self.visit(mode=mode)
+            self.assertFalse(self.requests)
+        p = self.visit(mode='OPT_OUT', reviewed=True)
+        self.assertEqual(self.requests.count(GTM), 1)
+        with p.expect_navigation():
+            p.locator('[data-choice=no]').click()
+        p.reload()
+        self.assertEqual(self.requests.count(GTM), 1)
+        self.assertFalse(p.context.cookies())

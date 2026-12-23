@@ -1,4 +1,5 @@
-(() => {
+function startRedBoxingAnalytics(grant) {
+    if (!window.rbCanMeasure?.()) return;
     'use strict';
     // The build replaces this marker using only the public catalog.
     const pages = /* PUBLIC_PAGES */{};
@@ -14,6 +15,7 @@
         'scroll_percent', 'active_seconds', 'detail_id'];
     const empty = Object.fromEntries(optional.map(key => [key, undefined]));
     function send(event, fields) {
+        if (!window.rbCanMeasure()) return;
         try {
             window.dataLayer.push({...empty, event, branch: 'common', page_path: path, ...page, ...fields});
         } catch {
@@ -70,7 +72,7 @@
         const dest = pathname === '/articles/' ? '/articles/index.html'
             : pages[pathname] ? pathname : pathname.replace(/index\.html$/, '');
         const target = pages[dest];
-        if (!target) return;
+        if (!target || target.page_type === 'privacy') return;
         const info = {destination_path: dest};
         if (sections.has(hash)) {
             info.destination_path += hash;
@@ -127,6 +129,8 @@
     const required = Math.max(15, Math.ceil(range.toString().replace(/\s/g, '').length / 20));
     const floating = document.querySelector('.mobile-cta-bar');
     const steps = [25, 50, 75, 90];
+    // When consent starts mid-page, count only subsequent threshold crossings.
+    let baseline = !!grant, reachedEnd = false;
     let last = performance.now(), interaction = last, active = 0, visible = false, complete = false;
     function measure() {
         if (complete) return;
@@ -140,11 +144,20 @@
         const height = bottom - rect.top;
         const wasVisible = visible;
         visible = !document.hidden && document.hasFocus() && height > 0 && bottom > 0 && rect.top < edge;
-        if (!visible) return;
+        if (!visible && !baseline) return;
         if (wasVisible && now - interaction <= 30000) active += Math.min(1250, now - previous);
         const percent = 100 * (edge - rect.top) / height;
-        while (steps.length && percent >= steps[0]) send('article_scroll', {scroll_percent: steps.shift()});
-        if (!complete && !steps.length && active >= required * 1000) {
+        if (baseline) {
+            while (steps.length && percent >= steps[0]) steps.shift();
+            baseline = false;
+            return;
+        }
+        while (steps.length && percent >= steps[0]) {
+            const scroll_percent = steps.shift();
+            send('article_scroll', {scroll_percent});
+            if (scroll_percent === 90) reachedEnd = true;
+        }
+        if (!complete && reachedEnd && active >= required * 1000) {
             complete = true;
             send('article_read_complete', {active_seconds: Math.floor(active / 1000)});
             clearInterval(timer);
@@ -162,4 +175,6 @@
     document.addEventListener('visibilitychange', () => { visible = false; });
     window.addEventListener('resize', measure);
     measure();
-})();
+}
+window.addEventListener('rb:allowed', startRedBoxingAnalytics);
+startRedBoxingAnalytics();
