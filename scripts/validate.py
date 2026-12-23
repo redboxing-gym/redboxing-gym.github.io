@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
-from build import PAGE_SIZE, listing_url, BASE, NS, ROOT, article_lastmod, article_list_lastmod, home_article_groups, load_articles, require
+from build import BRANCHES, PAGE_SIZE, listing_url, BASE, NS, ROOT, article_lastmod, article_list_lastmod, home_article_groups, load_articles, require
 from categories import CATEGORIES
 from rss_feed import validate_feed
 
@@ -15,6 +15,8 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.canonicals, self.meta = [], set(), [], {}
+        self.branch_links = []
+        self.in_branch = False
         self.cards = []
         self.paging = []
         self.feed_links = []
@@ -28,6 +30,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'div' and 'article-branch' in a.get('class', '').split():
+            self.in_branch = True
+        if tag == 'a' and self.in_branch:
+            self.branch_links.append(a.get('href'))
         if tag == 'a' and a.get('rel') in ('prev', 'next'):
             self.paging.append((a['rel'], a.get('href')))
         if tag == 'a' and 'article-card' in a.get('class', '').split():
@@ -57,6 +63,8 @@ class Page(HTMLParser):
             self.buffer += data
 
     def handle_endtag(self, tag):
+        if tag == 'div':
+            self.in_branch = False
         if tag == 'title':
             self.in_title = False
         if tag == 'script' and self.in_json:
@@ -94,6 +102,20 @@ def validate(root, out, manifest, articles):
     paths = {path: '/' + path.removesuffix('index.html') for path in pages
              if path.startswith('articles/') and path.endswith('/index.html') and path != 'articles/index.html'}
     paths['articles/index.html'] = '/articles/index.html'
+    canonical_paths = {**paths, 'index.html': '/'}
+    branch_urls = set()
+    for key, chat in BRANCHES.items():
+        url = f'/branches/{key}/'
+        path = url.lstrip('/') + 'index.html'
+        canonical_paths[path] = url
+        branch_urls.add(BASE + url)
+        branch = pages[path]
+        gym = next(g for g in pages['index.html'].schemas[0]['@graph'] if g.get('@id') == BASE + '/#' + key)
+        require(gym['url'] == BASE + url and branch.canonicals == [gym['url']]
+                and branch.schemas == [{'@context': 'https://schema.org', **gym}], f'{key}: gym schema mismatch')
+        require(pages['index.html'].refs.count(url) >= 2, f'{key}: missing homepage links')
+        phone = 'tel:' + gym['telephone'].replace('+82-', '0')
+        require({phone, chat, gym['hasMap']}.issubset(branch.refs), f'{key}: missing branch contact')
     canonicals = set()
     # Validate draft body resources without writing or adding draft pages to public output.
     checks = list(pages.items()) + [(a['url'].lstrip('/'), Page(a['body'])) for a in articles if a['draft']]
@@ -120,7 +142,7 @@ def validate(root, out, manifest, articles):
             canonical = page.canonicals[0]
             require(canonical not in canonicals, f'{path}: duplicate canonical')
             canonicals.add(canonical)
-            require(canonical == BASE + paths.get(path, '/' if path == 'index.html' else '/' + path), f'{path}: canonical mismatch')
+            require(canonical == BASE + canonical_paths.get(path, '/' + path), f'{path}: canonical mismatch')
             require(page.title.strip() and page.meta.get('description'), f'{path}: missing SEO text')
             require(page.meta.get('og:url') == canonical, f'{path}: og:url mismatch')
             require(page.h1 == 1, f'{path}: expected one H1')
@@ -146,10 +168,15 @@ def validate(root, out, manifest, articles):
                    if ref.startswith('/articles/') and ref != '/articles/index.html'}
     require(actual_home == expected_home, 'Homepage category selection mismatch')
     require('/articles/index.html' in pages['index.html'].refs, 'Homepage catalog CTA missing')
-    expected = {BASE + '/', BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
+    expected = {BASE + '/', *branch_urls, BASE + '/articles/index.html', *[BASE + a['url'] for a in manifest['articles']],
                 *[a['canonical'] for a in articles if not a['draft']]}
     catalog = sorted([a for a in manifest['articles'] + articles if not a.get('draft')],
                      key=lambda a: (a['published'], a.get('published_time', '00:00:00'), a['url']), reverse=True)
+    for item in catalog:
+        page = pages[item['url'].lstrip('/')]
+        require(page.branch_links == [link for key, chat in BRANCHES.items()
+                                      for link in (f'/branches/{key}/', chat)],
+                f"{item['url']}: missing or mismatched branch actions")
     dates = {BASE + a["url"]: article_lastmod(a) for a in catalog}
     titles, descriptions = set(), set()
     navigation = {listing_url(key, 1) for key in ['all', *CATEGORIES]}

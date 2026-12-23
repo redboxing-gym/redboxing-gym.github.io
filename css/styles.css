@@ -53,7 +53,8 @@ html {
 
 #sidebar-wrapper {
   position: fixed;
-  z-index: 2;
+  z-index: 1001;
+  overflow-y: auto;
   right: 0;
   width: 250px;
   height: 100%;
@@ -126,7 +127,7 @@ html {
   color: #fff;
   background: rgba(52, 58, 64, 0.5);
   line-height: 50px;
-  z-index: 999;
+  z-index: 1002;
 }
 .menu-toggle:focus, .menu-toggle:hover {
   color: #fff;
@@ -524,6 +525,17 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+}
+
+.branch-actions .branch-detail {
+  grid-column: 1 / -1;
+  font-weight: 800;
+  --bs-btn-color: var(--redboxing-dark);
+  --bs-btn-bg: var(--redboxing-gold);
+  --bs-btn-hover-color: var(--redboxing-dark);
+  --bs-btn-hover-bg: #ffcc4d;
+  --bs-btn-active-bg: #efa900;
+  --bs-btn-focus-shadow-rgb: 255, 183, 3;
 }
 
 .branch-actions .btn {

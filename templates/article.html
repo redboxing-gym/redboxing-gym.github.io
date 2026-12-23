@@ -66,8 +66,14 @@
                                 <h2>읽는 복싱에서, 직접 하는 복싱으로.</h2>
                                 <p>복싱의 재미를 레드복싱에서 직접 경험해 보세요.</p>
                                 <div class="article-bottom-actions">
-                                    <a class="btn btn-light btn-xl" href="https://open.kakao.com/o/s6yotGwi">행신점 카카오톡 문의</a>
-                                    <a class="btn btn-dark btn-xl" href="https://open.kakao.com/o/s1u2GCbi">을지로점 카카오톡 문의</a>
+                                    <div class="article-branch">
+                                        <a class="branch-link" href="/branches/hangsin/">행신점 둘러보기 <span aria-hidden="true">→</span></a>
+                                        <a class="btn btn-light btn-xl" href="https://open.kakao.com/o/s6yotGwi">행신점 카카오톡 문의</a>
+                                    </div>
+                                    <div class="article-branch">
+                                        <a class="branch-link" href="/branches/euljiro/">을지로점 둘러보기 <span aria-hidden="true">→</span></a>
+                                        <a class="btn btn-dark btn-xl" href="https://open.kakao.com/o/s1u2GCbi">을지로점 카카오톡 문의</a>
+                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -75,6 +81,7 @@
                         <aside class="article-side" aria-label="지점 문의">
                             <div class="article-cta-panel">
                                 <h2>레드복싱 문의</h2>
+                                {% if a.slug == 'hangsin-boxing-gym-guide' %}<p><a class="text-white" href="/branches/hangsin/">행신점 시설과 운영시간 보기 →</a></p>{% endif %}
                                 <p>행신점 031-972-8899<br />을지로점 02-2274-6474</p>
                                 <div class="article-cta-actions">
                                     <a class="btn btn-light" href="tel:031-972-8899"><i class="fas fa-phone me-2"></i>행신점 전화</a>
