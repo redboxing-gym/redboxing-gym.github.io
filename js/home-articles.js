@@ -24,18 +24,19 @@ document.querySelectorAll('[data-home-articles]').forEach(root => {
         clearTimeout(timer);
         if (panels.length > 1 && !paused()) {
             timer = setTimeout(() => {
-                if (!paused()) select(active + 1);
+                if (!paused()) select(active + 1, false);
             }, 10000);
         }
     }
 
-    function select(index) {
+    function select(index, manual = true) {
         const target = (index + panels.length) % panels.length;
         // Automatic changes are paused during focus. A deliberate swipe can
         // replace a focused card, so give focus a visible, stable destination.
         if (target !== active && panels[active].contains(document.activeElement)) {
             tabs[target].focus({preventScroll: true});
         }
+        const changed = target !== active;
         active = target;
         panels.forEach((panel, i) => { panel.hidden = i !== active; });
         tabs.forEach((tab, i) => {
@@ -43,6 +44,11 @@ document.querySelectorAll('[data-home-articles]').forEach(root => {
             tab.tabIndex = i === active ? 0 : -1;
         });
         restart();
+        if (manual && changed) {
+            root.dispatchEvent(new CustomEvent('rb:category', {
+                bubbles: true, detail: tabs[target].id.slice('home-tab-'.length)
+            }));
+        }
     }
 
     function measure() {

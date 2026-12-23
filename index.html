@@ -2,6 +2,34 @@
 <html lang="ko" class="landing-scroll">
     <head>
         <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin">
+<script data-path="/" data-rb-category="">
+(() => {
+    // These values must be ready before the Initialization trigger.
+    const {path, rbCategory} = document.currentScript.dataset;
+    const clean = new URL(path, location.origin);
+    for (const [key, value] of new URLSearchParams(location.search)) {
+        if (/^utm_(source|medium|campaign|content|id|term)$/.test(key)
+            && /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(value) && !/(?:\d[-_]*){7}/.test(value)) {
+            clean.searchParams.set(key, value);
+        }
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        rb_location: clean.href,
+        rb_referrer: document.referrer && new URL(document.referrer).origin + '/',
+        rb_category: rbCategory || undefined
+    });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K9GNFZK6');</script>
+<!-- End Google Tag Manager -->
+<script defer src="/js/analytics.js"></script>
         <meta name="msvalidate.01" content="48A0EAE5148C73F76136A4F3BAFFA513" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="레드복싱,행신/을지로 레드복싱, 복싱 다이어트, 스트레스 해소, 개인별 코칭" />
@@ -103,6 +131,10 @@
         <link rel="alternate" type="application/rss+xml" title="레드복싱 최신 아티클" href="https://redboxing-gym.github.io/rss.xml" />
     </head>
     <body id="page-top">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9GNFZK6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
         <!-- Navigation-->
         <a class="menu-toggle rounded" href="#"><i class="fas fa-bars"></i></a>
         <nav id="sidebar-wrapper">
@@ -126,7 +158,7 @@
                 <p class="hero-badge mb-3">BEGINNER FRIENDLY BOXING GYM</p>
                 <h1 class="mb-3">레드복싱<br class="d-md-none" /> 달라진 내일을 위해</h1>
                 <h3 class="mb-5"><em>행신동과 을지로에서 가까운 레드복싱을 선택하세요.</em></h3>
-                <a class="btn btn-primary btn-xl me-sm-3 mb-3 mb-sm-0" href="#price">체험 문의</a>
+                <a class="btn btn-primary btn-xl me-sm-3 mb-3 mb-sm-0" data-contact="trial" href="#price">체험 문의</a>
                 <a class="btn btn-light btn-xl" href="#program">프로그램 보기</a>
             </div>
         </header>
@@ -269,7 +301,7 @@
                 <h2 class="mx-auto mb-5 text-white">
                     <br /><br /><br /><br /><br />
                 </h2>
-                <a class="btn btn-primary btn-xl" href="#contact">지금 문의하기</a>
+                <a class="btn btn-primary btn-xl" data-contact="now" href="#contact">지금 문의하기</a>
             </div>
         </section>
 
