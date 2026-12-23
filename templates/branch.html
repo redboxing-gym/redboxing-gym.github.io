@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ gym.url }}">
+  <link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ gym.url }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ gym.image }}">
+  <link rel="stylesheet" href="/css/branch.css">
+  <script type="application/ld+json">{{ schema | tojson }}</script>
+</head>
+<body>
+{% set phone = gym.telephone | replace('+82-', '0') %}
+<header>
+  <nav class="wrap" aria-label="주요 메뉴">
+    <a class="brand" href="/">RED BOXING</a>
+    <a href="#visit">운영시간·위치</a>
+    <a href="#training">수업·시설</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap split">
+      <div class="intro">
+        <p class="label">{{ key | upper }}</p>
+        <h1>{{ gym.name }}</h1>
+        <p>{% block intro %}{% endblock %}</p>
+        <div class="actions">
+          <a class="primary" href="{{ chat }}">카카오톡 문의</a>
+          <a href="tel:{{ phone }}">전화 상담</a>
+        </div>
+      </div>
+      <img src="/assets/img/{{ key }}/{{ hero }}.webp" width="648" height="864" fetchpriority="high" alt="{{ hero_alt }}">
+    </div>
+  </section>
+  <section id="visit" class="wrap split visit">
+    <div>
+      <h2>운영시간</h2>
+      <dl>
+        {% for hours in gym.openingHoursSpecification %}
+        <div><dt>{{ labels[loop.index0] }}</dt>
+          <dd>{{ hours.opens }} – {{ hours.closes }}</dd></div>
+        {% endfor %}
+      </dl>
+      <p>{{ hours_note }}</p>
+    </div>
+    <div>
+      <h2>오시는 길</h2>
+      <address>{{ gym.address.addressRegion }} {{ gym.address.addressLocality }}<br>{{ gym.address.streetAddress }}</address>
+      <p>{{ directions }}</p>
+      <a class="more" href="{{ gym.hasMap }}">네이버 지도에서 길찾기 ↗</a>
+    </div>
+  </section>
+  <section id="training">
+    <div class="wrap">
+      <p class="label">TRAINING</p>
+      <h2>{{ heading }}</h2>
+      <div class="features">
+        {% block facilities %}{% endblock %}
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="wrap split questions">
+    <div><p class="label">FAQ</p><h2>첫 방문 전 <br>자주 묻는 질문</h2></div>
+    <div>
+      {% block faq %}{% endblock %}
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>{{ gym.name }}</strong><a href="tel:{{ phone }}">{{ phone }}</a></div>
+    <div class="actions"><a href="{{ gym.hasMap }}">지도 보기</a><a class="primary" href="{{ chat }}">카카오톡 문의</a></div>
+  </div>
+</footer>
+</body>
+</html>

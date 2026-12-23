@@ -1,71 +1,16 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  {% set title = '레드복싱 행신점 | 행신동 복싱장 수업·시설·운영시간' %}
-  {% set description = '고양시 덕양구 행신동 자인병원 옆 원빌딩 8층, 레드복싱 행신점에서 편한 시간에 1:1 지도를 받으세요. 복싱과 웨이트 트레이닝을 함께 할 수 있는 120평 이상의 운동 공간과 요일별 운영시간을 확인하세요.' %}
-  <title>{{ title }}</title>
-  <meta name="description" content="{{ description }}">
-  <link rel="canonical" href="{{ gym.url }}">
-  <link rel="icon" href="/favicon.ico">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ gym.url }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ gym.image }}">
-  <link rel="stylesheet" href="/css/branch.css">
-  <script type="application/ld+json">{{ schema | tojson }}</script>
-</head>
-<body>
-{% set chat = 'https://open.kakao.com/o/s6yotGwi' %}
-{% set phone = gym.telephone | replace('+82-', '0') %}
-<header>
-  <nav class="wrap" aria-label="주요 메뉴">
-    <a class="brand" href="/">RED BOXING</a>
-    <a href="#visit">운영시간·위치</a>
-    <a href="#training">수업·시설</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-</header>
-<main>
-  <section class="hero">
-    <div class="wrap split">
-      <div class="intro">
-        <p class="label">HANGSIN</p>
-        <h1>레드복싱 행신점</h1>
-        <p>퇴근 시간이 매일 달라도 괜찮아요.<br>편한 시간에 오시면 코치가 한 분씩<br>자세와 움직임을 봐드립니다.</p>
-        <div class="actions">
-          <a class="primary" href="{{ chat }}">카카오톡 문의</a>
-          <a href="tel:{{ phone }}">전화 상담</a>
-        </div>
-      </div>
-      <img src="/assets/img/hangsin/ring-training.webp" width="648" height="864" fetchpriority="high" alt="행신점 링에서 코치가 지켜보는 가운데 두 회원이 훈련하는 모습">
-    </div>
-  </section>
-  <section id="visit" class="wrap split visit">
-    <div>
-      <h2>운영시간</h2>
-      <dl>
-        {% for hours in gym.openingHoursSpecification %}
-        <div><dt>{{ ['월요일 – 목요일', '금요일', '토요일 · 일요일'][loop.index0] }}</dt>
-          <dd>{{ hours.opens }} – {{ hours.closes }}</dd></div>
-        {% endfor %}
-      </dl>
-      <p>주말 특별반은 금·토·일에 이용할 수 있습니다.</p>
-    </div>
-    <div>
-      <h2>오시는 길</h2>
-      <address>{{ gym.address.addressRegion }} {{ gym.address.addressLocality }}<br>{{ gym.address.streetAddress }}</address>
-      <p>체육관은 행신동 자인병원 옆 원빌딩 8층에 있습니다. 버스로 오실 때는 행신초등학교 정류장에서 내리세요.</p>
-      <a class="more" href="{{ gym.hasMap }}">네이버 지도에서 길찾기 ↗</a>
-    </div>
-  </section>
-  <section id="training">
-    <div class="wrap">
-      <p class="label">TRAINING</p>
-      <h2>행신점 복싱 수업과 운동 시설</h2>
-      <div class="features">
+{% extends "branch.html" %}
+{% set title = '레드복싱 행신점 | 행신동 복싱장 수업·시설·운영시간' %}
+{% set description = '고양시 덕양구 행신동 자인병원 옆 원빌딩 8층, 레드복싱 행신점에서 편한 시간에 1:1 지도를 받으세요. 복싱과 웨이트 트레이닝을 함께 할 수 있는 120평 이상의 운동 공간과 요일별 운영시간을 확인하세요.' %}
+{% set hero = 'ring-training' %}
+{% set hero_alt = '행신점 링에서 코치가 지켜보는 가운데 두 회원이 훈련하는 모습' %}
+{% set labels = ['월요일 – 목요일', '금요일', '토요일 · 일요일'] %}
+{% set hours_note = '주말 특별반은 금·토·일에 이용할 수 있습니다.' %}
+{% set directions = '체육관은 행신동 자인병원 옆 원빌딩 8층에 있습니다. 버스로 오실 때는 행신초등학교 정류장에서 내리세요.' %}
+{% set heading = '행신점 복싱 수업과 운동 시설' %}
+
+{% block intro %}퇴근 시간이 매일 달라도 괜찮아요.<br>편한 시간에 오시면 코치가 한 분씩<br>자세와 움직임을 봐드립니다.{% endblock %}
+
+{% block facilities %}
         <article>
           <img loading="lazy" width="750" height="1000" src="/assets/img/hangsin/mitts.webp" alt="링에서 코치의 미트를 향해 펀치를 뻗는 회원">
           <h3>코치와 1:1로 자세 잡기</h3>
@@ -86,28 +31,19 @@
           <h3>웨이트로 전신 단련하기</h3>
           <p>다양한 웨이트 기구와 벤치를 활용해 가슴과 등, 어깨부터 하체까지 골고루 단련할 수 있어요.</p>
         </article>
-      </div>
-    </div>
-  </section>
-  <section id="faq" class="wrap split questions">
-    <div><p class="label">FAQ</p><h2>첫 방문 전 <br>자주 묻는 질문</h2></div>
-    <div>
+{% endblock %}
+
+{% block faq %}
       <details open><summary>1:1 지도는 따로 결제해야 하나요?</summary>
-        <p>모든 회원이 별도 PT 결제 없이 개인별 지도를 받습니다. 운동 경험과 목표를 알려 주시면 그에 맞춰 연습할 동작을 안내해 드려요.</p></details>
-      <details><summary>수업 시작 시간에 맞춰 가야 하나요?</summary>
-        <p>운영시간 안에 편한 시간에 오시면 됩니다. 정해진 수업 시작 시간을 기다리지 않고 도착한 시간에 운동을 시작할 수 있어요.</p></details>
+        <p>아니요. 회원권에 1:1 맞춤 지도가 포함돼 있어 별도 PT 비용이 들지 않습니다. 처음 오셨다면 코치와 기본자세부터 잡고, 혼자 연습할 때 어떤 동작을 반복하면 좋을지도 함께 확인해요.</p></details>
+      <details><summary>퇴근 시간이 매일 다른데 늦게 가도 되나요?</summary>
+        <p>월요일부터 목요일은 밤 11시, 금요일은 밤 10시 30분까지 문을 열어요. 정해진 수업 시간에 맞출 필요 없이 운영시간 안에 편할 때 오시면 됩니다.</p></details>
       <details><summary>평일에 시간이 없는데 주말에도 가능한가요?</summary>
         <p>금·토·일에 이용하는 주말 특별반이 있습니다. 금요일은 밤 10시 30분, 토요일과 일요일은 오후 5시까지 운영합니다.</p></details>
+      <details><summary>넓은 링에서는 어떤 연습을 할 수 있나요?</summary>
+        <p>링을 넓게 쓰면서 옆으로 빠지거나 한 걸음 물러나 거리를 유지하는 아웃복싱을 연습할 수 있어요. 상대가 다가올 때 어느 방향으로 움직일지 직접 발을 옮겨 보며 익힙니다.</p></details>
+      <details><summary>복싱과 근력 운동을 같은 날 해도 되나요?</summary>
+        <p>네. 120평이 넘는 체육관 안에 링과 샌드백, 전신을 단련할 수 있는 웨이트 기구가 함께 있어요. 복싱 연습을 마치고 같은 공간에서 근력 운동을 이어갈 수 있습니다.</p></details>
       <details><summary>복싱이 처음인데 어디서부터 시작하나요?</summary>
         <p>처음에는 기본자세와 스텝부터 차근차근 연습합니다. 방문 전에 궁금한 점은 <a href="/articles/hangsin-boxing-gym-guide.html">행신동 복싱장 선택 가이드</a>에서도 살펴보세요.</p></details>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <div><strong>{{ gym.name }}</strong><a href="tel:{{ phone }}">{{ phone }}</a></div>
-    <div class="actions"><a href="{{ gym.hasMap }}">지도 보기</a><a class="primary" href="{{ chat }}">카카오톡 문의</a></div>
-  </div>
-</footer>
-</body>
-</html>
+{% endblock %}

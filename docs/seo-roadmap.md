@@ -2,7 +2,7 @@
 
 검색으로 들어온 독자가 글을 빠르게 읽고, 가까운 지점의 수업을 확인하고, 해당 지점에 문의할 수 있도록 개선한다.
 
-**2번 지점 상세 페이지를 진행 중이다.** 행신점부터 제작하고 을지로점은 별도로 진행한다.
+**2번 지점 상세 페이지를 진행 중이다.** 두 지점의 상세 페이지를 제작했다. 배포 후 공개 주소와 문의 링크를 확인한다.
 
 ## 진행 방법
 
@@ -21,14 +21,14 @@
 ## 2단계 · 지점 검색에서 문의까지 연결하기
 
 - [ ] **2. 행신점·을지로점 상세 페이지**
-  - [행신점 작업 브랜치](https://github.com/redboxing-gym/redboxing-gym.github.io/tree/feat/hangsin-branch-page)에서 `/branches/hangsin/`을 제작했다. 지점 제공 사진과 운영시간을 사용했다. 주차 조건은 확인 전까지 기재하지 않는다.
+  - [PR #181](https://github.com/redboxing-gym/redboxing-gym.github.io/pull/181)에서 `/branches/hangsin/`과 `/branches/euljiro/`를 제작했다. 홈 메뉴와 지점 카드, 모든 아티클 하단에서 각 지점으로 연결한다. 지점 제공 사진과 운영시간을 사용했고 을지로점은 휴게시간을 제외해 운영시간을 두 구간으로 나눴다. 주차 조건은 확인 전까지 기재하지 않는다.
   - 지점마다 독립된 URL과 고유한 제목·설명을 둔다. 실제 위치, 교통편, 시설, 수업, 자주 묻는 질문을 지점별로 작성한다. 운영시간·주차 정보·사진은 해당 지점에서 확인한 자료만 사용한다.
   - 완료 기준 — 홈과 관련 글에서 각 지점으로 이동할 수 있다. 두 페이지의 대표 주소(canonical)와 사이트맵을 확인하고 모바일에서 지도·전화·카카오톡이 올바른 지점으로 연결되는지 검사한다.
 
 - [ ] **3. 지역 구조화 데이터 정비**
   - [작업 브랜치](https://github.com/redboxing-gym/redboxing-gym.github.io/tree/seo/local-gym-schema)에서 홈의 두 지점에 도로명 주소와 우편번호를 반영했다. 역·병원 안내는 화면의 위치 설명에만 남긴다.
   - 행신점은 [원빌딩 주소](https://findby.co.kr/details/10518-412814376212-st-652b0e5d8c641f9e388c901d)와 기존 지도 핀을 대조했다. 을지로점은 [저동빌딩 주소](https://findby.co.kr/details/04552-111403101002-st-652c0cbdf27008be2c57171c)와 [체육시설 등록 좌표](https://www.kkgin.com/find/gym/%EB%A0%88%EB%93%9C%EB%B3%B5%EC%8B%B1-%EC%9D%84%EC%A7%80%EB%A1%9C_f2c683af9d/)를 대조하고 지도와 JSON-LD를 함께 수정했다.
-  - 2번 상세 페이지를 만들 때도 `@id`는 `https://redboxing-gym.github.io/#hangsin`과 `https://redboxing-gym.github.io/#euljiro`를 유지한다. 행신점의 `url`은 상세 페이지로 연결한다. 을지로점은 상세 페이지가 생길 때까지 홈 카드로 연결한다.
+  - 2번 상세 페이지를 만들 때도 `@id`는 `https://redboxing-gym.github.io/#hangsin`과 `https://redboxing-gym.github.io/#euljiro`를 유지한다. 각 지점의 `url`은 해당 상세 페이지로 연결한다.
   - 완료 기준 — 지점별 `ExerciseGym`의 이름·주소·전화·좌표·URL이 실제 지점 정보와 일치한다. 홈과 상세 페이지에서 같은 지점은 같은 식별자를 쓰고 [Google 지역 비즈니스 가이드](https://developers.google.com/search/docs/appearance/structured-data/local-business)에 따라 검사한다.
 
 ## 3단계 · 글이 늘어도 주제별로 찾기 쉽게 만들기

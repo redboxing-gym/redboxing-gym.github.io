@@ -26,7 +26,10 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://redboxing-gym.github.io'
-HANGSIN_URL = '/branches/hangsin/'
+BRANCHES = {
+    'hangsin': 'https://open.kakao.com/o/s6yotGwi',
+    'euljiro': 'https://open.kakao.com/o/s1u2GCbi',
+}
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
 
@@ -303,11 +306,12 @@ def build(root=ROOT):
     # Reuse the homepage entity so both pages publish the same location and hours.
     from validate import Page, validate
     graph = Page(home).schemas[0]['@graph']
-    gym = next(item for item in graph if item.get('@id') == BASE + '/#hangsin')
-    branch = out / HANGSIN_URL.strip('/')
-    branch.mkdir(parents=True)
-    (branch / 'index.html').write_text(env.get_template('hangsin.html').render(
-        gym=gym, schema={'@context': 'https://schema.org', **gym}), encoding='utf-8')
+    for key, chat in BRANCHES.items():
+        gym = next(item for item in graph if item.get('@id') == BASE + '/#' + key)
+        branch = out / 'branches' / key
+        branch.mkdir(parents=True)
+        (branch / 'index.html').write_text(env.get_template(f'{key}.html').render(
+            key=key, chat=chat, gym=gym, schema={'@context': 'https://schema.org', **gym}), encoding='utf-8')
     listings = {}
     ordered = newest_first(catalog)
     template = env.get_template('article-list.html')
@@ -329,9 +333,10 @@ def build(root=ROOT):
         existing = {node.findtext(f'{{{NS}}}loc'): node for node in tree.getroot()}
         for a in legacy:
             existing[BASE + a['url']].find(f'{{{NS}}}lastmod').text = article_lastmod(a)
-        location = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
-        ET.SubElement(location, f'{{{NS}}}loc').text = BASE + HANGSIN_URL
-        ET.SubElement(location, f'{{{NS}}}lastmod').text = '2026-12-21'
+        for key in BRANCHES:
+            location = ET.SubElement(tree.getroot(), f'{{{NS}}}url')
+            ET.SubElement(location, f'{{{NS}}}loc').text = BASE + f'/branches/{key}/'
+            ET.SubElement(location, f'{{{NS}}}lastmod').text = '2026-12-23'
         for url, items in listings.items():
             if not items and url != '/articles/index.html':
                 continue
