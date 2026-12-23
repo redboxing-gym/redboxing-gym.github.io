@@ -46,6 +46,10 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(mapped, set('branch page_type page_path button_location button_text '
                                     'destination_type destination_path article_slug article_title '
                                     'article_category target_category scroll_percent active_seconds detail_id'.split()))
+        guide = (ROOT / 'docs/analytics.md').read_text('utf8')
+        self.assertEqual(set(re.findall(r'^\|([a-z_]+)\|', guide, re.M)), EVENTS)
+        for key in mapped:
+            self.assertIn(key, guide)
         self.assertEqual(set(variables.values()) - mapped, {'rb_location', 'rb_referrer', 'rb_category'})
 
 
@@ -144,6 +148,52 @@ class AnalyticsBrowser(unittest.TestCase):
                 return missing;
             }""")
             self.assertEqual(unknown, [], file)
+
+    def test_contact_roles_survive_relabeling(self):
+        p = self.visit('/')
+        for selector, event, label, location in [
+            ('[data-contact="trial"]', 'contact_click', '체험 문의', 'hero'),
+            ('[data-contact="now"]', 'contact_click', '지금 문의하기', 'body'),
+            ('#sidebar-wrapper a[href="#price"]', 'section_click', '이용안내', 'header'),
+            ('#sidebar-wrapper a[href="#contact"]', 'section_click', '오시는 길', 'header'),
+        ]:
+            p.locator(selector).evaluate("a => a.textContent = 'secret@example.org'")
+            row = self.click(p, selector, event, location)
+            self.assertEqual(row['button_text'], label)
+            self.assertEqual(row['destination_type'], event.removesuffix('_click'))
+
+    def test_article_cta_channels(self):
+        for slug in ['boxing-calorie-burn', 'hangsin-boxing-gym-guide']:
+            p = self.visit('/articles/' + slug + '.html')
+            self.click(p, 'header a[href$="#price"]', 'contact_click', 'header')
+            self.click(p, 'header a[href$="#contact"]', 'section_click', 'header')
+            for panel, location in [('.article-bottom-cta', 'article_cta'),
+                                    ('.article-cta-panel', 'article_sidebar')]:
+                for href, kind, branch in [
+                    ('https://www.instagram.com/redboxing_ilsan/', 'social', 'hangsin'),
+                    ('https://map.naver.com/p/entry/place/1615408718', 'map', 'euljiro'),
+                    ('/branches/hangsin/', 'branch', 'hangsin'),
+                    ('/#contact', 'section', 'common'),
+                    ('tel:031-972-8899', 'phone', 'hangsin'),
+                    ('https://open.kakao.com/o/s1u2GCbi', 'kakao', 'euljiro'),
+                ]:
+                    p.locator(panel).evaluate("""(el, href) => {
+                        const a = document.createElement('a');
+                        a.href = href;
+                        el.prepend(a);
+                    }""", href)
+                    event = 'article_cta_click' if kind in ('phone', 'kakao') else kind + '_click'
+                    row = self.click(p, panel + ' a', event, location, branch)
+                    self.assertEqual(row['destination_type'], kind)
+
+    def test_search_referrer_and_campaign(self):
+        p = self.visit('/')
+        p.goto('https://local.test/?utm_source=kakao&utm_medium=messenger&utm_content=group',
+               referer='https://search.naver.com/search.naver?query=secret')
+        self.assertEqual(p.evaluate('dataLayer[0].rb_referrer'), 'https://search.naver.com/')
+        self.assertEqual(p.evaluate('dataLayer[0].rb_location'),
+                         'https://local.test/?utm_source=kakao&utm_medium=messenger&utm_content=group')
+        self.assertNotIn('secret', p.evaluate('JSON.stringify(dataLayer)'))
 
     def test_landing(self):
         p = self.visit('/?utm_source=blog&utm_medium=social&utm_campaign=hangsin_weekend'

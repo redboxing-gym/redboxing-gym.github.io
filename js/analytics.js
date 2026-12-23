@@ -36,8 +36,11 @@
         ['https://www.instagram.com/redboxing_ilsan/', ['social', 'hangsin', '인스타그램']],
         ['https://www.instagram.com/redboxing_euljiro/', ['social', 'euljiro', '인스타그램']]
     ]);
+    const inquiries = new Map([
+        ['trial', '체험 문의'], ['now', '지금 문의하기'], ['branch', '지점 문의']
+    ]);
     const sections = new Map([
-        ['#price', '지점 문의'], ['#contact', '오시는 길'], ['#articles', '복싱 가이드'],
+        ['#price', '이용안내'], ['#contact', '오시는 길'], ['#articles', '복싱 가이드'],
         ['#about', '소개'], ['#facility', '시설'], ['#program', '프로그램'],
         ['#training', '수업·시설'], ['#visit', '운영시간·위치'], ['#faq', 'FAQ']
     ]);
@@ -53,7 +56,8 @@
         const channel = channels.get(url.protocol === 'tel:' ? 'tel:' + pathname : origin + pathname);
         if (channel) {
             const [type, branch, label] = channel;
-            const cta = ['article_cta', 'article_sidebar'].includes(button_location);
+            const cta = page.page_type === 'article' && ['phone', 'kakao'].includes(type)
+                && ['article_cta', 'article_sidebar'].includes(button_location);
             return click(type, label, {branch}, cta ? 'article_cta_click' : type + '_click');
         }
         if (origin === 'https://map.naver.com') {
@@ -70,8 +74,9 @@
         const info = {destination_path: dest};
         if (sections.has(hash)) {
             info.destination_path += hash;
-            const contact = hash === '#price' || hash === '#contact';
-            return click(contact ? 'contact' : 'section', sections.get(hash), info);
+            const inquiry = inquiries.get(a.dataset.contact);
+            if (inquiry) return click('contact', inquiry, info);
+            return click('section', sections.get(hash), info);
         }
         if (hash || a.matches('.menu-toggle')) return;
         if (target.page_type === 'branch') return click('branch', '지점 상세', {...info, branch: target.branch});

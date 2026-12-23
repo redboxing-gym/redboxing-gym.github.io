@@ -20,10 +20,10 @@
 
 |이벤트|발생 조건과 destination_type|추가 정보|
 |---|---|---|
-|contact_click|체험·위치 안내 #price, #contact 이동 → contact|일반 문의 영역 진입|
+|contact_click|data-contact 속성으로 지정한 체험 문의(trial), 지금 문의하기(now), 글 상단 지점 문의(branch) → contact|일반 문의 영역 진입|
 |phone_click|지점 전화 링크 → phone|플로팅 포함|
 |kakao_click|지점 오픈채팅 → kakao|플로팅 포함|
-|article_cta_click|글 하단·사이드 상담 → phone 또는 kakao|두 일반 문의 이벤트 대신 1회|
+|article_cta_click|글 하단·사이드 상담 → phone 또는 kakao|전화·카카오톡만 1회. 같은 영역의 SNS·지도·탐색 링크는 각각 고유 이벤트|
 |map_click|네이버 지도·길찾기 → map|지도 장소 ID로 지점 판별|
 |social_click|지점 인스타그램 → social|푸터 포함|
 |branch_click|지점 상세 이동 → branch|글 상담 영역에서도 지점 이동으로 집계|
@@ -31,7 +31,7 @@
 |related_article_click|관련 글 패널의 개별 글 → article|출발 글과 목적 경로|
 |category_click|목록 필터 또는 홈 수동 전환 → category|target_category, 전체는 all. 홈은 탭·화살표·키보드·스와이프로 변경 시만, 경로 없음|
 |article_list_click|전체 목록·페이지 번호·이전·다음 → article_list|목록 탐색 깊이|
-|section_click|프로그램·시설·가이드·FAQ 등 → section|관심 영역 파악|
+|section_click|이용안내(#price)·오시는 길(#contact)·프로그램·시설·가이드·FAQ 등 → section|관심 영역 파악|
 |detail_click|프로그램·시설 모달 열기 클릭 → modal|detail_id는 beginner, diet, fitness, mitt, gymGallery, stressGallery, privateGallery, freetimeGallery|
 |home_click|브랜드를 통한 메인 복귀 → home|글·지점에서 메인으로 이동하는 경로|
 |rss_click|RSS 링크 → rss|구독 관심, 구독 완료 여부는 모름|
@@ -60,5 +60,5 @@ article.article-body 시작부터 하단 CTA의 위 여백 전까지를 본문�
 2. Tag Assistant 미리보기에서 첫 초기화 태그 1회, 클릭당 RB 태그 1회, 변수 탭에서 지점·위치·출발 글·채널을 본다. 두 지점을 번갈아 클릭하고 스크롤 뒤 상담 이벤트에 scroll_percent가 남지 않는지 확인한다. 허용하지 않은 이벤트에는 RB 태그가 발화하면 안 된다.
 3. 네트워크의 collect 요청에서 en, dl, dr, ep.*, epn.*와 POST 본문을 디코딩해 허용한 UTM만 남고 전화·이메일·채팅 주소·테스트 쿼리가 없는지 점검한다. 동의 거부·철회 상태도 반복한다. [DebugView](https://support.google.com/analytics/answer/7201382)에서 테스트 기기를 선택해 page_view, 구간, 문의 매개변수와 중복 여부를 확인한다. 디버그 모드를 상시 켜지 않는다.
 4. GA4 실시간에서 최근 30분 이벤트와 페이지 제목, 소스, 주요 이벤트가 테스트 세션과 맞는지 본다. 실시간·DebugView에서 서버 수신이 확인되어야 검증 완료다. 미리보기에서 태그가 실행된 것만으로 수신을 단정하지 않는다.
-5. 새 글은 빌드의 공개 목록에 자동 반영된다. 새 페이지 유형은 scripts/build.py의 install_analytics에 등록한다. templates/analytics-head.html과 analytics-body.html을 수정하면 index.html과 articles/*.html 5개의 동일 블록도 동기화한다. 본문·발행일·구조화 데이터는 유지한다. 목적지 변경 시 js/analytics.js의 지점 매핑과 테스트를 함께 갱신한다. 이벤트 추가 시 정규식·변수·선택 키 초기화·매핑·문서를 함께 바꾸고 중복 수집을 다시 확인한다.
+5. 새 글은 빌드의 공개 목록에 자동 반영된다. 새 페이지 유형은 scripts/build.py의 install_analytics에 등록한다. templates/analytics-head.html과 analytics-body.html을 수정하면 index.html과 articles/*.html 5개의 동일 블록도 동기화한다. 본문·발행일·구조화 데이터는 유지한다. 문의 이동 링크에는 data-contact 허용값을 지정한다. 같은 해시라도 속성이 없거나 미등록 값이면 일반 섹션 이동으로 기록한다. 목적지 변경 시 js/analytics.js의 지점 매핑과 테스트를 함께 갱신한다. 이벤트 추가 시 정규식·변수·선택 키 초기화·매핑·문서를 함께 바꾸고 중복 수집을 다시 확인한다.
 6. [게시 검증](publishing.md)과 [분석 테스트](analytics-validation.md)를 수행한다. dist, 관리자 설정, 러너는 커밋 대상에서 제외한다. 문제가 있으면 관리자가 GTM의 이전 버전 복원과 사이트 변경 되돌리기 PR을 검토한다.
