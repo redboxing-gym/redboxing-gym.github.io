@@ -56,6 +56,7 @@ function startRedBoxingAnalytics(grant) {
             send(event, {button_location, button_text, destination_type: type, ...extra});
         }
         const channel = channels.get(url.protocol === 'tel:' ? 'tel:' + pathname : origin + pathname);
+        if (page.page_type === 'privacy') return;
         if (channel) {
             const [type, branch, label] = channel;
             const cta = page.page_type === 'article' && ['phone', 'kakao'].includes(type)

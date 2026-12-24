@@ -9,6 +9,17 @@ BASE = 'https://local.test'
 GTM = 'https://www.googletagmanager.com/gtm.js?id=GTM-K9GNFZK6'
 
 
+class PolicyTests(unittest.TestCase):
+    def test_policy_and_admin_settings(self):
+        root = OUT.parent
+        for name in ['templates/privacy.html', 'docs/privacy-operations.md']:
+            text = (root / name).read_text('utf8')
+            for field in ['황창현', '황석근', 'loveyou4781@gmail.com', '031-972-8899',
+                          '2개월', '14개월', '180일', '2년', '14일', '집계 보고서']:
+                self.assertIn(field, text, name)
+            self.assertNotIn('시행일 미정', text)
+
+
 @unittest.skipUnless(os.getenv('RUN_ANALYTICS_BROWSER') == '1', 'Opt-in consent checks')
 class ConsentTests(unittest.TestCase):
     @classmethod
@@ -19,7 +30,7 @@ class ConsentTests(unittest.TestCase):
         cls.browser = pw.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def visit(self, width=390, init='', js=True, mode='OPT_IN', reviewed=False):
+    def visit(self, width=390, init='', js=True, mode='OPT_IN', reviewed=False, transfer='documented'):
         ctx = self.browser.new_context(viewport={'width': width, 'height': 844},
                                        java_script_enabled=js)
         self.addCleanup(ctx.close)
@@ -44,6 +55,7 @@ class ConsentTests(unittest.TestCase):
                 return r.abort()
             if file.name == 'consent.js':
                 script = file.read_text('utf8').replace("'OPT_IN';", repr(mode) + ';', 1)
+                script = script.replace("transfer = 'pending'", 'transfer = ' + repr(transfer))
                 if reviewed:
                     script = script.replace('optOutReviewed = false', 'optOutReviewed = true')
                 return r.fulfill(body=script, content_type='application/javascript')
@@ -109,7 +121,7 @@ class ConsentTests(unittest.TestCase):
 
     def test_disabled_storage_no_script_and_expiry(self):
         for init in ["Object.defineProperty(window,'localStorage',{get(){throw Error()}})",
-                     "localStorage.setItem('rb-consent','1:yes:100')",
+                     "localStorage.setItem('rb-consent','2-documented:yes:100')",
                      "localStorage.setItem('rb-consent','0:yes:'+(Date.now()+100000))"]:
             p = self.visit(init=init)
             self.assertTrue(p.locator('#rb-panel').is_visible())
@@ -117,6 +129,27 @@ class ConsentTests(unittest.TestCase):
         p = self.visit(js=False)
         self.assertTrue(p.locator('.rb-links a').is_visible())
         self.assertFalse(self.requests)
+
+    def test_transfer_gate(self):
+        p = self.visit(transfer='pending', init="localStorage.setItem('rb-consent','2-documented:yes:'+(Date.now()+86400000))")
+        p.locator('#rb-settings').click()
+        self.assertTrue(p.locator('[data-choice=yes]').is_disabled())
+        self.assertFalse(self.requests)
+        p = self.visit(transfer='separate')
+        box = p.locator('#rb-transfer')
+        self.assertFalse(box.is_checked())
+        p.locator('[data-choice=yes]').click()
+        self.assertFalse(self.requests)
+        box.check()
+        self.assertFalse(self.requests)
+        p.locator('[data-choice=yes]').click()
+        p.wait_for_function("document.cookie.includes('_ga=')")
+        p.reload()
+        self.assertEqual(self.requests.count(GTM), 2)
+        p.locator('#rb-settings').click()
+        with p.expect_navigation():
+            box.uncheck()
+        self.assertFalse(p.context.cookies())
 
     def test_opt_out_requires_review(self):
         for mode in ('OPT_OUT', 'invalid'):

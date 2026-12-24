@@ -2,7 +2,10 @@
     'use strict';
     const mode = 'OPT_IN';
     const optOutReviewed = false;
-    const version = '1';
+    // pending blocks analytics. Use separate or documented only after legal review.
+    const transfer = 'pending';
+    const separate = transfer === 'separate';
+    const version = '2-' + transfer;
     const key = 'rb-consent';
     const lifetime = 180 * 86400000;
     const disable = 'ga-disable-G-TTYZSXEX6V';
@@ -20,7 +23,12 @@
     };
     window[disable] = true;
     if (!panel || !settings || !status) return;
-    const auto = mode === 'OPT_OUT' && optOutReviewed;
+    const permission = document.querySelector('#rb-transfer');
+    const allow = panel.querySelector('[data-choice=yes]');
+    if (!permission || !allow) return;
+    permission.parentElement.hidden = !separate;
+    const approved = transfer === 'documented' || separate;
+    const auto = mode === 'OPT_OUT' && optOutReviewed && transfer === 'documented';
     const valid = mode === 'OPT_IN' || auto;
     let running = false, timer, expires = 0;
     function show(open) {
@@ -89,13 +97,15 @@
             }
         } catch { state = 'blocked'; }
         if (!valid) state = 'blocked';
-        const enabled = state === 'yes' || (auto && state === 'unset');
+        const enabled = approved && (state === 'yes' || (auto && state === 'unset'));
+        permission.checked = separate && enabled;
         status.textContent = state === 'blocked' ? '저장 불가 · 분석 중지' :
             state === 'yes' ? '허용됨' : state === 'no' ? '거부됨' :
             enabled ? '분석 중 · 거부 가능' : '선택 전 · 분석 꺼짐';
-        panel.querySelector('[data-choice=yes]').disabled = state === 'blocked';
+        if (!approved) status.textContent = '국외 이전 검토 중 · 분석 중지';
+        allow.disabled = !approved || state === 'blocked';
         panel.querySelector('[data-choice=no]').textContent = enabled ? '거부·철회' : '거부';
-        show(!['yes', 'no'].includes(state));
+        show(approved && !['yes', 'no'].includes(state));
         if (enabled) start();
         else stop();
     }
@@ -111,9 +121,20 @@
             settings.focus();
         }
     });
+    permission.addEventListener('change', () => {
+        if (separate && running && !permission.checked) {
+            panel.querySelector('[data-choice=no]').click();
+        }
+    });
     panel.addEventListener('click', e => {
         const choice = e.target.dataset.choice;
         if (!['yes', 'no'].includes(choice)) return;
+        if (choice === 'yes' && (allow.disabled || !approved || !valid)) return;
+        if (choice === 'yes' && separate && !permission.checked) {
+            status.textContent = '국외 이전에 동의하지 않아 분석이 꺼져 있습니다.';
+            permission.focus();
+            return;
+        }
         try {
             const value = [version, choice, Date.now() + lifetime].join(':');
             localStorage.setItem(key, value);

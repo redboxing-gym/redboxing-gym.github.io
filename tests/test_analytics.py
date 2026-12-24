@@ -76,6 +76,9 @@ class AnalyticsBrowser(unittest.TestCase):
             file = OUT / url.path.lstrip('/')
             if file.is_dir():
                 file /= 'index.html'
+            if file.name == 'consent.js':
+                script = file.read_text('utf8').replace("transfer = 'pending'", "transfer = 'documented'")
+                return r.fulfill(body=script, content_type='application/javascript')
             if file.is_file() and file.resolve().is_relative_to(OUT):
                 return r.fulfill(path=file)
             return r.abort()
@@ -83,7 +86,7 @@ class AnalyticsBrowser(unittest.TestCase):
         ctx.route('**/*', route)
         page = ctx.new_page()
         page.clock.install()
-        page.add_init_script("localStorage.setItem('rb-consent', '1:yes:' + (Date.now()+86400000))")
+        page.add_init_script("localStorage.setItem('rb-consent', '2-documented:yes:' + (Date.now()+86400000))")
         page.goto('https://local.test' + path, referer='https://blog.naver.com/secret?email=test')
         self.assertEqual(blocked.count('www.googletagmanager.com'), 1)
         page.evaluate("""window.addEventListener('click', e => {
@@ -137,6 +140,10 @@ class AnalyticsBrowser(unittest.TestCase):
                     const u = new URL(a.href);
                     const tracked = ['local.test', 'open.kakao.com', 'www.instagram.com',
                                      'map.naver.com'].includes(u.hostname) || u.protocol === 'tel:';
+                    if (location.pathname === '/privacy/index.html') {
+                        if (events.length) throw Error('privacy request tracked as gym inquiry');
+                        continue;
+                    }
                     if (tracked && !u.pathname.startsWith('/privacy/') && !events.length && !a.matches('.menu-toggle,.scroll-to-top')
                         && u.hash !== '#page-top' && !u.pathname.startsWith('/assets/')) {
                         missing.push(a.className || u.protocol);
