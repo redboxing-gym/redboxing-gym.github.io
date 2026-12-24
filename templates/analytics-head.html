@@ -1,28 +1,4 @@
 <meta name="referrer" content="strict-origin">
-<script data-path="{{ path }}" data-rb-category="{{ category }}">
-(() => {
-    // These values must be ready before the Initialization trigger.
-    const {path, rbCategory} = document.currentScript.dataset;
-    const clean = new URL(path, location.origin);
-    for (const [key, value] of new URLSearchParams(location.search)) {
-        if (/^utm_(source|medium|campaign|content|id|term)$/.test(key)
-            && /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(value) && !/(?:\d[-_]*){7}/.test(value)) {
-            clean.searchParams.set(key, value);
-        }
-    }
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-        rb_location: clean.href,
-        rb_referrer: document.referrer && new URL(document.referrer).origin + '/',
-        rb_category: rbCategory || undefined
-    });
-})();
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K9GNFZK6');</script>
-<!-- End Google Tag Manager -->
-<script defer src="/js/analytics.js"></script>
+<link rel="stylesheet" href="/css/privacy.css">
+<script defer src="/js/consent.js" data-path="{{ path }}" data-rb-category="{{ category }}"></script>
+<script defer src="/js/analytics.js?v=20261224"></script>

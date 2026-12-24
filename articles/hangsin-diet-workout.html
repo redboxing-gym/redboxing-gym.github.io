@@ -3,33 +3,9 @@
     <head>
         <meta charset="utf-8" />
 <meta name="referrer" content="strict-origin">
-<script data-path="/articles/hangsin-diet-workout.html" data-rb-category="workout-programs">
-(() => {
-    // These values must be ready before the Initialization trigger.
-    const {path, rbCategory} = document.currentScript.dataset;
-    const clean = new URL(path, location.origin);
-    for (const [key, value] of new URLSearchParams(location.search)) {
-        if (/^utm_(source|medium|campaign|content|id|term)$/.test(key)
-            && /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(value) && !/(?:\d[-_]*){7}/.test(value)) {
-            clean.searchParams.set(key, value);
-        }
-    }
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-        rb_location: clean.href,
-        rb_referrer: document.referrer && new URL(document.referrer).origin + '/',
-        rb_category: rbCategory || undefined
-    });
-})();
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K9GNFZK6');</script>
-<!-- End Google Tag Manager -->
-<script defer src="/js/analytics.js"></script>
+<link rel="stylesheet" href="/css/privacy.css">
+<script defer src="/js/consent.js" data-path="/articles/hangsin-diet-workout.html" data-rb-category="workout-programs"></script>
+<script defer src="/js/analytics.js?v=20261224"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="행신동 다이어트 운동을 찾는 분을 위해 헬스 말고 복싱 다이어트가 어떤 선택지가 될 수 있는지 정리했습니다. 레드복싱 행신점은 자인병원 바로 옆에 있습니다." />
         <meta name="author" content="Red Boxing" />
@@ -76,10 +52,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </script>
     </head>
     <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9GNFZK6"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
         <header class="article-topbar">
             <div class="container px-4 px-lg-5 article-topbar-inner">
                 <a class="article-brand" href="../index.html">RED BOXING</a>
@@ -166,7 +138,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="container px-4 px-lg-5">
                 <p class="text-muted small mb-0">레드복싱 행신점 031-972-8899 · 을지로점 02-2274-6474</p>
             </div>
-        </footer>
+        <div class="rb-links"><a href="/privacy/">개인정보 안내</a><button id="rb-settings" type="button" aria-controls="rb-panel" hidden>쿠키 설정</button></div>
+<section id="rb-panel" aria-label="방문 분석 설정" tabindex="-1" hidden>
+<div><strong>방문 분석 쿠키</strong> <span id="rb-status" aria-live="polite"></span>
+<p>현재 방문 분석을 사용하지 않으며 분석용 쿠키를 만들지 않습니다. <a href="/privacy/#analytics">자세히 보기</a></p>
+<label hidden><input id="rb-transfer" type="checkbox"> (선택) <a href="/privacy/#transfer">국외 이전 안내</a>에 따라 분석 정보의 국외 이전에 동의합니다.</label></div>
+<div class="rb-actions"><button type="button" hidden id="rb-close">닫기</button><button type="button" data-choice="no">거부</button><button type="button" data-choice="yes">허용</button></div>
+</section></footer>
 
         <div class="mobile-cta-bar" aria-label="빠른 문의">
             <div class="mobile-cta-branch">

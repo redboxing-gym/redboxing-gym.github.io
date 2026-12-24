@@ -1,0 +1,35 @@
+.rb-links, #rb-panel, .rb-actions { display:flex; align-items:center; justify-content:center; gap:16px; }
+.rb-links { padding:24px 8px; font:16px/1.5 "Noto Sans KR",sans-serif; }
+.rb-links a, #rb-panel a { color:inherit; text-decoration:underline; text-underline-offset:3px; font-weight:800; }
+.rb-links button,#rb-panel button { font:inherit; color:inherit; border:1px solid currentColor; background:transparent; padding:8px 14px; border-radius:7px; cursor:pointer; min-height:44px; }
+#rb-panel[hidden],#rb-settings[hidden]{display:none}
+#rb-panel { position:fixed; z-index:1010; bottom:14px; left:50%; transform:translateX(-50%); width:min(760px,calc(100% - 24px)); box-sizing:border-box; background:white; color:#222; padding:16px 20px; border-radius:12px; border:1px solid #ddd; border-top:4px solid #bc1628; box-shadow:0 6px 30px #0003; font:15px/1.55 "Noto Sans KR",sans-serif; text-align:left; word-break:keep-all; max-height:48dvh; overflow:auto; }
+body:has(.mobile-cta-bar) #rb-panel { bottom:112px; }
+.policy p { margin:1em 0; }
+@media(max-width:700px) {
+ body:has(.mobile-cta-bar) #rb-panel { bottom:82px; }
+ body.rb-welcome .masthead { padding-top:4.5rem; }
+ body.rb-welcome .masthead h1 { font-size:clamp(2.25rem,11vw,3.25rem); }
+ body.rb-welcome .masthead .btn { padding:1rem; margin-bottom:0!important; }
+}
+@media(min-width:701px) and (max-height:900px) {
+ body.rb-welcome .masthead { padding-top:3rem; padding-bottom:13rem; }
+}
+body.rb-open { padding-bottom:320px; }
+body:has(.mobile-cta-bar) .rb-links { padding-bottom:120px; }
+#rb-status { color:#9d1830; font-size:14px; margin-left:6px; }
+#rb-panel p { margin:3px 0 0; font:inherit; color:inherit; }
+.rb-actions { gap:8px; }
+#rb-panel button { min-width:94px; color:#a31429; font-weight:700; }
+#rb-panel button:hover,#rb-panel button:focus-visible { background:#a31429; color:white; }
+#rb-panel button:disabled { opacity:.5; }
+.policy { max-width:760px; margin:auto; padding:36px 20px; line-height:1.85; word-break:keep-all; }
+.policy h2 { margin-top:42px; font-size:1.35rem; }
+.policy ol { background:#f7f7f7; padding:20px 42px; }
+.policy a { color:#a31429; text-decoration:underline; }
+@media(max-width:700px) {
+ #rb-panel { flex-direction:column; align-items:stretch; gap:8px; padding:10px 14px; font-size:14px; }
+ .rb-actions button { flex:1; }
+ body.rb-welcome .masthead { min-height:70vh; }
+}
+@media(max-height:490px) { body:has(.mobile-cta-bar) #rb-panel { bottom:98px; max-height:40dvh; } }

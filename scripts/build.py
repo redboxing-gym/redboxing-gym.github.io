@@ -267,7 +267,7 @@ def build_card_images(out, catalog):
 
 def install_analytics(out, env, catalog, listings, legacy, protected):
     # Only published paths and editorial metadata may be used for internal links.
-    pages = {'/': {'page_type': 'landing'}}
+    pages = {'/': {'page_type': 'landing'}, '/privacy/': {'page_type': 'privacy'}}
     for key in BRANCHES:
         pages[f'/branches/{key}/'] = {'page_type': 'branch', 'branch': key}
     for url in listings:
@@ -284,7 +284,7 @@ def install_analytics(out, env, catalog, listings, legacy, protected):
     require(source.count(marker) == 1, 'Missing public page catalog marker')
     script.write_text(source.replace(marker, json.dumps(pages, ensure_ascii=False)), encoding='utf-8')
     head = env.get_template('analytics-head.html')
-    body = env.get_template('analytics-body.html').render()
+    links = env.get_template('privacy-links.html').render()
     originals = {'/'} | {a['url'] for a in legacy}
     for file in out.rglob('*.html'):
         relative = file.relative_to(out).as_posix()
@@ -299,9 +299,11 @@ def install_analytics(out, env, catalog, listings, legacy, protected):
         html = file.read_text(encoding='utf-8')
         if path not in originals:
             html = re.sub(r'<meta charset="utf-8"[^>]*>', lambda m: m[0] + '\n' + top, html, count=1)
-            html = re.sub(r'<body\b[^>]*>', lambda m: m[0] + '\n' + body, html, count=1)
+            if '</footer>' not in html:
+                html = html.replace('</body>', '<footer></footer></body>')
+            html = html.replace('</footer>', links + '</footer>')
             file.write_text(html, encoding='utf-8')
-        require(html.count(top) == html.count(body) == 1 and html.count('GTM-K9GNFZK6') == 2,
+        require(html.count(top) == html.count(links) == 1 and 'googletagmanager.com' not in html,
                 f'{path}: missing or duplicate analytics installation')
 
 
@@ -367,6 +369,8 @@ def build(root=ROOT):
             target.write_text(template.render(
                 page=page, articles=page['articles'], categories=CATEGORIES, cards=cards, current=key,
                 canonical=BASE + url, intro=CATEGORY_INTROS.get(key, '')), encoding='utf-8')
+    (out / 'privacy').mkdir()
+    (out / 'privacy/index.html').write_text(env.get_template('privacy.html').render(), encoding='utf-8')
     install_analytics(out, env, catalog, listings, legacy, manifest['protected'])
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:

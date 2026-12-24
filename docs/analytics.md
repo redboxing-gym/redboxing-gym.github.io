@@ -10,7 +10,7 @@
 4. **기존 Google 태그의 구성 매개변수에 page_location = {{RB - rb_location}}, page_referrer = {{RB - rb_referrer}}를 연결한다.** 공유 이벤트 설정에서 page_category = {{RB - rb_category}}를 지정해 기본 page_view에 분류를 싣는다. page_view는 기본 태그에서 한 번만 전송한다. [구성 필드](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)를 참고한다. 이 설정 없이 게시하면 자동 수집에서 원본 쿼리가 전송될 수 있다. 미리보기에서 첫 페이지뷰부터 확인한다.
 5. GA4 관리 → 데이터 스트림 → 웹 → 향상된 측정에서 **외부 클릭**을 끈다. tel 및 오픈채팅 주소가 link_url로 넘어갈 수 있다. 문서 전체 스크롤, 사이트 검색, 파일 다운로드, 양식 상호작용, 동영상 참여, 브라우저 기록 기반 페이지 변경도 이 사이트에서는 끈다. 기본 페이지 로드와 자동 user_engagement는 유지한다. GTM의 다른 전체 클릭·링크 클릭 태그, 사용자 제공 데이터, 광고 개인 최적화, Google 신호 데이터도 점검한다. [향상된 측정 항목](https://support.google.com/analytics/answer/9216061)
 6. 같은 웹 스트림의 데이터 수정에서 이메일 삭제와 쿼리 키 삭제를 켠다. email, phone, tel, name, token, code, uid, user_id, address, message 등을 등록한다. 허용한 UTM은 삭제 대상에서 뺀다. [데이터 수정](https://support.google.com/analytics/answer/13544947)은 보조 수단이다. 태그가 URL을 다시 읽거나 민감한 값이 보이면 게시를 보류한다.
-7. 공개 전 운영 주체가 적용 지역, 분석 목적·항목, 쿠키·보유기간, Google 제공·국외 처리, 거부·철회 및 문의 방법을 검토하고 개인정보 처리방침에 반영한다. 동의가 필요한 경우 CMP와 Consent Initialization에서 analytics_storage 및 광고 관련 동의의 초기 거부와 선택 후 업데이트를 구성하고 기본·이벤트 태그 모두 동의 전 차단되는지 확인한다. 동의 모드만으로 무전송을 가정하지 않는다. 이 변경은 배너나 동의 저장을 구현하지 않는다. GTM 로더 자체는 페이지 로드 시 Google에 요청한다. 이 요청도 사전 차단해야 하는 운영 환경에서는 사이트 병합 전 별도 동의 연동이 필요하다.
+7. [방문 분석 동의 운영 지침](privacy-operations.md)을 따른다. 사이트가 허용 후에만 GTM을 불러온다. 기존에 가져온 태그를 중복 등록하지 않는다.
 
 ## 측정 계약
 
@@ -60,5 +60,5 @@ article.article-body 시작부터 하단 CTA의 위 여백 전까지를 본문�
 2. Tag Assistant 미리보기에서 첫 초기화 태그 1회, 클릭당 RB 태그 1회, 변수 탭에서 지점·위치·출발 글·채널을 본다. 두 지점을 번갈아 클릭하고 스크롤 뒤 상담 이벤트에 scroll_percent가 남지 않는지 확인한다. 허용하지 않은 이벤트에는 RB 태그가 발화하면 안 된다.
 3. 네트워크의 collect 요청에서 en, dl, dr, ep.*, epn.*와 POST 본문을 디코딩해 허용한 UTM만 남고 전화·이메일·채팅 주소·테스트 쿼리가 없는지 점검한다. 동의 거부·철회 상태도 반복한다. [DebugView](https://support.google.com/analytics/answer/7201382)에서 테스트 기기를 선택해 page_view, 구간, 문의 매개변수와 중복 여부를 확인한다. 디버그 모드를 상시 켜지 않는다.
 4. GA4 실시간에서 최근 30분 이벤트와 페이지 제목, 소스, 주요 이벤트가 테스트 세션과 맞는지 본다. 실시간·DebugView에서 서버 수신이 확인되어야 검증 완료다. 미리보기에서 태그가 실행된 것만으로 수신을 단정하지 않는다.
-5. 새 글은 빌드의 공개 목록에 자동 반영된다. 새 페이지 유형은 scripts/build.py의 install_analytics에 등록한다. templates/analytics-head.html과 analytics-body.html을 수정하면 index.html과 articles/*.html 5개의 동일 블록도 동기화한다. 본문·발행일·구조화 데이터는 유지한다. 문의 이동 링크에는 data-contact 허용값을 지정한다. 같은 해시라도 속성이 없거나 미등록 값이면 일반 섹션 이동으로 기록한다. 목적지 변경 시 js/analytics.js의 지점 매핑과 테스트를 함께 갱신한다. 이벤트 추가 시 정규식·변수·선택 키 초기화·매핑·문서를 함께 바꾸고 중복 수집을 다시 확인한다.
+5. 새 글은 빌드의 공개 목록에 자동 반영된다. 새 페이지 유형은 scripts/build.py의 install_analytics에 등록한다. templates/analytics-head.html과 privacy-links.html을 수정하면 index.html과 articles/*.html 5개의 동일 블록도 동기화한다. 본문·발행일·구조화 데이터는 유지한다. 문의 이동 링크에는 data-contact 허용값을 지정한다. 같은 해시라도 속성이 없거나 미등록 값이면 일반 섹션 이동으로 기록한다. 목적지 변경 시 js/analytics.js의 지점 매핑과 테스트를 함께 갱신한다. 이벤트 추가 시 정규식·변수·선택 키 초기화·매핑·문서를 함께 바꾸고 중복 수집을 다시 확인한다.
 6. [게시 검증](publishing.md)과 [분석 테스트](analytics-validation.md)를 수행한다. dist, 관리자 설정, 러너는 커밋 대상에서 제외한다. 문제가 있으면 관리자가 GTM의 이전 버전 복원과 사이트 변경 되돌리기 PR을 검토한다.
