@@ -5,7 +5,7 @@
     // pending blocks analytics. Use separate or documented only after legal review.
     const transfer = 'pending';
     const separate = transfer === 'separate';
-    const version = '2-' + transfer;
+    const version = separate ? '3-separate' : '2-' + transfer;
     const key = 'rb-consent';
     const lifetime = 180 * 86400000;
     const disable = 'ga-disable-G-TTYZSXEX6V';
@@ -50,6 +50,38 @@
         });
         panel.addEventListener('keydown', e => { if (e.key === 'Escape') close.click(); });
         return;
+    }
+    let collection;
+    if (separate) {
+        const label = permission.parentElement;
+        panel.querySelector('p').textContent =
+            '레드복싱은 홈페이지 이용 통계를 분석하고 서비스를 개선하기 위해 Google Analytics를 사용합니다.';
+        label.replaceChildren(permission, ' [선택] 개인정보 국외 이전 동의');
+        label.before(document.createElement('label'));
+        const first = label.previousElementSibling;
+        collection = document.createElement('input');
+        collection.type = 'checkbox';
+        collection.id = 'rb-collection';
+        first.append(collection, ' [선택] 방문 분석을 위한 개인정보 수집·이용 동의');
+        for (const [item, section] of [[first, 'analytics'], [label, 'transfer']]) {
+            const row = document.createElement('div');
+            row.className = 'rb-consent-row';
+            const link = document.createElement('a');
+            link.href = '/privacy/#' + section;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = '상세';
+            link.setAttribute('aria-label', item.textContent.trim() + ' 상세 (새 창)');
+            item.before(row);
+            row.append(item, link);
+        }
+        const details = document.createElement('a');
+        details.href = '/privacy/#analytics';
+        details.textContent = '자세히 보기';
+        details.target = '_blank';
+        details.rel = 'noopener';
+        panel.querySelector('.rb-actions').prepend(details);
+        allow.textContent = '선택 동의';
     }
     const auto = mode === 'OPT_OUT' && optOutReviewed && transfer === 'documented';
     const valid = mode === 'OPT_IN' || auto;
@@ -122,6 +154,7 @@
         if (!valid) state = 'blocked';
         const enabled = approved && (state === 'yes' || (auto && state === 'unset'));
         permission.checked = separate && enabled;
+        if (separate) collection.checked = enabled;
         status.textContent = state === 'blocked' ? '저장 불가 · 분석 중지' :
             state === 'yes' ? '허용됨' : state === 'no' ? '거부됨' :
             enabled ? '분석 중 · 거부 가능' : '선택 전 · 분석 꺼짐';
@@ -143,18 +176,20 @@
             settings.focus();
         }
     });
-    permission.addEventListener('change', () => {
-        if (separate && running && !permission.checked) {
-            panel.querySelector('[data-choice=no]').click();
+    if (separate) {
+        for (const box of [collection, permission]) {
+            box.addEventListener('change', () => {
+                if (running && !box.checked) panel.querySelector('[data-choice=no]').click();
+            });
         }
-    });
+    }
     panel.addEventListener('click', e => {
         const choice = e.target.dataset.choice;
         if (!['yes', 'no'].includes(choice)) return;
         if (choice === 'yes' && (allow.disabled || !approved || !valid)) return;
-        if (choice === 'yes' && separate && !permission.checked) {
-            status.textContent = '국외 이전에 동의하지 않아 분석이 꺼져 있습니다.';
-            permission.focus();
+        if (choice === 'yes' && separate && (!collection.checked || !permission.checked)) {
+            status.textContent = '두 항목에 모두 동의해야 분석이 시작됩니다.';
+            (collection.checked ? permission : collection).focus();
             return;
         }
         try {
@@ -172,7 +207,12 @@
     });
     window.addEventListener('storage', e => { if (!e.key || e.key === key) refresh(); });
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        // Preserve an unfinished selection when returning from a notice in a new tab.
+        if (separate && !running && !panel.hidden) return;
+        refresh();
+    });
     refresh();
     if (!panel.hidden) document.body.classList.add('rb-welcome');
 })();
