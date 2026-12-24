@@ -14,8 +14,24 @@ class PolicyTests(unittest.TestCase):
         text = (OUT.parent / 'templates/privacy.html').read_text('utf8')
         for field in ['황창현', '황석근', '2026년 12월 24일', 'GitHub Pages', '불러오지 않습니다']:
             self.assertIn(field, text)
-        for field in ['검토', '초안', '14개월', '동의한 경우']:
+        for field in ['검토', '초안']:
             self.assertNotIn(field, text)
+
+        current, heading, future = text.partition('<h3>방문 분석을 시작할 경우의 수집·이용 안내</h3>')
+        self.assertTrue(heading)
+        self.assertIn('Google Tag Manager와 Google Analytics 4를 불러오지 않습니다', current)
+        self.assertIn('방문 분석용 쿠키를 만들거나 클릭·스크롤 기록을 Google Analytics에 보내지 않습니다', current)
+        for field in ['14개월', '동의한 경우']:
+            self.assertNotIn(field, current)
+        collection, heading, transfer = future.partition('<h3 id="transfer">')
+        self.assertTrue(heading)
+        self.assertIn('방문 분석과 국외 이전에 각각 동의한 경우에만', collection)
+        self.assertIn('이벤트 데이터는 2개월, 사용자 데이터는 14개월', collection)
+        self.assertIn('현재 방문 분석을 위한 국외 이전은 이루어지지 않습니다', transfer)
+
+        script = (OUT.parent / 'js/consent.js').read_text('utf8')
+        self.assertIn("const mode = 'OPT_IN';", script)
+        self.assertIn("const transfer = 'pending';", script)
 
     def test_policy_and_admin_settings(self):
         root = OUT.parent
@@ -153,13 +169,21 @@ class ConsentTests(unittest.TestCase):
         self.assertTrue(p.locator('[data-choice=yes]').is_disabled())
         self.assertFalse(self.requests)
         p = self.visit(transfer='separate')
+        collection = p.locator('#rb-collection')
         box = p.locator('#rb-transfer')
+        allow = p.locator('[data-choice=yes]')
+        self.assertFalse(collection.is_checked())
         self.assertFalse(box.is_checked())
-        p.locator('[data-choice=yes]').click()
+        for use, export in [(False, False), (True, False), (False, True)]:
+            collection.set_checked(use)
+            box.set_checked(export)
+            allow.click()
+            self.assertFalse(self.requests)
+            self.assertFalse(p.evaluate('!!window.dataLayer'))
+            self.assertFalse(p.context.cookies())
+        collection.check()
         self.assertFalse(self.requests)
-        box.check()
-        self.assertFalse(self.requests)
-        p.locator('[data-choice=yes]').click()
+        allow.click()
         p.wait_for_function("document.cookie.includes('_ga=')")
         p.reload()
         self.assertEqual(self.requests.count(GTM), 2)
