@@ -10,9 +10,16 @@ GTM = 'https://www.googletagmanager.com/gtm.js?id=GTM-K9GNFZK6'
 
 
 class PolicyTests(unittest.TestCase):
+    def test_public_notice(self):
+        text = (OUT.parent / 'templates/privacy.html').read_text('utf8')
+        for field in ['황창현', '황석근', '2026년 12월 24일', 'GitHub Pages', '불러오지 않습니다']:
+            self.assertIn(field, text)
+        for field in ['검토', '초안', '14개월', '동의한 경우']:
+            self.assertNotIn(field, text)
+
     def test_policy_and_admin_settings(self):
         root = OUT.parent
-        for name in ['templates/privacy.html', 'docs/privacy-operations.md']:
+        for name in ['docs/privacy-future-draft.html', 'docs/privacy-operations.md']:
             text = (root / name).read_text('utf8')
             for field in ['황창현', '황석근', 'loveyou4781@gmail.com', '031-972-8899',
                           '2개월', '14개월', '180일', '2년', '14일', '집계 보고서']:
@@ -129,6 +136,16 @@ class ConsentTests(unittest.TestCase):
         p = self.visit(js=False)
         self.assertTrue(p.locator('.rb-links a').is_visible())
         self.assertFalse(self.requests)
+
+    def test_live_block(self):
+        p = self.visit(transfer='pending')
+        p.locator('#rb-settings').click()
+        self.assertTrue(p.locator('[data-choice=yes]').is_hidden())
+        p.keyboard.press('Escape')
+        self.assertTrue(p.locator('#rb-panel').is_hidden())
+        self.assertFalse(p.evaluate('!!window.dataLayer || !!localStorage.getItem("rb-consent")'))
+        self.assertFalse(self.requests)
+        self.assertFalse(p.context.cookies())
 
     def test_transfer_gate(self):
         p = self.visit(transfer='pending', init="localStorage.setItem('rb-consent','2-documented:yes:'+(Date.now()+86400000))")

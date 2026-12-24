@@ -28,6 +28,29 @@
     if (!permission || !allow) return;
     permission.parentElement.hidden = !separate;
     const approved = transfer === 'documented' || separate;
+    // No consent prompt or preference storage while analytics is suspended.
+    if (!approved) {
+        try { stopCookies(); } catch { /* Cookies disabled. */ }
+        status.textContent = '분석 꺼짐';
+        allow.disabled = true;
+        allow.hidden = true;
+        panel.querySelector('[data-choice=no]').hidden = true;
+        const close = panel.querySelector('#rb-close');
+        close.hidden = false;
+        settings.hidden = false;
+        settings.addEventListener('click', () => {
+            panel.hidden = false;
+            settings.setAttribute('aria-expanded', 'true');
+            close.focus({preventScroll: true});
+        });
+        close.addEventListener('click', () => {
+            panel.hidden = true;
+            settings.setAttribute('aria-expanded', 'false');
+            settings.focus({preventScroll: true});
+        });
+        panel.addEventListener('keydown', e => { if (e.key === 'Escape') close.click(); });
+        return;
+    }
     const auto = mode === 'OPT_OUT' && optOutReviewed && transfer === 'documented';
     const valid = mode === 'OPT_IN' || auto;
     let running = false, timer, expires = 0;
@@ -102,7 +125,6 @@
         status.textContent = state === 'blocked' ? '저장 불가 · 분석 중지' :
             state === 'yes' ? '허용됨' : state === 'no' ? '거부됨' :
             enabled ? '분석 중 · 거부 가능' : '선택 전 · 분석 꺼짐';
-        if (!approved) status.textContent = '국외 이전 검토 중 · 분석 중지';
         allow.disabled = !approved || state === 'blocked';
         panel.querySelector('[data-choice=no]').textContent = enabled ? '거부·철회' : '거부';
         show(approved && !['yes', 'no'].includes(state));
