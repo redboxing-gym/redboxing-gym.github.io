@@ -14,8 +14,30 @@ class PolicyTests(unittest.TestCase):
         text = (OUT.parent / 'templates/privacy.html').read_text('utf8')
         for field in ['황창현', '황석근', '2026년 12월 24일', 'GitHub Pages', '불러오지 않습니다']:
             self.assertIn(field, text)
-        for field in ['검토', '초안', '14개월', '동의한 경우']:
+        for field in ['검토', '초안']:
             self.assertNotIn(field, text)
+
+        current, heading, details = text.partition('<h3 id="collection">')
+        self.assertTrue(heading)
+        self.assertIn('Google Tag Manager와 Google Analytics 4를 불러오지 않습니다', current)
+        self.assertIn('두 항목에 모두 동의하고 ‘선택 동의’를 누르기 전에는', current)
+        self.assertIn('분석용 쿠키를 만들거나 방문 기록을 Google Analytics에 보내지 않습니다', current)
+        for field in ['14개월', '동의한 경우']:
+            self.assertNotIn(field, current)
+        collection, heading, transfer = details.partition('<h3 id="transfer">')
+        self.assertTrue(heading)
+        self.assertIn('방문 분석과 국외 이전에 각각 동의한 경우에만', collection)
+        self.assertIn('이벤트 데이터는 2개월, 사용자 데이터는 14개월', collection)
+        self.assertNotIn('현재 방문 분석을 위한 국외 이전은 이루어지지 않습니다', text)
+
+        for field in ['Google LLC 법무팀', '1600 Amphitheatre Parkway', '이전 가능 국가',
+                      '동적으로 결정됩니다', 'Accenture Japan Ltd.(일본)', 'Google LLC에 전송', '암호화된 통신(HTTPS)',
+                      '거부·철회', '홈페이지 이용에 불이익은 없습니다']:
+            self.assertIn(field, transfer)
+
+        script = (OUT.parent / 'js/consent.js').read_text('utf8')
+        self.assertIn("const mode = 'OPT_IN';", script)
+        self.assertIn("const transfer = 'separate';", script)
 
     def test_policy_and_admin_settings(self):
         root = OUT.parent
@@ -37,7 +59,7 @@ class ConsentTests(unittest.TestCase):
         cls.browser = pw.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def visit(self, width=390, init='', js=True, mode='OPT_IN', reviewed=False, transfer='documented'):
+    def visit(self, width=390, init='', js=True, mode='OPT_IN', reviewed=False, transfer='separate'):
         ctx = self.browser.new_context(viewport={'width': width, 'height': 844},
                                        java_script_enabled=js)
         self.addCleanup(ctx.close)
@@ -62,7 +84,7 @@ class ConsentTests(unittest.TestCase):
                 return r.abort()
             if file.name == 'consent.js':
                 script = file.read_text('utf8').replace("'OPT_IN';", repr(mode) + ';', 1)
-                script = script.replace("transfer = 'pending'", 'transfer = ' + repr(transfer))
+                script = script.replace("transfer = 'separate'", 'transfer = ' + repr(transfer))
                 if reviewed:
                     script = script.replace('optOutReviewed = false', 'optOutReviewed = true')
                 return r.fulfill(body=script, content_type='application/javascript')
@@ -98,10 +120,13 @@ class ConsentTests(unittest.TestCase):
         p.goto(BASE + '/articles/boxing-calorie-burn.html')
         p.evaluate("""() => {
             document.querySelector('.article-bottom-cta').scrollIntoView({behavior:'instant'});
-            window.addEventListener('click', e => e.preventDefault());
+            window.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
             document.querySelector('.mobile-cta-bar a').click();
         }""")
         self.assertFalse(p.evaluate('!!window.dataLayer'))
+        self.assertFalse(self.requests)
+        p.locator('#rb-collection').check()
+        p.locator('#rb-transfer').check()
         self.assertFalse(self.requests)
         p.locator('[data-choice=yes]').click()
         p.wait_for_function("document.cookie.includes('_ga=')")
@@ -128,7 +153,7 @@ class ConsentTests(unittest.TestCase):
 
     def test_disabled_storage_no_script_and_expiry(self):
         for init in ["Object.defineProperty(window,'localStorage',{get(){throw Error()}})",
-                     "localStorage.setItem('rb-consent','2-documented:yes:100')",
+                     "localStorage.setItem('rb-consent','4-separate:yes:100')",
                      "localStorage.setItem('rb-consent','0:yes:'+(Date.now()+100000))"]:
             p = self.visit(init=init)
             self.assertTrue(p.locator('#rb-panel').is_visible())
@@ -137,7 +162,7 @@ class ConsentTests(unittest.TestCase):
         self.assertTrue(p.locator('.rb-links a').is_visible())
         self.assertFalse(self.requests)
 
-    def test_live_block(self):
+    def test_pending_block(self):
         p = self.visit(transfer='pending')
         p.locator('#rb-settings').click()
         self.assertTrue(p.locator('[data-choice=yes]').is_hidden())
@@ -153,13 +178,24 @@ class ConsentTests(unittest.TestCase):
         self.assertTrue(p.locator('[data-choice=yes]').is_disabled())
         self.assertFalse(self.requests)
         p = self.visit(transfer='separate')
+        collection = p.locator('#rb-collection')
         box = p.locator('#rb-transfer')
+        allow = p.locator('[data-choice=yes]')
+        self.assertEqual(p.locator('.rb-consent-row a').evaluate_all(
+            'links => links.map(a => a.getAttribute("href"))'),
+            ['/privacy/#collection', '/privacy/#transfer'])
+        self.assertFalse(collection.is_checked())
         self.assertFalse(box.is_checked())
-        p.locator('[data-choice=yes]').click()
+        for use, export in [(False, False), (True, False), (False, True)]:
+            collection.set_checked(use)
+            box.set_checked(export)
+            allow.click()
+            self.assertFalse(self.requests)
+            self.assertFalse(p.evaluate('!!window.dataLayer'))
+            self.assertFalse(p.context.cookies())
+        collection.check()
         self.assertFalse(self.requests)
-        box.check()
-        self.assertFalse(self.requests)
-        p.locator('[data-choice=yes]').click()
+        allow.click()
         p.wait_for_function("document.cookie.includes('_ga=')")
         p.reload()
         self.assertEqual(self.requests.count(GTM), 2)
@@ -172,7 +208,7 @@ class ConsentTests(unittest.TestCase):
         for mode in ('OPT_OUT', 'invalid'):
             self.visit(mode=mode)
             self.assertFalse(self.requests)
-        p = self.visit(mode='OPT_OUT', reviewed=True)
+        p = self.visit(mode='OPT_OUT', reviewed=True, transfer='documented')
         self.assertEqual(self.requests.count(GTM), 1)
         with p.expect_navigation():
             p.locator('[data-choice=no]').click()
