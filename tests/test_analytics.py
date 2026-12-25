@@ -76,9 +76,6 @@ class AnalyticsBrowser(unittest.TestCase):
             file = OUT / url.path.lstrip('/')
             if file.is_dir():
                 file /= 'index.html'
-            if file.name == 'consent.js':
-                script = file.read_text('utf8').replace("transfer = 'pending'", "transfer = 'documented'")
-                return r.fulfill(body=script, content_type='application/javascript')
             if file.is_file() and file.resolve().is_relative_to(OUT):
                 return r.fulfill(path=file)
             return r.abort()
@@ -86,7 +83,7 @@ class AnalyticsBrowser(unittest.TestCase):
         ctx.route('**/*', route)
         page = ctx.new_page()
         page.clock.install()
-        page.add_init_script("localStorage.setItem('rb-consent', '2-documented:yes:' + (Date.now()+86400000))")
+        page.add_init_script("localStorage.setItem('rb-consent', '4-separate:yes:' + (Date.now()+86400000))")
         page.goto('https://local.test' + path, referer='https://blog.naver.com/secret?email=test')
         self.assertEqual(blocked.count('www.googletagmanager.com'), 1)
         page.evaluate("""window.addEventListener('click', e => {

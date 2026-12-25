@@ -3,9 +3,9 @@
     const mode = 'OPT_IN';
     const optOutReviewed = false;
     // pending blocks analytics. Use separate or documented only after legal review.
-    const transfer = 'pending';
+    const transfer = 'separate';
     const separate = transfer === 'separate';
-    const version = separate ? '3-separate' : '2-' + transfer;
+    const version = separate ? '4-separate' : '2-' + transfer;
     const key = 'rb-consent';
     const lifetime = 180 * 86400000;
     const disable = 'ga-disable-G-TTYZSXEX6V';
@@ -31,6 +31,7 @@
     // No consent prompt or preference storage while analytics is suspended.
     if (!approved) {
         try { stopCookies(); } catch { /* Cookies disabled. */ }
+        panel.querySelector('p').textContent = '현재 방문 분석을 사용하지 않습니다.';
         status.textContent = '분석 꺼짐';
         allow.disabled = true;
         allow.hidden = true;
