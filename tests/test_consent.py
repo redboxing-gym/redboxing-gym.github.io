@@ -17,7 +17,7 @@ class PolicyTests(unittest.TestCase):
         for field in ['검토', '초안']:
             self.assertNotIn(field, text)
 
-        current, heading, future = text.partition('<h3>방문 분석을 시작할 경우의 수집·이용 안내</h3>')
+        current, heading, future = text.partition('<h3 id="collection">')
         self.assertTrue(heading)
         self.assertIn('Google Tag Manager와 Google Analytics 4를 불러오지 않습니다', current)
         self.assertIn('방문 분석용 쿠키를 만들거나 클릭·스크롤 기록을 Google Analytics에 보내지 않습니다', current)
@@ -28,6 +28,11 @@ class PolicyTests(unittest.TestCase):
         self.assertIn('방문 분석과 국외 이전에 각각 동의한 경우에만', collection)
         self.assertIn('이벤트 데이터는 2개월, 사용자 데이터는 14개월', collection)
         self.assertIn('현재 방문 분석을 위한 국외 이전은 이루어지지 않습니다', transfer)
+
+        for field in ['Google LLC 법무팀', '1600 Amphitheatre Parkway', '이전 가능 국가 예시',
+                      '실제 이전 국가와 수령 법인은 확정되지 않았습니다', '암호화된 통신(HTTPS)',
+                      '거부·철회', '홈페이지 이용에 불이익은 없습니다']:
+            self.assertIn(field, transfer)
 
         script = (OUT.parent / 'js/consent.js').read_text('utf8')
         self.assertIn("const mode = 'OPT_IN';", script)
@@ -172,6 +177,9 @@ class ConsentTests(unittest.TestCase):
         collection = p.locator('#rb-collection')
         box = p.locator('#rb-transfer')
         allow = p.locator('[data-choice=yes]')
+        self.assertEqual(p.locator('.rb-consent-row a').evaluate_all(
+            'links => links.map(a => a.getAttribute("href"))'),
+            ['/privacy/#collection', '/privacy/#transfer'])
         self.assertFalse(collection.is_checked())
         self.assertFalse(box.is_checked())
         for use, export in [(False, False), (True, False), (False, True)]:

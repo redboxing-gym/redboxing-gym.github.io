@@ -55,15 +55,15 @@
     if (separate) {
         const label = permission.parentElement;
         panel.querySelector('p').textContent =
-            '레드복싱은 홈페이지 이용 통계를 분석하고 서비스를 개선하기 위해 Google Analytics를 사용합니다.';
+            '방문 통계와 서비스 개선을 위해 두 항목에 동의하면 Google Analytics를 사용합니다. 거부해도 이용에 제한이 없습니다.';
         label.replaceChildren(permission, ' [선택] 개인정보 국외 이전 동의');
         label.before(document.createElement('label'));
         const first = label.previousElementSibling;
         collection = document.createElement('input');
         collection.type = 'checkbox';
         collection.id = 'rb-collection';
-        first.append(collection, ' [선택] 방문 분석을 위한 개인정보 수집·이용 동의');
-        for (const [item, section] of [[first, 'analytics'], [label, 'transfer']]) {
+        first.append(collection, ' [선택] 개인정보 수집·이용 동의');
+        for (const [item, section] of [[first, 'collection'], [label, 'transfer']]) {
             const row = document.createElement('div');
             row.className = 'rb-consent-row';
             const link = document.createElement('a');
@@ -75,12 +75,6 @@
             item.before(row);
             row.append(item, link);
         }
-        const details = document.createElement('a');
-        details.href = '/privacy/#analytics';
-        details.textContent = '자세히 보기';
-        details.target = '_blank';
-        details.rel = 'noopener';
-        panel.querySelector('.rb-actions').prepend(details);
         allow.textContent = '선택 동의';
     }
     const auto = mode === 'OPT_OUT' && optOutReviewed && transfer === 'documented';
