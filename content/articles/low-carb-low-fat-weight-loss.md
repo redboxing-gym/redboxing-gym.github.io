@@ -10,14 +10,14 @@ canonical: "https://redboxing-gym.github.io/articles/low-carb-low-fat-weight-los
 kicker: "다이어트 식단 비교"
 lead: "다이어트를 시작하면 밥과 빵부터 줄여야 할까요? 아니면 기름진 음식을 줄이는 편이 좋을까요? 두 식단을 1년 동안 비교한 연구 결과를 살펴봅니다."
 hero_image: "/assets/img/low-carb-low-fat-weight-loss-hero.webp"
-hero_alt: "나물 비빔밥과 흰밥, 참기름이 놓인 식탁"
+hero_alt: "밥과 빵 등 탄수화물 식품, 견과류와 올리브유 등 지방이 풍부한 식품 사이에서 고민하는 여성"
 tags: ["저탄수화물 식단", "저지방 식단", "체중 감량"]
 draft: false
 ---
 
 다이어트를 시작하면 밥이나 빵부터 끊는 분들이 있습니다. 반대로 기름진 음식부터 멀리하는 분들도 있지요. 그렇다면 탄수화물과 지방 중 어느 쪽을 줄이는 것이 체중 감량에 더 효과적일까요?
 
-![밥과 참기름 중 무엇을 줄일지 고민하다가 평소 넉넉히 붓던 참기름을 따로 받는 4컷 만화](/assets/img/low-carb-low-fat-weight-loss-comic.webp)
+![저탄수화물과 저지방 식단의 1년간 평균 감량 결과를 비교하고 지속 가능한 식습관을 강조하는 4컷 만화](/assets/img/low-carb-low-fat-weight-loss-comic.webp)
 
 ## 1년 동안 탄수화물과 지방을 줄여 봤습니다
 
