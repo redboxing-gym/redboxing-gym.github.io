@@ -28,6 +28,7 @@
         const body = document.querySelector('article.article-body');
         if (!body || !articlePath.test(location.pathname)) return;
         const key = prefix + location.pathname;
+        localStorage.setItem(key, '1');
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'article-reading-toggle';
