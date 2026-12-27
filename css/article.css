@@ -732,3 +732,29 @@
   height: 100%;
   border: 0;
 }
+
+.article-card .article-reading-status {
+  display: inline-block;
+  margin-inline-start: .5rem;
+  padding: .15rem .55rem;
+  border-radius: .4rem;
+  background: #f1f1f1;
+  color: #383838;
+  font-size: .8rem;
+}
+
+.article-card .article-reading-status.is-read {
+  background: #e2efe6;
+  color: #205338;
+}
+
+.article-reading-toggle {
+  margin-block-start: 1rem;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid #a31429;
+  border-radius: .4rem;
+  background: white;
+  color: #a31429;
+  font-weight: 700;
+}
