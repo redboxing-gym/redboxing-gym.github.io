@@ -53,6 +53,7 @@
         return;
     }
     let collection;
+    let offerSelectAll = false;
     if (separate) {
         const label = permission.parentElement;
         panel.querySelector('p').textContent =
@@ -149,7 +150,11 @@
         if (!valid) state = 'blocked';
         const enabled = approved && (state === 'yes' || (auto && state === 'unset'));
         permission.checked = separate && enabled;
-        if (separate) collection.checked = enabled;
+        if (separate) {
+            collection.checked = enabled;
+            offerSelectAll = !enabled;
+            allow.textContent = offerSelectAll ? '모두 동의' : '선택 동의';
+        }
         status.textContent = state === 'blocked' ? '저장 불가 · 분석 중지' :
             state === 'yes' ? '허용됨' : state === 'no' ? '거부됨' :
             enabled ? '분석 중 · 거부 가능' : '선택 전 · 분석 꺼짐';
@@ -174,6 +179,8 @@
     if (separate) {
         for (const box of [collection, permission]) {
             box.addEventListener('change', () => {
+                offerSelectAll = false;
+                allow.textContent = '선택 동의';
                 if (running && !box.checked) panel.querySelector('[data-choice=no]').click();
             });
         }
@@ -182,6 +189,14 @@
         const choice = e.target.dataset.choice;
         if (!['yes', 'no'].includes(choice)) return;
         if (choice === 'yes' && (allow.disabled || !approved || !valid)) return;
+        if (choice === 'yes' && separate && offerSelectAll) {
+            collection.checked = true;
+            permission.checked = true;
+            offerSelectAll = false;
+            allow.textContent = '선택 동의';
+            status.textContent = '두 항목을 확인한 뒤 선택 동의를 눌러 주세요.';
+            return;
+        }
         if (choice === 'yes' && separate && (!collection.checked || !permission.checked)) {
             status.textContent = '두 항목에 모두 동의해야 분석이 시작됩니다.';
             (collection.checked ? permission : collection).focus();
