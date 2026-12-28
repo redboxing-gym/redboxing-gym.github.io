@@ -4,7 +4,9 @@ description: "같은 무게와 반복 횟수로도 휴식을 배치하는 방법
 slug: "cluster-sets-rest-redistribution"
 category: "workout-programs"
 published: "2026-12-28"
+published_time: "19:34:18"
 updated: "2026-12-28"
+updated_time: "19:34:14"
 keywords: ["클러스터 세트", "웨이트트레이닝 휴식", "세트 내 휴식", "근력운동", "휴식 재분배"]
 canonical: "https://redboxing-gym.github.io/articles/cluster-sets-rest-redistribution.html"
 kicker: "운동 실전 연구소"
