@@ -4,7 +4,9 @@ description: "관절을 움직이지 않고 힘을 내는 등척성 운동은 �
 slug: "isometric-training-joint-angle-specificity"
 category: "exercise-science"
 published: "2026-12-28"
+published_time: "19:27:51"
 updated: "2026-12-28"
+updated_time: "19:27:47"
 keywords: ["등척성 운동", "등척성 수축", "관절 각도", "근력 향상"]
 canonical: "https://redboxing-gym.github.io/articles/isometric-training-joint-angle-specificity.html"
 kicker: "몸의 변화를 읽는 운동과학"
