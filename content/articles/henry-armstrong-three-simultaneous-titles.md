@@ -4,7 +4,9 @@ description: "1938년 헨리 암스트롱은 페더급과 웰터급 챔피언인
 slug: "henry-armstrong-three-simultaneous-titles"
 category: "combat-history"
 published: "2026-12-28"
+published_time: "19:35:40"
 updated: "2026-12-28"
+updated_time: "19:35:37"
 keywords: ["헨리 암스트롱", "복싱 3체급 챔피언", "복싱 체급", "복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/henry-armstrong-three-simultaneous-titles.html"
 kicker: "격투기 역사"
