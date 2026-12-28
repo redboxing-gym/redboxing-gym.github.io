@@ -4,7 +4,9 @@ description: "두바이 크리스마스 복싱 메인 이벤트에서 세드릭 
 slug: "doumbe-paul-body-shot-left-hook"
 category: "match-analysis"
 published: "2026-12-28"
+published_time: "19:18:26"
 updated: "2026-12-28"
+updated_time: "19:18:22"
 keywords: ["제이크 폴 세드릭 둠베", "제이크 폴 경기 결과", "복싱 왼손 훅", "몸통 공격"]
 canonical: "https://redboxing-gym.github.io/articles/doumbe-paul-body-shot-left-hook.html"
 kicker: "공식 하이라이트로 보는 복싱"
