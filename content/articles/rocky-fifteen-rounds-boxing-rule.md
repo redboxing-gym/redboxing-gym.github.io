@@ -4,7 +4,9 @@ description: "록키 발보아가 꿈꾼 15라운드 완주. 영화 《록키》
 slug: "rocky-fifteen-rounds-boxing-rule"
 category: "combat-culture"
 published: "2026-12-28"
+published_time: "19:32:07"
 updated: "2026-12-28"
+updated_time: "19:32:03"
 keywords: ["영화 록키", "복싱 15라운드", "복싱 12라운드", "록키 발보아", "복싱 경기 규칙"]
 canonical: "https://redboxing-gym.github.io/articles/rocky-fifteen-rounds-boxing-rule.html"
 kicker: "영화로 읽는 격투기 문화"
