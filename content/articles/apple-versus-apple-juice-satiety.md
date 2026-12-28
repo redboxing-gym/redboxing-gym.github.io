@@ -4,7 +4,9 @@ description: "사과와 사과주스를 같은 칼로리로 먹어도 배부른 
 slug: "apple-versus-apple-juice-satiety"
 category: "weight-management"
 published: "2026-12-28"
+published_time: "19:28:48"
 updated: "2026-12-28"
+updated_time: "19:28:44"
 keywords: ["사과 다이어트", "사과주스", "포만감", "과일 식이섬유"]
 canonical: "https://redboxing-gym.github.io/articles/apple-versus-apple-juice-satiety.html"
 kicker: "식단과 포만감"
