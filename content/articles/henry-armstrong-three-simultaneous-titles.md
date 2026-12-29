@@ -6,6 +6,7 @@ category: "combat-history"
 published: "2026-12-28"
 published_time: "19:35:40"
 updated: "2026-12-29"
+updated_time: "19:43:46"
 keywords: ["헨리 암스트롱", "복싱 3체급 챔피언", "복싱 3체급 동시 제패", "복싱 체급", "복싱 역사"]
 canonical: "https://redboxing-gym.github.io/articles/henry-armstrong-three-simultaneous-titles.html"
 kicker: "격투기 역사"
