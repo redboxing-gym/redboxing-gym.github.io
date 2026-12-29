@@ -6,6 +6,7 @@ category: "workout-programs"
 published: "2026-12-28"
 published_time: "19:34:18"
 updated: "2026-12-29"
+updated_time: "19:20:10"
 keywords: ["클러스터 세트", "클러스터 세트 운동법", "웨이트트레이닝 휴식", "세트 내 휴식", "휴식 재분배", "반복 속도"]
 canonical: "https://redboxing-gym.github.io/articles/cluster-sets-rest-redistribution.html"
 kicker: "운동 실전 연구소"
