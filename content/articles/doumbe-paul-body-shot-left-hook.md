@@ -6,7 +6,7 @@ category: "match-analysis"
 published: "2026-12-28"
 published_time: "19:18:26"
 updated: "2026-12-29"
-updated_time: "12:55:09"
+updated_time: "13:21:20"
 keywords: ["제이크 폴 세드릭 둠베", "제이크 폴 경기 결과", "복싱 왼손 훅", "몸통 공격"]
 canonical: "https://redboxing-gym.github.io/articles/doumbe-paul-body-shot-left-hook.html"
 kicker: "공식 하이라이트로 보는 복싱"
