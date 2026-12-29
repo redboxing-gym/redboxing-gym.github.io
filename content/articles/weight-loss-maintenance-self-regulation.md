@@ -4,7 +4,9 @@ description: "목표 체중에 도달한 뒤에는 어떻게 체중을 관리해
 slug: "weight-loss-maintenance-self-regulation"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:16:40"
 updated: "2026-12-29"
+updated_time: "13:16:37"
 keywords: ["다이어트 후 체중 유지", "요요 방지", "감량 후 체중 관리", "유지어터", "체중 유지 습관"]
 canonical: "https://redboxing-gym.github.io/articles/weight-loss-maintenance-self-regulation.html"
 kicker: "감량을 마친 뒤"
