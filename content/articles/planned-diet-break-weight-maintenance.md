@@ -4,7 +4,9 @@ description: "감량을 잠시 쉬면서 현재 체중을 유지하는 다이어
 slug: "planned-diet-break-weight-maintenance"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:16:03"
 updated: "2026-12-29"
+updated_time: "13:16:00"
 keywords: ["다이어트 휴식기", "다이어트 브레이크", "다이어트 유지기", "감량 중 체중 유지", "대사 적응"]
 canonical: "https://redboxing-gym.github.io/articles/planned-diet-break-weight-maintenance.html"
 kicker: "다이어트·체중 관리"
