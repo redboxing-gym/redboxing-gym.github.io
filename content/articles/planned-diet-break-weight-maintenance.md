@@ -6,7 +6,7 @@ category: "weight-management"
 published: "2026-12-29"
 published_time: "13:16:03"
 updated: "2026-12-29"
-updated_time: "20:54:52"
+updated_time: "21:02:59"
 keywords: ["다이어트 휴식기", "다이어트 브레이크", "다이어트 유지기", "유지 칼로리", "감량 중 체중 유지", "대사 적응"]
 canonical: "https://redboxing-gym.github.io/articles/planned-diet-break-weight-maintenance.html"
 kicker: "다이어트·체중 관리"
