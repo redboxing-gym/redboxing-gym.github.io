@@ -6,7 +6,6 @@ category: "weight-management"
 published: "2026-12-29"
 published_time: "13:16:03"
 updated: "2026-12-29"
-updated_time: "20:50:03"
 keywords: ["다이어트 휴식기", "다이어트 브레이크", "다이어트 유지기", "유지 칼로리", "감량 중 체중 유지", "대사 적응"]
 canonical: "https://redboxing-gym.github.io/articles/planned-diet-break-weight-maintenance.html"
 kicker: "다이어트·체중 관리"
@@ -21,7 +20,7 @@ draft: false
 
 일정 기간 감량을 진행하다가 잠시 **유지 칼로리(현재 체중을 유지하는 데 필요한 하루 섭취 열량)**에 맞춰 식사량을 조절합니다. 정해 둔 휴식기가 끝나면 다시 감량 계획으로 돌아오는 것이죠.
 
-![감량 중 잠시 쉬고 싶어진 사람이 체중 유지 기간을 달력에 표시하고 규칙적인 식사를 이어가다가 정한 날짜에 감량 계획으로 돌아오는 네 컷 만화](/assets/img/planned-diet-break-weight-maintenance-comic.webp)
+![다이어트 브레이크의 개념, 동일한 16주 감량 기간을 연속 16주와 휴식기 포함 30주로 비교한 연구, 약 9kg과 14kg의 평균 감량 결과, 유지 칼로리로 먹고 감량을 재개하는 방법을 설명하는 네 컷 만화](/assets/img/planned-diet-break-weight-maintenance-comic.webp)
 
 ## 감량 16주를 쉬지 않고 이어가는 대신, 2주씩 나눠 보았습니다
 
