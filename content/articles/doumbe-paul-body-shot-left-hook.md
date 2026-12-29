@@ -45,6 +45,8 @@ DAZN Boxing이 공개한 공식 경기 하이라이트입니다.
 
 마지막 왼손 훅의 위력만큼 흥미로운 것은 그 직전의 몸통 공격입니다. 하이라이트에서 6라운드 장면을 보실 때 둠베가 물러서는 폴을 따라가는 순간부터 살펴보세요. 초반에 닿지 않았던 펀치가 마지막에는 두 번 연달아 닿습니다.
 
+몸통을 막으려다 얼굴 가드가 내려가는 순간 다음 공격에 노출될 수 있습니다. 몸통과 머리를 함께 지키는 방법이 궁금하다면 [복싱 바디샷 막는 법: 가드를 유지하는 엘보 블록](/articles/boxing-body-shot-elbow-block.html)도 함께 읽어 보세요.
+
 ## 참고 자료
 
 - [Most Valuable Promotions: Paul vs. Doumbé 공식 경기 결과](https://www.mostvaluablepromotions.com/event/paul-vs-doumbe/)
