@@ -6,13 +6,12 @@ category: "boxing-technique"
 published: "2026-12-28"
 published_time: "19:22:46"
 updated: "2026-12-29"
-updated_time: "13:02:00"
 keywords: ["복싱 바디샷 막는 법", "엘보 블록", "복싱 몸통 방어", "복싱 바디샷"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-body-shot-elbow-block.html"
 kicker: "복싱 기술과 교정"
 lead: "가까운 거리에서 옆구리로 들어오는 바디 훅은 얼굴 가드를 유지한 채 접은 팔로 막을 수 있습니다. 엘보 블록의 자세와 가드 복귀를 연습해 보세요."
 hero_image: "/assets/img/boxing-body-shot-elbow-block-hero.webp"
-hero_alt: "가까운 거리에서 상대의 굽힌 팔로 들어오는 바디 훅을 옆구리에 붙인 팔꿈치와 팔뚝으로 막으며 얼굴 가드를 유지하는 복싱 수련자"
+hero_alt: "상대의 왼손 바디 훅을 오른쪽 팔꿈치와 팔뚝으로 막으며 양쪽 글러브를 얼굴 가까이에 유지하는 복싱 수련자"
 tags: ["바디샷", "엘보 블록", "방어", "가드"]
 draft: false
 ---
