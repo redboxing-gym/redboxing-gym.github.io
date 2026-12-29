@@ -6,7 +6,7 @@ category: "weight-management"
 published: "2026-12-29"
 published_time: "13:16:40"
 updated: "2026-12-29"
-updated_time: "21:08:59"
+updated_time: "21:18:49"
 keywords: ["다이어트 후 체중 유지", "요요 방지", "감량 후 체중 관리", "유지어터", "체중 유지 습관"]
 canonical: "https://redboxing-gym.github.io/articles/weight-loss-maintenance-self-regulation.html"
 kicker: "감량을 마친 뒤"
