@@ -4,7 +4,9 @@ description: "통아몬드와 아몬드버터를 같은 양 먹어도 몸이 이
 slug: "almond-processing-metabolizable-energy"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:14:46"
 updated: "2026-12-29"
+updated_time: "13:14:43"
 keywords: ["아몬드 칼로리", "아몬드버터 칼로리", "아몬드 다이어트", "견과류 다이어트", "다이어트 간식"]
 canonical: "https://redboxing-gym.github.io/articles/almond-processing-metabolizable-energy.html"
 kicker: "다이어트·체중 관리"
