@@ -4,7 +4,9 @@ description: "생리 전후에 몸무게가 늘어나는 이유는 무엇일까�
 slug: "menstrual-cycle-weight-fluctuations"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:13:34"
 updated: "2026-12-29"
+updated_time: "13:13:31"
 keywords: ["생리 기간 체중 증가", "생리 전 체중 증가", "생리 중 몸무게", "생리 붓기", "생리 주기 다이어트"]
 canonical: "https://redboxing-gym.github.io/articles/menstrual-cycle-weight-fluctuations.html"
 kicker: "생리 주기와 체중 관리"
