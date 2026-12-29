@@ -21,7 +21,7 @@ draft: false
 
 사과를 조각째 씹어 먹을 때, 갈아서 먹을 때, 주스로 마실 때 포만감이 어떻게 달라지는지 살펴본 실험이 있습니다.
 
-![비슷한 열량의 사과 조각과 사과주스를 비교하고 식사 전에 사과를 씹어 먹는 선택을 보여주는 네 컷 만화](/assets/img/apple-versus-apple-juice-satiety-comic.webp)
+![같은 열량의 사과 조각과 사과주스를 비교해 사과를 먹었을 때 포만감이 더 높고 점심 전체 열량이 평균 178kcal 적었다는 연구 결과를 보여주는 네 컷 만화](/assets/img/apple-versus-apple-juice-satiety-comic.webp)
 
 ## 약 125kcal, 다른 포만감
 
