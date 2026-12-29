@@ -6,7 +6,7 @@ category: "weight-management"
 published: "2026-12-28"
 published_time: "19:28:48"
 updated: "2026-12-29"
-updated_time: "14:54:54"
+updated_time: "14:58:40"
 keywords: ["사과 다이어트", "사과주스", "포만감", "과일 식이섬유"]
 canonical: "https://redboxing-gym.github.io/articles/apple-versus-apple-juice-satiety.html"
 kicker: "식단과 포만감"
