@@ -6,7 +6,7 @@ category: "weight-management"
 published: "2026-12-29"
 published_time: "13:15:23"
 updated: "2026-12-29"
-updated_time: "13:15:19"
+updated_time: "20:34:42"
 keywords: ["다이어트 술", "술 칼로리", "음주 식욕", "다이어트 안주", "체중 관리"]
 canonical: "https://redboxing-gym.github.io/articles/alcohol-food-intake-weight-management.html"
 kicker: "다이어트·체중 관리"
