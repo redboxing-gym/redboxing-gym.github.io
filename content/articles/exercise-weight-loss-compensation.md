@@ -4,7 +4,9 @@ description: "운동으로 칼로리를 많이 소모했는데 체중 감량이 
 slug: "exercise-weight-loss-compensation"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:14:08"
 updated: "2026-12-29"
+updated_time: "13:14:05"
 keywords: ["운동해도 살이 안 빠지는 이유", "운동 후 식욕", "다이어트 정체기", "유산소 운동 체중 감량", "칼로리 소모"]
 canonical: "https://redboxing-gym.github.io/articles/exercise-weight-loss-compensation.html"
 kicker: "운동과 체중 감량"
