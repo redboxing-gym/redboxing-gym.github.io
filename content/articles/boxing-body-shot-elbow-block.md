@@ -6,6 +6,7 @@ category: "boxing-technique"
 published: "2026-12-28"
 published_time: "19:22:46"
 updated: "2026-12-29"
+updated_time: "13:02:00"
 keywords: ["복싱 바디샷 막는 법", "엘보 블록", "복싱 몸통 방어", "복싱 바디샷"]
 canonical: "https://redboxing-gym.github.io/articles/boxing-body-shot-elbow-block.html"
 kicker: "복싱 기술과 교정"
