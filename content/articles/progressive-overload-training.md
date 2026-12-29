@@ -4,7 +4,9 @@ description: "점진적 과부하의 뜻과 원리, 중량 증량과 반복 횟�
 slug: "progressive-overload-training"
 category: "workout-programs"
 published: "2026-12-29"
+published_time: "18:52:27"
 updated: "2026-12-29"
+updated_time: "18:52:11"
 keywords: ["점진적 과부하", "점진적 과부하 뜻", "점진적 과부하 방법", "웨이트 중량 증가", "반복 횟수", "근력운동"]
 canonical: "https://redboxing-gym.github.io/articles/progressive-overload-training.html"
 kicker: "운동 실전 연구소"
