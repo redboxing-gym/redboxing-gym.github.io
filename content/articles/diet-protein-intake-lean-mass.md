@@ -4,7 +4,9 @@ description: "체중 감량 중 단백질 섭취량에 따라 제지방과 체�
 slug: "diet-protein-intake-lean-mass"
 category: "weight-management"
 published: "2026-12-29"
+published_time: "13:06:21"
 updated: "2026-12-29"
+updated_time: "13:06:17"
 keywords: ["다이어트 단백질 섭취량", "체중 감량 단백질", "제지방 유지", "고단백 식단", "근손실"]
 canonical: "https://redboxing-gym.github.io/articles/diet-protein-intake-lean-mass.html"
 kicker: "다이어트·체중 관리"
