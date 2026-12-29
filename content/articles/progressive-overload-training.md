@@ -6,6 +6,7 @@ category: "workout-programs"
 published: "2026-12-29"
 published_time: "18:52:27"
 updated: "2026-12-29"
+updated_time: "19:04:51"
 keywords: ["점진적 과부하", "점진적 과부하 뜻", "점진적 과부하 방법", "웨이트 중량 증가", "반복 횟수", "근력운동"]
 canonical: "https://redboxing-gym.github.io/articles/progressive-overload-training.html"
 kicker: "운동 실전 연구소"
