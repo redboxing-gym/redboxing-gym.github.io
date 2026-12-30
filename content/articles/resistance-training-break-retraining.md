@@ -4,7 +4,9 @@ description: "근력운동을 10주 동안 중단하면 근력과 근육 크기�
 slug: "resistance-training-break-retraining"
 category: "exercise-science"
 published: "2026-12-30"
+published_time: "16:31:31"
 updated: "2026-12-30"
+updated_time: "16:31:17"
 keywords: ["운동 쉬면 근손실", "디트레이닝", "근력 회복", "머슬 메모리"]
 canonical: "https://redboxing-gym.github.io/articles/resistance-training-break-retraining.html"
 kicker: "운동과학"
