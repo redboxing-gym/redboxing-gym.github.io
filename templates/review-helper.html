@@ -29,32 +29,39 @@
       <fieldset>
         <legend>어떤 운동을 했나요?</legend>
         <div class="review-options">
-          <label><input type="checkbox" data-topic="복싱을 처음 배웠어요."> 복싱 입문</label>
-          <label><input type="checkbox" data-topic="1:1로 지도를 받았어요."> 1:1 맞춤지도</label>
-          <label><input type="checkbox" data-topic="미트를 치며 복싱을 연습했어요."> 미트 트레이닝</label>
-          <label><input type="checkbox" data-topic="제 일정에 맞춰 운동했어요."> 자유로운 운동시간</label>
-          <label><input type="checkbox" data-topic="주말 특별반을 이용했어요."> 주말 특별반</label>
-          <label><input type="checkbox" data-topic="복싱과 함께 웨이트 시설도 이용했어요."> 웨이트 시설</label>
-          <label><input type="checkbox" data-topic="체력 운동도 함께 했어요."> 체력 운동</label>
+          <label><input type="checkbox" data-topic="복싱을 처음 배웠어요.|복싱을 여기서 처음 시작했어요.|처음 복싱을 접한 곳이에요."> 복싱 입문</label>
+          <label><input type="checkbox" data-topic="1:1로 지도를 받았어요.|코치에게 일대일로 배웠어요.|개인 지도를 받으면서 운동했어요."> 1:1 맞춤지도</label>
+          <label><input type="checkbox" data-topic="미트를 치며 복싱을 연습했어요.|복싱 연습에 미트 트레이닝도 포함됐어요.|운동하면서 미트 훈련도 했어요."> 미트 트레이닝</label>
+          <label><input type="checkbox" data-topic="제 일정에 맞춰 운동했어요.|가능한 시간에 들러서 운동했어요.|운동 시간을 제 스케줄에 맞춰 잡았어요."> 자유로운 운동시간</label>
+          <label><input type="checkbox" data-topic="주말 특별반을 이용했어요.|주말 특별반으로 운동했어요.|주말 특별반에 참여했어요."> 주말 특별반</label>
+          <label><input type="checkbox" data-topic="복싱과 함께 웨이트 시설도 이용했어요.|복싱 외에 웨이트 운동도 했어요.|웨이트 시설에서 근력 운동도 했어요."> 웨이트 시설</label>
+          <label><input type="checkbox" data-topic="체력 운동도 함께 했어요.|복싱과 체력 운동을 병행했어요.|체력을 기르기 위한 운동도 했어요."> 체력 운동</label>
+          <label><input type="checkbox" data-topic="다이어트를 목표로 운동했어요.|다이어트 계획에 복싱을 더했어요.|다이어트를 위해 운동을 시작했어요."> 다이어트</label>
+          <label><input type="checkbox" id="review-weight-loss"> 체중 감량</label>
+          <label><input type="checkbox" data-topic="운동을 하면서 체형 변화를 느꼈어요.|운동을 이어가면서 몸의 모양이 달라지는 걸 느꼈어요.|운동 전과 비교해 체형이 달라진 점이 기억에 남아요."> 체형 변화</label>
+          <label><input type="checkbox" data-topic="운동하면서 체력이 좋아진 걸 느꼈어요.|예전과 비교해 체력이 붙는 걸 느꼈어요.|운동을 이어가면서 체력이 나아졌어요."> 체력 향상</label>
+        </div>
+        <div id="review-weight-fields" hidden>
+          <label class="review-field" for="review-months">실제 운동 기간 (개월)</label>
+          <input type="number" id="review-months" min="1" step="1" inputmode="numeric">
+          <label class="review-field" for="review-kilos">실제 감량 (kg)</label>
+          <input type="number" id="review-kilos" min="0.1" step="0.1" inputmode="decimal">
+          <p id="review-weight-example"></p>
+          <p>숫자를 모르면 비워 두세요. 형식 예시는 초안에 들어가지 않습니다.</p>
         </div>
       </fieldset>
       <fieldset>
         <legend>좋았던 점</legend>
         <div class="review-options">
-          <label><input type="checkbox" data-point="제 수준에 맞춰 설명해 준 점이 좋았어요."> 수준에 맞춘 설명</label>
-          <label><input type="checkbox" data-point="제 일정에 맞춰 운동하기 편했어요."> 편한 운동 일정</label>
-          <label><input type="checkbox" data-point="복싱과 웨이트를 한곳에서 할 수 있어 좋았어요."> 한곳에서 복싱과 웨이트</label>
+          <label><input type="checkbox" data-point="제 수준에 맞춰 설명해 준 점이 좋았어요.|제 수준에 맞는 설명을 들을 수 있어 좋았어요."> 수준에 맞춘 설명</label>
+          <label><input type="checkbox" data-point="제 일정에 맞춰 운동하기 편했어요.|운동 시간을 제 일정에 맞추기 편했어요."> 편한 운동 일정</label>
+          <label><input type="checkbox" data-point="복싱과 웨이트를 한곳에서 할 수 있어 좋았어요.|두 운동을 한곳에서 할 수 있는 점이 마음에 들었어요."> 한곳에서 복싱과 웨이트</label>
         </div>
         <label class="review-field" for="review-good">좋았던 점 더하기 (선택)</label>
         <textarea id="review-good" rows="2" maxlength="500" autocomplete="off"></textarea>
       </fieldset>
       <fieldset>
         <legend>아쉬웠던 점</legend>
-        <div class="review-options">
-          <label><input type="checkbox" data-point="원하는 시간에 운동하기는 조금 어려웠어요."> 원하는 시간에 이용하기 어려움</label>
-          <label><input type="checkbox" data-point="처음 이용할 때 운동 순서 안내가 조금 더 있었으면 했어요."> 처음 이용 안내가 더 필요함</label>
-          <label><input type="checkbox" data-point="제가 방문한 시간에는 원하는 기구를 기다려야 했어요."> 기구 대기</label>
-        </div>
         <label class="review-field" for="review-bad">아쉬웠던 점 더하기 (선택)</label>
         <textarea id="review-bad" rows="2" maxlength="500" autocomplete="off"></textarea>
       </fieldset>

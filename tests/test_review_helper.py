@@ -11,6 +11,8 @@ ORIGIN = 'https://local.test'
 @unittest.skipUnless(os.getenv('RUN_ANALYTICS_BROWSER') == '1', 'Opt-in Chromium checks')
 class ReviewHelperBrowserTests(unittest.TestCase):
     def test_mobile_review_workflow(self):
+        import re
+        from decimal import Decimal
         from playwright.sync_api import expect, sync_playwright
 
         with sync_playwright() as playwright:
@@ -40,14 +42,27 @@ class ReviewHelperBrowserTests(unittest.TestCase):
             page.get_by_text('복싱 입문', exact=True).click()
             page.get_by_text('미트 트레이닝', exact=True).click()
             page.get_by_text('수준에 맞춘 설명', exact=True).click()
-            page.get_by_text('기구 대기', exact=True).click()
+            self.assertEqual(page.get_by_text('기구 대기', exact=True).count(), 0)
+            page.get_by_label('체중 감량', exact=True).check()
+            example_shape = re.compile(r'입력 형식 예시 · ([1-6])개월 만에 ([0-9]+\.[0-9])kg 감량')
+            example = page.locator('#review-weight-example')
+            expect(example).to_have_text(example_shape)
+            example_months, example_kilos = example_shape.fullmatch(example.inner_text()).groups()
+            rate = Decimal(example_kilos) / int(example_months)
+            self.assertLessEqual(Decimal('0.8'), rate)
+            self.assertLessEqual(rate, Decimal('1.2'))
+            page.get_by_role('button', name='초안 만들기').click()
+            self.assertNotRegex(page.locator('#review-draft').input_value(), r'\d+kg')
+            page.get_by_label('실제 운동 기간 (개월)').fill('3')
+            page.get_by_label('실제 감량 (kg)').fill('2.7')
+            page.once('dialog', lambda dialog: dialog.accept())
             page.locator('#review-good').fill('스텝을 천천히 반복한 게 기억에 남아요.')
             page.locator('#review-bad').fill('저녁에는 샌드백이 붐볐어요.')
 
             page.get_by_role('button', name='초안 만들기').click()
             draft = page.locator('#review-draft')
             first = draft.input_value()
-            for part in ('처음 배웠어요', '미트를 치며', '제 수준에 맞춰', '기구를 기다려야',
+            for part in ('복싱', '미트', '제 수준', '3개월', '2.7kg',
                          '스텝을 천천히', '샌드백이 붐볐어요'):
                 self.assertIn(part, first)
             self.assertNotIn('주말 특별반을 이용', first)

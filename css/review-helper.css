@@ -62,3 +62,13 @@ main.review-shell { padding-block: 1.5rem 2rem; }
 @media (max-width: 400px) {
   .review-actions > * { flex: 1 1 8rem; }
 }
+
+
+#review-weight-fields input {
+  width: min(100%, 12rem);
+  min-height: 44px;
+  padding: .4rem .6rem;
+  border: 1px solid #a59f9e;
+  border-radius: .45rem;
+  font: inherit;
+}
