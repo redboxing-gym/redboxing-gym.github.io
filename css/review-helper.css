@@ -1,0 +1,64 @@
+body { background: #f7f6f5; }
+.review-shell { width: min(100% - 32px, 660px); margin-inline: auto; }
+.review-brand { display: flex; align-items: center; gap: .65rem; min-height: 68px; }
+.review-brand img { width: 44px; height: 44px; border-radius: .5rem; }
+main.review-shell { padding-block: 1.5rem 2rem; }
+.review-shell h1 { margin-bottom: .65rem; font-size: clamp(1.75rem, 7vw, 2.7rem); }
+.review-shell h2 { font-size: 1.2rem; }
+.review-shell p { margin-block: .5rem; }
+.review-shell section {
+  margin-top: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #dedbd9;
+  border-radius: .8rem;
+  background: white;
+}
+.review-shell fieldset { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
+.review-shell legend { padding: 0; font-weight: 700; }
+.review-options, .review-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.review-options { margin-top: .45rem; }
+.review-options label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .65rem;
+  min-height: 44px;
+  font-size: .92rem;
+  border: 1px solid #ccc;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.review-options label:has(:checked) { color: #880d26; border-color: #9a1230; background: #fff2f4; }
+.review-options input { margin: 0; width: 1.1rem; height: 1.1rem; accent-color: #a81532; }
+.review-field { display: block; margin-top: .7rem; }
+.review-shell textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem;
+  border: 1px solid #a59f9e;
+  border-radius: .45rem;
+  resize: vertical;
+  font: inherit;
+}
+.review-shell button, .review-platform {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #ac1230;
+  border-radius: .5rem;
+  color: #fff;
+  background: #ac1230;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.review-shell .review-secondary { background: white; color: #8f1430; }
+.review-shell :is(textarea, button, input, a):focus-visible { outline: 3px solid #a86100; outline-offset: 2px; }
+.review-shell [role=status]:empty { display: none; }
+.review-shell [role=status] { color: #711329; }
+@media (max-width: 400px) {
+  .review-actions > * { flex: 1 1 8rem; }
+}

@@ -372,6 +372,10 @@ def build(root=ROOT):
     (out / 'privacy').mkdir()
     (out / 'privacy/index.html').write_text(env.get_template('privacy.html').render(), encoding='utf-8')
     install_analytics(out, env, catalog, listings, legacy, manifest['protected'])
+    # The QR page is standalone: keep it outside analytics and the public catalog.
+    review = out / 'review' / 'hangsin'
+    review.mkdir(parents=True)
+    (review / 'index.html').write_text(env.get_template('review-helper.html').render(), encoding='utf-8')
     (out / 'rss.xml').write_bytes(render_feed(articles, BASE))
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         tree = ET.parse(root / name)
