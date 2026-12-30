@@ -121,7 +121,7 @@ class ConsentTests(unittest.TestCase):
         p.evaluate("""() => {
             document.querySelector('.article-bottom-cta').scrollIntoView({behavior:'instant'});
             window.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
-            document.querySelector('.mobile-cta-bar a').click();
+            document.querySelector('.mobile-cta-bar a[href^=tel]').click();
         }""")
         self.assertFalse(p.evaluate('!!window.dataLayer'))
         self.assertFalse(self.requests)
@@ -135,7 +135,7 @@ class ConsentTests(unittest.TestCase):
                          [['default', 'denied', 'denied', 'denied', 'denied'],
                           ['update', 'granted', 'denied', 'denied', 'denied']])
         self.assertFalse(p.evaluate("dataLayer.some(x=>x.event?.endsWith('_click') || x.event==='article_scroll')"))
-        p.evaluate("document.querySelector('.mobile-cta-bar a').click()")
+        p.evaluate("document.querySelector('.mobile-cta-bar a[href^=tel]').click()")
         self.assertEqual(p.evaluate('dataLayer.at(-1).event'), 'phone_click')
         p.goto(BASE + '/branches/hangsin/')
         self.assertEqual(self.requests.count(GTM), 2)

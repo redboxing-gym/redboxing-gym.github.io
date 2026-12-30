@@ -640,7 +640,7 @@ body {
 
 .mobile-cta-branch {
   display: grid;
-  grid-template-columns: 1fr 2.75rem 2.75rem;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 2.75rem);
   align-items: center;
   min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -697,4 +697,31 @@ body {
     width: auto;
     border-radius: 0;
   }
+}
+
+
+.mobile-cta-branch .mobile-cta-guide {
+  background: #fff;
+  color: #881428;
+  font-size: .8rem;
+  font-weight: 800;
+  border-right: 1px solid rgba(255, 255, 255, .2);
+}
+
+.mobile-cta-branch a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (max-width: 479.98px) {
+  .mobile-cta-bar { padding-inline: .5rem; }
+  .mobile-cta-branch { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mobile-cta-branch span {
+    grid-column: 1 / -1;
+    padding: .2rem .4rem;
+    text-align: center;
+  }
+  body { padding-bottom: 7rem; }
+  .scroll-to-top { bottom: 7rem; }
+  body:has(.mobile-cta-bar) #rb-panel { bottom: 112px; }
 }
