@@ -86,6 +86,20 @@ def validate(root, out, manifest, articles):
         require((out / path).is_file() and hashlib.sha256((out / path).read_bytes()).hexdigest() == digest,
                 f'Protected output changed: {path}')
     pages = {p.relative_to(out).as_posix(): Page(p.read_text(encoding='utf-8')) for p in out.rglob('*.html')}
+    review_path = 'review/hangsin/index.html'
+    review_locations = {'/review/hangsin', '/review/hangsin/', '/' + review_path}
+    review = pages.get(review_path)
+    require(review is not None and 'noindex' in (review.meta.get('robots') or '').split(','),
+            'Review helper must be published with noindex')
+    require(not review.feed_links and not review.canonicals,
+            'Review helper must remain outside feed discovery and canonical pages')
+    for path, page in pages.items():
+        if path == review_path:
+            continue
+        for ref in page.refs:
+            target = urlparse(urljoin(BASE + '/' + path, ref))
+            require(target.netloc != urlparse(BASE).netloc or unquote(target.path) not in review_locations,
+                    f'{path}: review helper must not be linked from public pages')
     for path in ['index.html', 'articles/index.html',
                  *[a['url'].lstrip('/') for a in articles if not a['draft']]]:
         require(pages[path].feed_links == [BASE + '/rss.xml'], f'{path}: RSS discovery missing or duplicated')
@@ -210,6 +224,8 @@ def validate(root, out, manifest, articles):
             else:
                 require(page.meta.get('robots') == 'noindex', f'{path}: empty category indexable')
     require(checked == set(paths), 'Unexpected listing page')
+    feed = (out / 'rss.xml').read_text(encoding='utf-8')
+    require('/review/hangsin' not in feed, 'Review helper must not appear in RSS')
     for name in ['sitemap.xml', 'sitemap-pages.xml']:
         entries = ET.parse(out / name).getroot().findall(f'{{{NS}}}url')
         urls = [n.find(f'{{{NS}}}loc').text for n in entries]

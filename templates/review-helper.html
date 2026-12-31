@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="레드복싱 행신점 회원을 위한 후기 작성 도우미">
+  <title>후기 작성 도우미 | 레드복싱 행신점</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/css/branch.css">
+  <link rel="stylesheet" href="/css/review-helper.css">
+  <script src="/js/review-helper.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="review-shell review-brand">
+      <img src="/assets/favicon.ico" width="44" height="44" alt="">
+      <strong>레드복싱 행신점</strong>
+    </div>
+  </header>
+  <main class="review-shell">
+    <h1>후기 작성 도우미</h1>
+    <p>직접 경험한 항목만 골라 주세요. 좋았던 점과 아쉬웠던 점을 모두 적을 수 있고, 별점과 게시 여부는 자유입니다.</p>
+    <noscript><p>초안을 만들거나 복사하려면 JavaScript가 필요합니다. 아래 플랫폼에서 후기를 직접 작성할 수도 있습니다.</p></noscript>
+    <section aria-labelledby="experience-title">
+      <h2 id="experience-title">1. 운동 경험 선택</h2>
+      <fieldset>
+        <legend>어떤 운동을 했나요?</legend>
+        <div class="review-options">
+          <label><input type="checkbox" data-topic="복싱을 처음 배웠어요.|복싱을 여기서 처음 시작했어요.|처음 복싱을 접한 곳이에요."> 복싱 입문</label>
+          <label><input type="checkbox" data-topic="1:1로 지도를 받았어요.|코치에게 일대일로 배웠어요.|개인 지도를 받으면서 운동했어요."> 1:1 맞춤지도</label>
+          <label><input type="checkbox" data-topic="미트를 치며 복싱을 연습했어요.|복싱 연습에 미트 트레이닝도 포함됐어요.|운동하면서 미트 훈련도 했어요."> 미트 트레이닝</label>
+          <label><input type="checkbox" data-topic="제 일정에 맞춰 운동했어요.|가능한 시간에 들러서 운동했어요.|운동 시간을 제 스케줄에 맞춰 잡았어요."> 자유로운 운동시간</label>
+          <label><input type="checkbox" data-topic="주말 특별반을 이용했어요.|주말 특별반으로 운동했어요.|주말 특별반에 참여했어요."> 주말 특별반</label>
+          <label><input type="checkbox" data-topic="복싱과 함께 웨이트 시설도 이용했어요.|복싱 외에 웨이트 운동도 했어요.|웨이트 시설에서 근력 운동도 했어요."> 웨이트 시설</label>
+          <label><input type="checkbox" data-topic="체력 운동도 함께 했어요.|복싱과 체력 운동을 병행했어요.|체력을 기르기 위한 운동도 했어요."> 체력 운동</label>
+          <label><input type="checkbox" data-topic="다이어트를 목표로 운동했어요.|다이어트 계획에 복싱을 더했어요.|다이어트를 위해 운동을 시작했어요."> 다이어트</label>
+          <label><input type="checkbox" id="review-weight-loss"> 체중 감량</label>
+          <label><input type="checkbox" data-topic="운동을 하면서 체형 변화를 느꼈어요.|운동을 이어가면서 몸의 모양이 달라지는 걸 느꼈어요.|운동 전과 비교해 체형이 달라진 점이 기억에 남아요."> 체형 변화</label>
+          <label><input type="checkbox" data-topic="운동하면서 체력이 좋아진 걸 느꼈어요.|예전과 비교해 체력이 붙는 걸 느꼈어요.|운동을 이어가면서 체력이 나아졌어요."> 체력 향상</label>
+        </div>
+        <div id="review-weight-fields" hidden>
+          <label class="review-field" for="review-months">실제 운동 기간 (개월)</label>
+          <input type="number" id="review-months" min="1" step="1" inputmode="numeric">
+          <label class="review-field" for="review-kilos">실제 감량 (kg)</label>
+          <input type="number" id="review-kilos" min="0.1" step="0.1" inputmode="decimal">
+          <p id="review-weight-example"></p>
+          <p>숫자를 모르면 비워 두세요. 형식 예시는 초안에 들어가지 않습니다.</p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>좋았던 점</legend>
+        <div class="review-options">
+          <label><input type="checkbox" data-point="제 수준에 맞춰 설명해 준 점이 좋았어요.|제 수준에 맞는 설명을 들을 수 있어 좋았어요."> 수준에 맞춘 설명</label>
+          <label><input type="checkbox" data-point="제 일정에 맞춰 운동하기 편했어요.|운동 시간을 제 일정에 맞추기 편했어요."> 편한 운동 일정</label>
+          <label><input type="checkbox" data-point="복싱과 웨이트를 한곳에서 할 수 있어 좋았어요.|두 운동을 한곳에서 할 수 있는 점이 마음에 들었어요."> 한곳에서 복싱과 웨이트</label>
+        </div>
+        <label class="review-field" for="review-good">좋았던 점 더하기 (선택)</label>
+        <textarea id="review-good" rows="2" maxlength="500" autocomplete="off"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>아쉬웠던 점</legend>
+        <label class="review-field" for="review-bad">아쉬웠던 점 더하기 (선택)</label>
+        <textarea id="review-bad" rows="2" maxlength="500" autocomplete="off"></textarea>
+      </fieldset>
+      <p>이름과 연락처 등 개인정보는 적지 마세요. 입력 내용은 이 화면에서만 처리합니다.</p>
+      <button type="button" id="review-generate">초안 만들기</button>
+      <p id="review-input-status" role="status"></p>
+    </section>
+    <section aria-labelledby="draft-title">
+      <h2 id="draft-title">2. 초안 확인·수정</h2>
+      <label for="review-draft">후기 초안</label>
+      <textarea id="review-draft" rows="8" autocomplete="off" placeholder="초안을 만들거나 여기에 직접 작성해 주세요."></textarea>
+      <p>경험과 다른 문장은 지우거나 고쳐 주세요.</p>
+      <div class="review-actions">
+        <button type="button" class="review-secondary" id="review-regenerate">다시 만들기</button>
+        <button type="button" id="review-copy">후기 복사</button>
+      </div>
+      <p id="review-status" role="status"></p>
+    </section>
+    <section aria-labelledby="post-title">
+      <h2 id="post-title">3. 플랫폼에서 후기 작성</h2>
+      <p>플랫폼을 열어 초안을 붙여넣고 직접 등록해 주세요.</p>
+      <div class="review-actions">
+        <a class="review-platform" href="https://www.daangn.com/kr/local-profile/레드복싱클럽-xfi82hdea4zf/" target="_blank" rel="noopener noreferrer">당근 후기 작성</a>
+        <a class="review-platform review-secondary" href="https://www.google.com/maps/place/레드복싱행신/data=!4m2!3m1!1s0x357c9bad5b7af3f9:0x86ae82f77fef25a3?hl=ko" target="_blank" rel="noopener noreferrer">Google 리뷰 작성</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

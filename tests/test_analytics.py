@@ -95,6 +95,10 @@ class AnalyticsBrowser(unittest.TestCase):
         count = 0
         for file in OUT.rglob('*.html'):
             html = file.read_text('utf8')
+            if file.relative_to(OUT).as_posix() == 'review/hangsin/index.html':
+                for ref in ('/js/consent.js', '/js/analytics.js', 'googletagmanager.com'):
+                    self.assertNotIn(ref, html)
+                continue
             if file.name.startswith(('google23', 'navera7')):
                 self.assertNotIn('GTM-', html)
                 continue
@@ -122,6 +126,8 @@ class AnalyticsBrowser(unittest.TestCase):
     def test_all_public_links(self):
         p = self.visit('/')
         for file in OUT.rglob('*.html'):
+            if file.relative_to(OUT).as_posix() == 'review/hangsin/index.html':
+                continue
             if file.name.startswith(('google23', 'navera7')):
                 continue
             p.goto('https://local.test/' + file.relative_to(OUT).as_posix())
