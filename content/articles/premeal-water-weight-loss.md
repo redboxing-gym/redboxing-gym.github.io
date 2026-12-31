@@ -4,7 +4,9 @@ description: "식사 전 물 500mL를 마셨을 때 12주 체중 감량과 한 �
 slug: "premeal-water-weight-loss"
 category: "weight-management"
 published: "2026-12-31"
+published_time: "10:01:47"
 updated: "2026-12-31"
+updated_time: "10:01:26"
 keywords: ["식전 물 다이어트", "식사 전 물 500mL", "체중 감량", "식전 물 포만감", "식사량 조절"]
 canonical: "https://redboxing-gym.github.io/articles/premeal-water-weight-loss.html"
 kicker: "체중 관리 연구"
