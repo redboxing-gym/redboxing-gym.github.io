@@ -4,7 +4,9 @@ description: "운동 전 정적 스트레칭은 정말 근력을 떨어뜨릴까
 slug: "static-dynamic-stretching-warmup"
 category: "workout-programs"
 published: "2027-01-02"
+published_time: "09:23:53"
 updated: "2027-01-02"
+updated_time: "09:22:45"
 keywords: ["운동 전 스트레칭", "정적 스트레칭", "동적 스트레칭", "웨이트 워밍업", "복싱 준비운동"]
 canonical: "https://redboxing-gym.github.io/articles/static-dynamic-stretching-warmup.html"
 kicker: "운동 실전 연구소"
